@@ -1,0 +1,49 @@
+
+<div class="fn-product-detail" *ngIf="product">
+
+    <div class="fn-detail-card">
+
+        <!-- Product Image -->
+        <div class="fn-detail-image">
+
+            <img [src]="product.imageUrl"
+                 [alt]="product.name">
+
+        </div>
+
+        <!-- Product Information -->
+        <div class="fn-detail-info">
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="fn-detail-price">
+                {{ product.unitPrice | currency:'USD' }}
+            </div>
+
+            <button type="button"
+                    (click)="addToCart()"
+                    class="fn-detail-cart-btn">
+                Add to cart
+            </button>
+            <hr>
+            <h3>Description</h3>
+            <p>{{ product.description }}</p>
+        </div>
+
+    </div>
+
+    <!-- Back to Product List -->
+
+    <a routerLink="/products"
+       class="fn-back-link">
+        &larr; Back to Product List
+    </a>
+
+    <app-recommendation
+        *ngIf="product && product.id"
+        mode="RELATED_PRODUCTS"
+        [productId]="product.id"
+        [limit]="6"
+        [showScores]="true">
+    </app-recommendation>
+</div>

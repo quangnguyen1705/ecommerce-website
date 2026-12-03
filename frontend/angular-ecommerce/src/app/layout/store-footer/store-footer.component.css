@@ -1,0 +1,17 @@
+:host { display:block; width:100%; }
+footer.fn-store-footer { position:static !important; display:block; height:auto; background:var(--fn-primary); color:#dce8ef; padding:30px 28px 16px; }
+.fn-footer-inner { width:100%; max-width:none; margin:0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
+.fn-footer-brand { font-size:24px; color:white; }
+h2 { font-size:15px; color:white; margin-bottom:8px; }
+a { display:block; color:#dce8ef; font-size:14px; margin:5px 0; }
+.fn-copyright { width:100%; max-width:none; margin:22px 0 0; border-top:1px solid #466075; padding-top:12px; font-size:12px; text-align:center; }
+@media(max-width:600px) { .fn-footer-inner { grid-template-columns:1fr 1fr; } .fn-footer-inner > div:first-child { grid-column:1/-1; } }
+
+footer.fn-store-footer { text-align:left; }
+
+.fn-footer-logo {width:170px;height:auto;display:block;margin-bottom:10px;}
+.fn-footer-inner a {text-decoration:none;}
+.fn-footer-inner a:hover {text-decoration:underline;}
+
+/* Match mobile header gutters. */
+@media(max-width:600px) { footer.fn-store-footer { padding:24px 12px 16px; } }

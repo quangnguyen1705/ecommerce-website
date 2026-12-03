@@ -1,0 +1,12 @@
+/* FN Store hybrid marketplace design tokens and legacy layout bridge. */
+:root { --fn-primary:#112c43; --fn-brand:#0ca6d4; --fn-navigation:#1d405b; --fn-background:#f3f5f7; --fn-surface:#fff; --fn-vip:#d4af37; --fn-text:#202b33; --fn-border:#dce3e8; --paging-primary:#087fa8; }
+body { background:var(--fn-background); color:var(--fn-text); }
+.fn-shell .main-content { padding:24px 0 36px !important; min-height:0; width:100%; max-width:none; margin:0; }
+.fn-shell .pagination-footer { position:static !important; margin:24px 0 0 !important; padding:12px 0; background:transparent !important; min-height:0; }
+.fn-shell .fn-checkout,.fn-shell .fn-cart-page,.fn-shell .orders-page,.fn-shell .fn-product-detail { padding-top:28px !important; min-height:0; }
+.fn-shell .fn-summary { top:20px; }
+.fn-shell .fn-detail-card { flex:initial; }
+.fn-shell a:focus-visible,.fn-shell button:focus-visible,.fn-shell input:focus-visible { outline:2px solid #0ca6d4; outline-offset:3px; }
+@media(max-width:600px) { .fn-shell .section-content-p30 { padding:0 12px; } }
+
+@media(max-width:700px) { .fn-shell .fn-product-detail { padding:12px !important; } }

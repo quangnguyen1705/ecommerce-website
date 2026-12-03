@@ -1,0 +1,20 @@
+<header class="fn-store-header">
+  <a class="fn-skip" href="#store-content">Skip to content</a>
+  <div class="fn-header-inner">
+    <a routerLink="/" class="fn-brand" aria-label="FN Store home">
+      <img src="assets/images/logo/fn-store-dark.svg" alt="FN Store">
+    </a>
+    <app-search class="fn-header-search"></app-search>
+    <app-login-status></app-login-status>
+    <a routerLink="/order-history" class="fn-orders"><small>Returns &amp;</small><strong>Orders</strong></a>
+    <app-cart-status></app-cart-status>
+  </div>
+  <nav class="fn-navigation" aria-label="Store navigation">
+    <div class="fn-nav-inner">
+      <a routerLink="/" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/products" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">All products</a>
+      <app-product-category-menu></app-product-category-menu>
+      <a routerLink="/best-sellers" routerLinkActive="fn-active">Best Sellers</a>
+    </div>
+  </nav>
+</header>

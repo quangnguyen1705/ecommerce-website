@@ -1,0 +1,65 @@
+
+/* ==========================================
+   FIX: Okta input text visibility
+========================================== */
+
+#okta-sign-in-widget #okta-sign-in input[type="text"],
+#okta-sign-in-widget #okta-sign-in input[type="email"],
+#okta-sign-in-widget #okta-sign-in input[type="password"],
+#okta-sign-in-widget #okta-sign-in input[type="tel"] {
+
+    color: #111111 !important;
+    background-color: #ffffff !important;
+
+    -webkit-text-fill-color: #111111 !important;
+
+    caret-color: #111111 !important;
+
+    font-size: 15px !important;
+
+    opacity: 1 !important;
+}
+
+/* Input placeholder */
+#okta-sign-in-widget #okta-sign-in input::placeholder {
+
+    color: #767676 !important;
+
+    opacity: 1;
+}
+
+/* Input focus */
+#okta-sign-in-widget #okta-sign-in input:focus {
+
+    border-color: #007185 !important;
+
+    box-shadow: 0 0 0 2px rgba(0, 113, 133, 0.15);
+}
+
+/* Browser autofill */
+#okta-sign-in-widget #okta-sign-in input:-webkit-autofill {
+
+    -webkit-text-fill-color: #111111 !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #ffffff inset !important;
+}
+/* Amazon-inspired authentication buttons */
+
+#okta-sign-in-widget #okta-sign-in .button-primary {
+
+    background: #ffd814 !important;
+    border: 1px solid #fcd200 !important;
+
+    color: #111111 !important;
+
+    border-radius: 24px !important;
+
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+#okta-sign-in-widget #okta-sign-in .button-primary:hover {
+
+    background: #f7ca00 !important;
+}

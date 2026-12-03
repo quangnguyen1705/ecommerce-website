@@ -1,0 +1,40 @@
+<!-- Order History uses the existing application header and sidebar. -->
+<section class="orders-page" aria-labelledby="orders-title">
+  <nav class="breadcrumb"><a routerLink="/products">Home</a> / Your Orders</nav>
+  <h1 id="orders-title">Your Orders</h1>
+  <p *ngIf="loading" role="status">Loading your orders...</p>
+  <div *ngIf="error" class="order-error" role="alert">
+    <p>{{ error }}</p>
+    <a *ngIf="needsLogin" routerLink="/login" [queryParams]="{returnUrl: '/order-history'}">Sign in</a>
+    <button *ngIf="!needsLogin" type="button" (click)="loadOrders(page)">Try again</button>
+  </div>
+  <ng-container *ngIf="!loading && !error">
+    <p>{{ totalElements }} {{ totalElements === 1 ? 'order' : 'orders' }} placed</p>
+    <div *ngIf="!orders.length" class="empty-orders">
+      <p>No orders on this page.</p><a routerLink="/products">Continue shopping</a>
+    </div>
+    <!-- All prices are taken from order history, not the current catalog. -->
+    <article class="order-card" *ngFor="let order of orders; trackBy: trackOrder">
+      <header class="order-meta">
+        <div><small>ORDER PLACED</small><strong>{{ order.dateCreated | date:'mediumDate' }}</strong></div>
+        <div><small>TOTAL</small><strong>{{ order.totalPrice | currency:'USD' }}</strong></div>
+        <div><small>QUANTITY</small><strong>{{ order.totalQuantity }}</strong></div>
+        <div class="tracking"><small>ORDER #</small><span>{{ order.orderTrackingNumber }}</span></div>
+      </header>
+      <div class="order-body">
+        <h2>{{ order.status === 'PLACED' ? 'Order placed' : order.status }}</h2>
+        <div class="order-item" *ngFor="let item of order.items">
+          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.productName" loading="lazy">
+          <div><a [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
+            <p>Quantity: {{ item.quantity }}</p><p>{{ item.unitPrice | currency:'USD' }} each</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <nav *ngIf="totalPages > 1" class="orders-pagination" aria-label="Order pages">
+      <button type="button" [disabled]="page === 0" (click)="loadOrders(page - 1)">Previous</button>
+      <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+      <button type="button" [disabled]="page + 1 >= totalPages" (click)="loadOrders(page + 1)">Next</button>
+    </nav>
+  </ng-container>
+</section>

@@ -1,0 +1,40 @@
+/* Local component styles: do not override the global header or footer. */
+:host { display: block; min-width: 0; }
+.recommendation-section { margin: 24px 0; padding: 24px; background: #fff; border: 1px solid #dce5e8; border-radius: 8px; color: #202b33; }
+h2 { font-size: 24px; margin: 0 0 18px; font-weight: 600; }
+.recommendation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(180px, calc((100% - 80px) / 6))), 1fr)); gap: 16px; }
+.recommendation-card { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #e1e6e9; border-radius: 8px; background: white; }
+.rank { align-self: flex-start; color: #17658a; font-size: 12px; font-weight: 600; }
+.product-image { display: flex; align-items: center; justify-content: center; height: 145px; }
+.product-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.product-name { color: #08758c; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; text-decoration: none; }
+.product-name:hover { text-decoration: underline; }
+.price { font-size: 18px; }
+.score { font-size: 12px; color: #52616b; }
+.score span { display: block; }
+.add-button { margin-top: auto; padding: 9px 12px; border: 1px solid #087ca4; border-radius: 8px; background: #087ca4; color: white; font-weight: 600; cursor: pointer; }
+.add-button:hover:not(:disabled) { background: #076586; }
+.add-button:disabled { opacity: .55; cursor: wait; }
+.recommendation-error { color: #a62626; }
+.cart-success { color: #216e45; }
+@media (max-width: 480px) { .recommendation-section { padding: 12px; } .recommendation-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); gap: 10px; } }
+
+.product-name { min-height:42px; }
+/* Keep a small result set compact, but expand rows of four or more. */
+.recommendation-grid:not(:has(> .recommendation-card:nth-child(4))) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+.recommendation-card { max-width:none; }
+
+/* Match catalog card and button styles. */
+.recommendation-section {border-radius:12px;}
+.recommendation-card {border-radius:12px;}
+.add-button {background:var(--fn-primary);border-color:var(--fn-primary);}
+.add-button:hover:not(:disabled) {background:var(--fn-navigation);}
+
+@media (max-width: 480px) {
+    .recommendation-grid,
+    .recommendation-grid:not(:has(> .recommendation-card:nth-child(4))) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

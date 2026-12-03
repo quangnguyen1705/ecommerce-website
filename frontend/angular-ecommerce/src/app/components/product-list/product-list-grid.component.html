@@ -1,0 +1,120 @@
+
+<div class="main-content">
+
+    <div class="section-content section-content-p30">
+
+        <div class="container-fluid">
+
+            <!-- Homepage owns the Best Sellers section. -->
+            <div class="fn-catalog-heading"><div><a routerLink="/">Home</a><h1>{{ catalogHeading }}</h1><p *ngIf="!loading && !error">{{ theTotalElements }} products</p></div></div>
+            <p *ngIf="loading" role="status">Loading products...</p>
+            <p *ngIf="error" role="alert">{{ error }} <button type="button" (click)="listProducts()">Retry</button></p>
+
+            <!-- ======================================= -->
+            <!-- Product Catalog Grid                    -->
+            <!-- ======================================= -->
+
+            <div class="product-grid" *ngIf="!loading && !error">
+
+                <div *ngFor="let tempProduct of products"
+                     class="product-grid-item">
+
+                    <div class="product-box">
+
+                        <!-- Product Image -->
+                        <a [routerLink]="['/products', tempProduct.id]"
+                           class="product-image-link">
+
+                            <img [src]="tempProduct.imageUrl"
+                                 [alt]="tempProduct.name"
+                                 class="product-image">
+
+                        </a>
+
+                        <!-- Product Name -->
+                        <a [routerLink]="['/products', tempProduct.id]"
+                           class="product-title-link">
+
+                            <h2>{{ tempProduct.name }}</h2>
+
+                        </a>
+
+                        <!-- Product Price -->
+                        <div class="price">
+
+                            {{ tempProduct.unitPrice | currency:'USD' }}
+
+                        </div>
+
+                        <!-- Add Product to Shopping Cart -->
+                        <button type="button"
+                                (click)="addToCart(tempProduct)"
+                                class="fn-cart-button">
+
+                            Add to cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Display an empty catalog message. -->
+                <div *ngIf="products?.length === 0"
+                     class="alert alert-warning no-products-alert"
+                     role="alert">
+
+                    No products found
+
+                </div>
+
+            </div>
+
+            <!-- ======================================= -->
+            <!-- Pagination Footer                       -->
+            <!-- ======================================= -->
+
+            <div class="pagination-footer" *ngIf="!loading && !error">
+
+                <!-- Pagination Controls -->
+                <div class="pagination-controls">
+
+                    <ngb-pagination
+                        [(page)]="thePageNumber"
+                        [pageSize]="thePageSize"
+                        [collectionSize]="theTotalElements"
+                        [maxSize]="5"
+                        [boundaryLinks]="true"
+                        (pageChange)="listProducts()">
+
+                    </ngb-pagination>
+
+                </div>
+
+                <!-- Page Size Selection -->
+                <div class="page-size-control">
+
+                    <label for="pageSize">Page Size:</label>
+
+                    <select [value]="thePageSize" id="pageSize"
+                            #myPageSelect
+                            (change)="updatePageSize(myPageSelect.value)">
+
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- End Pagination Footer -->
+
+        </div>
+
+    </div>
+
+</div>

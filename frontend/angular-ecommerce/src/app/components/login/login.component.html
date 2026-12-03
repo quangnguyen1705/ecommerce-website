@@ -1,0 +1,14 @@
+<!-- Standalone authentication page. The SDK owns all credential fields. -->
+<div class="fn-login-page">
+  <main class="fn-login-main" aria-label="Customer sign in">
+    <p *ngIf="loading" class="fn-login-notice" role="status">Loading secure sign-in...</p>
+    <p *ngIf="loginError" class="fn-login-error" role="alert">{{ loginError }}</p>
+
+    <!-- Keep the mount point from the original template. -->
+    <div id="okta-sign-in-widget"></div>
+
+    <p class="fn-login-notice">Secure authentication powered by Okta.</p>
+    <a class="fn-login-back" routerLink="/products">&#8592; Continue shopping</a>
+  </main>
+  <div class="fn-login-footer">&copy; {{ currentYear }} FN Store. All rights reserved.</div>
+</div>

@@ -1,0 +1,201 @@
+
+<div class="fn-cart-page">
+
+    <div class="fn-cart-layout"
+         *ngIf="cartItems.length > 0">
+
+        <!-- LEFT SIDE: SHOPPING CART -->
+
+        <section class="fn-cart-products">
+
+            <div class="fn-cart-heading">
+
+                <h1>Shopping Cart</h1>
+
+                <a routerLink="/products">
+                    Continue shopping
+                </a>
+
+            </div>
+
+            <div class="fn-cart-price-heading">
+                Price
+            </div>
+
+            <!-- Loop over cart items -->
+
+            <div class="fn-cart-item"
+                 *ngFor="let tempCartItem of cartItems">
+
+                <!-- Product Image -->
+
+                <a [routerLink]="['/products', tempCartItem.id]"
+                   class="fn-cart-image">
+
+                    <img [src]="tempCartItem.imageUrl"
+                         [alt]="tempCartItem.name">
+
+                </a>
+
+                <!-- Product Information -->
+
+                <div class="fn-cart-info">
+
+                    <a [routerLink]="['/products', tempCartItem.id]"
+                       class="fn-cart-product-name">
+
+                        {{ tempCartItem.name }}
+
+                    </a>
+
+                    <p class="fn-shipping">
+                        FREE Shipping
+                    </p>
+
+                    <!-- Quantity and Delete -->
+
+                    <div class="fn-cart-actions">
+
+                        <div class="fn-quantity-control">
+
+                            <button type="button"
+                                    aria-label="Decrease quantity"
+                                    (click)="decrementQuantity(tempCartItem)">
+                                &minus;
+                            </button>
+
+                            <span>
+                                {{ tempCartItem.quantity }}
+                            </span>
+
+                            <button type="button"
+                                    aria-label="Increase quantity"
+                                    (click)="incrementQuantity(tempCartItem)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button type="button"
+                                class="fn-delete-btn"
+                                (click)="remove(tempCartItem)">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Product Price -->
+
+                <div class="fn-cart-item-price">
+
+                    <strong>
+                        {{ tempCartItem.unitPrice | currency:'USD' }}
+                    </strong>
+
+                    <span class="fn-item-subtotal">
+
+                        Subtotal:
+
+                        {{ tempCartItem.quantity *
+                           tempCartItem.unitPrice | currency:'USD' }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Cart Subtotal -->
+
+            <div class="fn-cart-subtotal">
+
+                Subtotal ({{ totalQuantity }} items):
+
+                <strong>
+                    {{ totalPrice | currency:'USD' }}
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE: ORDER SUMMARY -->
+
+        <aside class="fn-order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="fn-summary-row">
+
+                <span>Items ({{ totalQuantity }}):</span>
+
+                <span>
+                    {{ totalPrice | currency:'USD' }}
+                </span>
+
+            </div>
+
+            <div class="fn-summary-row">
+
+                <span>Shipping:</span>
+
+                <span class="fn-free-shipping">FREE</span>
+
+            </div>
+
+            <hr>
+
+            <div class="fn-summary-total">
+
+                <span>Subtotal:</span>
+
+                <strong>
+                    {{ totalPrice | currency:'USD' }}
+                </strong>
+
+            </div>
+
+            <button type="button"
+                    routerLink="/checkout"
+                    class="fn-checkout-btn">
+
+                Proceed to checkout
+
+            </button>
+
+            <a routerLink="/products"
+               class="fn-continue-shopping">
+
+                Continue shopping
+
+            </a>
+
+        </aside>
+
+    </div>
+
+    <!-- EMPTY SHOPPING CART -->
+
+    <div class="fn-empty-cart"
+         *ngIf="cartItems.length === 0">
+
+        <i class="fas fa-shopping-cart"></i>
+
+        <h2>Your Shopping Cart is empty</h2>
+
+        <p>Explore our products and start shopping.</p>
+
+        <a routerLink="/products"
+           class="fn-checkout-btn">
+
+            Continue shopping
+
+        </a>
+
+    </div>
+
+</div>

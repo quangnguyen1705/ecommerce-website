@@ -1,0 +1,63 @@
+<div class="main-content fn-oc-shell">
+  <main class="fn-oc-page">
+    <ng-container *ngIf="order as confirmed; else unavailable">
+      <!-- Show the confirmed order reference before the product list. -->
+      <section class="fn-oc-card fn-oc-banner" aria-labelledby="fn-oc-title">
+        <div class="fn-oc-success">
+          <span class="fn-oc-check" aria-hidden="true">✓</span>
+          <div>
+            <h1 id="fn-oc-title">Order placed, thank you!</h1>
+            <p>Your order has been received successfully.</p>
+          </div>
+        </div>
+        <div class="fn-oc-tracking">
+          <h2>Order tracking number</h2>
+          <div class="fn-oc-tracking-row">
+            <strong>{{ confirmed.orderTrackingNumber }}</strong>
+            <button type="button" class="fn-oc-copy" (click)="copyTrackingNumber()">Copy tracking number</button>
+          </div>
+          <p class="fn-oc-muted" aria-live="polite">{{ copyMessage }}</p>
+          <p class="fn-oc-muted">Keep this order reference for future inquiries.</p>
+        </div>
+        <div class="fn-oc-shipping">
+          <h2>Shipping to: {{ confirmed.recipient }}</h2>
+          <p>{{ confirmed.shippingAddress.street }}, {{ confirmed.shippingAddress.city }}, {{ confirmed.shippingAddress.state }} {{ confirmed.shippingAddress.zipCode }}, {{ confirmed.shippingAddress.country }}</p>
+          <p class="fn-oc-muted">Delivery date is not available yet.</p>
+        </div>
+      </section>
+      <!-- Separate the purchased items from the order summary. -->
+      <div class="fn-oc-grid">
+        <section class="fn-oc-card fn-oc-products" aria-labelledby="fn-oc-details">
+          <h2 id="fn-oc-details">Order details</h2>
+          <p class="fn-oc-muted">Submitted on {{ confirmed.confirmedAt | date:'medium' }}</p>
+          <article class="fn-oc-item" *ngFor="let item of confirmed.items">
+            <a class="fn-oc-image" [routerLink]="['/products', item.productId]"><img [src]="item.imageUrl" [alt]="item.name" loading="lazy"></a>
+            <div class="fn-oc-description">
+              <a [routerLink]="['/products', item.productId]">{{ item.name }}</a>
+              <p>Quantity: {{ item.quantity }}</p>
+              <p class="fn-oc-muted">{{ item.unitPrice | currency:'USD' }} each</p>
+            </div>
+            <strong class="fn-oc-line-price">{{ item.unitPrice * item.quantity | currency:'USD' }}</strong>
+          </article>
+        </section>
+        <aside class="fn-oc-card fn-oc-summary" aria-labelledby="fn-oc-summary-title">
+          <h2 id="fn-oc-summary-title">Order summary</h2>
+          <div class="fn-oc-summary-row"><span>Items ({{ confirmed.totalQuantity }}):</span><span>{{ confirmed.totalPrice | currency:'USD' }}</span></div>
+          <div class="fn-oc-summary-row"><span>Shipping:</span><span>Not calculated</span></div>
+          <!-- Never use the global .total class (reserved for the header cart). -->
+          <div class="fn-oc-summary-row fn-oc-subtotal"><strong>Submitted subtotal:</strong><strong>{{ confirmed.totalPrice | currency:'USD' }}</strong></div>
+          <a class="fn-oc-primary" routerLink="/products" (click)="continueShopping()">Continue shopping</a>
+          <p class="fn-oc-muted fn-oc-note">Demo order. No actual payment was processed. Taxes and actual shipping are not calculated.</p>
+        </aside>
+      </div>
+    </ng-container>
+    <!-- Refreshing this page does not submit another order. -->
+    <ng-template #unavailable>
+      <section class="fn-oc-card">
+        <h1>Order confirmation unavailable</h1>
+        <p>No recent confirmation is available in this session. Refreshing this page does not cancel an order already submitted.</p>
+        <a class="fn-oc-primary" routerLink="/products">Continue shopping</a>
+      </section>
+    </ng-template>
+  </main>
+</div>

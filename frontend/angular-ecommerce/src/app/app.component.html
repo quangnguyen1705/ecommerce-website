@@ -1,0 +1,7 @@
+<div class="fn-shell">
+  <app-store-header *ngIf="!(isAuthPage$ | async)"></app-store-header>
+  <div class="fn-content" id="store-content" tabindex="-1">
+    <router-outlet></router-outlet>
+  </div>
+  <app-store-footer *ngIf="!(isAuthPage$ | async)"></app-store-footer>
+</div>

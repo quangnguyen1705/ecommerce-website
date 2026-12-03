@@ -1,0 +1,6 @@
+<a class="fn-cart-link" routerLink="/cart-details" aria-label="View shopping cart">
+  <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+  <span><strong>{{ totalPrice | currency:'USD' }}</strong><small>{{ totalQuantity }} items</small></span>
+</a>
+<small class="fn-cart-notice" *ngIf="(cartService.restoreState | async) === 'loading'" role="status">Restoring cart...</small>
+<small class="fn-cart-notice" *ngIf="(cartService.restoreState | async) === 'error'" role="alert"><a routerLink="/cart-details">Restore saved cart</a></small>

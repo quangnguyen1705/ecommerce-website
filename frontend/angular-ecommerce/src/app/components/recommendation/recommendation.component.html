@@ -1,0 +1,30 @@
+<!-- Shared recommendation section; backend ranking is preserved. -->
+<section class="recommendation-section" [attr.aria-label]="heading">
+  <h2>{{ heading }}</h2>
+  <p *ngIf="loading" role="status">Loading recommendations...</p>
+  <div *ngIf="error" role="alert" class="recommendation-error">
+    {{ error }} <button type="button" (click)="loadRecommendations()">Retry</button>
+  </div>
+  <p *ngIf="!loading && !error && items.length === 0">No recommendations available yet.</p>
+  <p *ngIf="cartMessage" role="status" class="cart-success">{{ cartMessage }}</p>
+  <p *ngIf="cartError" role="alert" class="recommendation-error">{{ cartError }}</p>
+
+  <div class="recommendation-grid" *ngIf="!loading && !error && items.length > 0">
+    <article class="recommendation-card" *ngFor="let item of items; let i = index; trackBy: trackByProductId">
+      <span class="rank" *ngIf="mode === 'POPULAR_PRODUCTS'">#{{ i + 1 }} Best Seller</span>
+      <a class="product-image" [routerLink]="['/products', item.productId]">
+        <img [src]="item.imageUrl" [alt]="item.productName" loading="lazy">
+      </a>
+      <a class="product-name" [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
+      <strong class="price">{{ item.unitPrice | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <!-- Optional score display for development and CS152 demonstration. -->
+      <div *ngIf="showScores" class="score">
+        Score: {{ item.recommendationScore | percent:'1.0-2' }}
+        <span>{{ item.recommendationReason }}</span>
+      </div>
+      <button type="button" class="add-button" [disabled]="addingId !== null" (click)="addToCart(item)">
+        {{ addingId === item.productId ? 'Adding...' : 'Add to cart' }}
+      </button>
+    </article>
+  </div>
+</section>

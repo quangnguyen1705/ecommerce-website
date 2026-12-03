@@ -1,0 +1,185 @@
+
+/* ==========================================
+   FN Store - Full Width Header
+   Hybrid Marketplace Design
+   ========================================== */
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+/* Main header container. */
+
+.fn-store-header {
+    position: relative;
+    width: 100%;
+    background: var(--fn-primary);
+    color: white;
+}
+
+/* Remove the previous 1600px width restriction. */
+
+.fn-header-inner,
+.fn-nav-inner {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 14px 28px;
+    gap: 24px;
+
+    box-sizing: border-box;
+}
+
+/* Main header height. */
+
+.fn-header-inner {
+    min-height: 76px;
+}
+
+/* Transparent FN Store logo. */
+
+.fn-brand {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+.fn-brand img {
+    display: block;
+    width: 190px;
+    height: 56px;
+    object-fit: contain;
+}
+
+/* Expand the search bar into available space. */
+
+.fn-header-search {
+    flex: 1 1 auto;
+    min-width: 180px;
+}
+
+/* Prevent account and cart controls from shrinking. */
+
+app-login-status,
+app-cart-status {
+    flex-shrink: 0;
+}
+
+/* Returns and Orders link. */
+
+.fn-orders {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    color: white;
+    line-height: 1.35;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.fn-orders small {
+    color: #c7d9e7;
+}
+
+/* Full-width secondary navigation. */
+
+.fn-navigation {
+    width: 100%;
+    background: var(--fn-navigation);
+}
+
+.fn-nav-inner {
+    min-height: 48px;
+    padding: 8px 28px;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* Navigation links. */
+
+.fn-nav-inner a {
+    color: #edf5fa;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+.fn-nav-inner a:hover {
+    color: #79e0f6;
+}
+
+.fn-nav-inner a.fn-active {
+    border-bottom: 2px solid #62d6f4;
+}
+
+/* Accessibility: skip navigation link. */
+
+.fn-skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: white;
+    color: #112c43;
+    padding: 8px;
+    z-index: 5;
+}
+
+.fn-skip:focus {
+    top: 8px;
+}
+
+/* Tablet responsive layout. */
+
+@media (max-width: 900px) {
+
+    .fn-header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .fn-header-search {
+        order: 5;
+        flex: 1 0 100%;
+        min-width: 0;
+    }
+
+    .fn-nav-inner {
+        padding: 8px 16px;
+        gap: 12px;
+    }
+
+}
+
+/* Mobile responsive layout. */
+
+@media (max-width: 480px) {
+
+    .fn-brand img {
+        width: 125px;
+        height: 42px;
+    }
+
+    .fn-header-inner {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .fn-nav-inner {
+        gap: 12px;
+        padding: 8px 12px;
+    }
+
+}

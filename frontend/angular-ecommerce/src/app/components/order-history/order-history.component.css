@@ -1,0 +1,24 @@
+/* Scoped styling: preserve the existing FN Store layout and colors. */
+:host { display:block; }
+.orders-page { max-width: 1050px; margin: 0 auto; padding: 130px 24px 100px; color:#202b33; }
+.breadcrumb { font-size:14px; margin-bottom:16px; background:transparent; }
+.orders-page a { color:#087ca4; text-decoration:none; }
+.orders-page a:hover { text-decoration:underline; }
+h1 { font-size:30px; margin:0 0 12px; }
+.order-card { border:1px solid #d6dce0; border-radius:10px; background:white; overflow:hidden; margin:20px 0; }
+.order-meta { display:flex; flex-wrap:wrap; gap:24px; padding:16px 20px; background:#f0f4f6; border-bottom:1px solid #d6dce0; }
+.order-meta small,.order-meta strong { display:block; }
+.order-meta small { font-size:11px; color:#52616a; letter-spacing:.04em; }
+.tracking { margin-left:auto; overflow-wrap:anywhere; font-size:12px; }
+.order-body { padding:20px; }
+.order-body h2 { font-size:20px; color:#24724f; margin:0 0 10px; }
+.order-item { display:flex; gap:20px; align-items:center; padding:16px 0; border-bottom:1px solid #edf0f2; }
+.order-item:last-child { border-bottom:0; }
+.order-item img { width:82px; height:100px; object-fit:contain; }
+.order-item p { margin:4px 0; font-size:14px; }
+.order-error,.empty-orders { border:1px solid #d6dce0; padding:20px; border-radius:8px; }
+.order-error { color:#9b2929; }
+.orders-pagination { display:flex; gap:16px; align-items:center; justify-content:center; }
+.orders-page button { border:1px solid #b8c7ce; border-radius:6px; padding:8px 16px; background:white; color:#087ca4; cursor:pointer; }
+.orders-page button:disabled { opacity:.45; cursor:default; }
+@media(max-width:650px) { .orders-page { padding:110px 12px 80px; } .tracking { margin-left:0; width:100%; } .order-meta { gap:14px; } }
