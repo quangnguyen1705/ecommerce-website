@@ -1,23 +1,9 @@
-import { Product } from './product';
+import { makeProduct } from './test-data';
 
 describe('Product', () => {
-
-  it('should create an instance', () => {
-
-    const product = new Product(
-      'SKU-001',
-      'Laptop',
-      'Test Product',
-      999.99,
-      'assets/images/products/laptop.png',
-      true,
-      10,
-      new Date(),
-      new Date()
-    );
-
-    expect(product).toBeTruthy();
-
+  it('keeps the values it was built with', () => {
+    const product = makeProduct({ id: 7, unitPrice: 20.5 });
+    expect(product.id).toBe(7);
+    expect(product.unitPrice).toBe(20.5);
   });
-
 });

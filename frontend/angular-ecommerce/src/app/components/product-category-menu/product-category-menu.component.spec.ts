@@ -1,3 +1,4 @@
+import { TEST_MODULE } from '../../testing/test-module';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProductCategoryMenuComponent } from './product-category-menu.component';
@@ -8,7 +9,8 @@ describe('ProductCategoryMenuComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProductCategoryMenuComponent ]
+      declarations: [ProductCategoryMenuComponent],
+      ...TEST_MODULE
     })
     .compileComponents();
   }));

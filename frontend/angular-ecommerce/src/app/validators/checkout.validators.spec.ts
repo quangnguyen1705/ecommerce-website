@@ -1,7 +1,9 @@
-import { Checkout.Validators } from './checkout.validators';
+import { CheckoutValidators } from './checkout.validators';
 
-describe('Checkout.Validators', () => {
-  it('should create an instance', () => {
-    expect(new Checkout.Validators()).toBeTruthy();
+describe('CheckoutValidators', () => {
+  it('turns rules into form control configs with empty values', () => {
+    const controls = CheckoutValidators.controls(CheckoutValidators.customerRules());
+    expect(Object.keys(controls)).toEqual(['firstName', 'lastName', 'email']);
+    expect(controls['email'][0]).toBe('');
   });
 });

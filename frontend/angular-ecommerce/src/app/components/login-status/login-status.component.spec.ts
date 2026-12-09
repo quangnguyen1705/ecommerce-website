@@ -1,3 +1,4 @@
+import { TEST_MODULE } from '../../testing/test-module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginStatusComponent } from './login-status.component';
@@ -8,7 +9,8 @@ describe('LoginStatusComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoginStatusComponent ]
+      declarations: [LoginStatusComponent],
+      ...TEST_MODULE
     })
     .compileComponents();
 
