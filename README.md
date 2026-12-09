@@ -10,6 +10,26 @@ FN Store là website bán hàng gồm hai phần:
 
 Đăng nhập hiện dùng Okta (OIDC). Kế hoạch phiên bản 2.0 sẽ chuyển sang Auth0.
 
+Những gì thay đổi ở từng phiên bản: xem [CHANGELOG.md](CHANGELOG.md).
+
+## Hình ảnh (v1.0)
+
+Chụp từ phiên bản 1.0 với dữ liệu mẫu trong thư mục `sql`.
+
+| Trang chủ | Danh sách sản phẩm |
+| --- | --- |
+| ![Trang chủ](docs/screenshots/v1.0/home.png) | ![Danh sách sản phẩm](docs/screenshots/v1.0/products.png) |
+
+| Chi tiết sản phẩm | Giỏ hàng |
+| --- | --- |
+| ![Chi tiết sản phẩm](docs/screenshots/v1.0/product-detail.png) | ![Giỏ hàng](docs/screenshots/v1.0/cart.png) |
+
+| Checkout | Điện thoại |
+| --- | --- |
+| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Trang chủ trên điện thoại](docs/screenshots/v1.0/home-mobile.png) |
+
+Khi có phiên bản mới, thêm ảnh vào `docs/screenshots/<phiên-bản>/` và cập nhật mục này cùng `CHANGELOG.md`.
+
 ---
 
 ## 1. Cài đặt công cụ
@@ -163,7 +183,7 @@ Mỗi phiên bản phát hành được gắn tag (`v1.0`, `v2.0`, …) để c�
    ```
 
 4. Trên GitHub, bấm **Compare & pull request**. Chọn **base** là `release/v2.0` (không phải `main`).
-5. Trong mô tả PR, ghi: làm gì, vì sao, cách test, ảnh chụp màn hình nếu có thay đổi giao diện.
+5. Trong mô tả PR, ghi: làm gì, vì sao, cách test, ảnh chụp màn hình nếu có thay đổi giao diện. Thêm một dòng vào mục đang phát triển trong `CHANGELOG.md`.
 6. Chờ review. Sửa theo góp ý bằng commit mới trên cùng nhánh, PR sẽ tự cập nhật.
 7. Khi được duyệt thì merge. Xoá nhánh sau khi merge.
 
