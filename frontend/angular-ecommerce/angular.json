@@ -39,6 +39,7 @@
               "src/styles/themes/theme-a.css",
               "src/styles/themes/theme-b.css",
               "src/styles/themes/theme-c.css",
+              "src/styles/ui.css",
               "src/styles.css"
             ],
             "scripts": []

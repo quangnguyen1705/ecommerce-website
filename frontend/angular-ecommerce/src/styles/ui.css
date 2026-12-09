@@ -1,0 +1,41 @@
+/*
+ * FN Store v2.0 shared UI pieces (theme-aware). Built from the Stitch designs in
+ * the project's design folder and the ui-ux-pro-max checklist:
+ * line icons only, one orange call to action per view, 44px tap targets, visible focus.
+ */
+.fn-container { width:100%; max-width:1280px; margin:0 auto; padding-left:var(--fn-space-6); padding-right:var(--fn-space-6); }
+@media (max-width:900px) { .fn-container { padding-left:var(--fn-space-4); padding-right:var(--fn-space-4); } }
+
+.fn-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--fn-space-2); min-height:48px; padding:0 var(--fn-space-5); border:1px solid transparent; border-radius:var(--fn-radius); font-family:var(--fn-font-body); font-size:var(--fn-text-md); font-weight:600; line-height:1; text-decoration:none; cursor:pointer; transition:background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease; }
+.fn-btn:hover { text-decoration:none; }
+.fn-btn-sm { min-height:40px; padding:0 var(--fn-space-4); font-size:var(--fn-text-sm); }
+.fn-btn-block { width:100%; }
+.fn-btn-cta { background:var(--fn-color-cta); color:var(--fn-color-on-cta); }
+.fn-btn-cta:hover { color:var(--fn-color-on-cta); filter:brightness(.92); }
+.fn-btn-primary { background:var(--fn-color-primary); color:var(--fn-color-on-primary); }
+.fn-btn-primary:hover { color:var(--fn-color-on-primary); filter:brightness(1.25); }
+.fn-btn-outline { background:var(--fn-color-surface); border-color:var(--fn-color-primary); color:var(--fn-color-primary); }
+.fn-btn-outline:hover { background:var(--fn-color-tint); color:var(--fn-color-primary); }
+.fn-btn-ghost { background:transparent; border-color:var(--fn-color-border); color:var(--fn-color-text); }
+.fn-btn-ghost:hover { border-color:var(--fn-color-text-muted); color:var(--fn-color-text); }
+.fn-btn:disabled { background:var(--fn-color-border); border-color:var(--fn-color-border); color:var(--fn-color-text-muted); cursor:not-allowed; filter:none; }
+.fn-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:var(--fn-tap-target); height:var(--fn-tap-target); border:1px solid transparent; border-radius:var(--fn-radius); background:none; color:inherit; cursor:pointer; }
+
+.fn-pill { display:inline-flex; align-items:center; gap:var(--fn-space-1); padding:var(--fn-space-1) var(--fn-space-3); border-radius:var(--fn-radius-pill); background:var(--fn-color-tint); color:var(--fn-color-primary); font-size:var(--fn-text-xs); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+
+.fn-section-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--fn-space-2) var(--fn-space-4); margin-bottom:var(--fn-space-5); }
+.fn-section-head h2 { margin:0; font-size:28px; font-weight:700; line-height:1.2; color:var(--fn-color-primary); }
+.fn-section-head p { margin:var(--fn-space-1) 0 0; color:var(--fn-color-text-muted); }
+.fn-more-link { display:inline-flex; align-items:center; gap:var(--fn-space-1); min-height:var(--fn-tap-target); color:var(--fn-color-primary); font-weight:600; text-decoration:none; }
+.fn-more-link:hover { color:var(--fn-color-link); text-decoration:underline; }
+
+.fn-breadcrumb ol { display:flex; flex-wrap:wrap; gap:var(--fn-space-2); margin:0; padding:0; list-style:none; font-size:var(--fn-text-sm); color:var(--fn-color-text-muted); }
+.fn-breadcrumb li + li::before { content:'/'; margin-right:var(--fn-space-2); color:var(--fn-color-border); }
+.fn-breadcrumb a { color:var(--fn-color-text-muted); text-decoration:none; }
+.fn-breadcrumb a:hover { color:var(--fn-color-link); text-decoration:underline; }
+
+.fn-visually-hidden { position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.fn-shell a:focus-visible, .fn-shell button:focus-visible, .fn-shell input:focus-visible, .fn-shell select:focus-visible, .fn-shell summary:focus-visible { outline:var(--fn-focus-ring); outline-offset:2px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:0s !important; animation-duration:0s !important; } }
