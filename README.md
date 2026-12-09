@@ -1,59 +1,59 @@
 # FN Store – E-commerce Web Application
 
-FN Store là website bán hàng gồm hai phần:
+FN Store is an online shop with two parts:
 
-| Thư mục | Công nghệ | Mô tả |
+| Folder | Stack | What it is |
 | --- | --- | --- |
-| `backend/ecommerce-api` | Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB | REST API tại `http://localhost:8080/api` |
-| `frontend/angular-ecommerce` | Angular 14, Bootstrap, ng-bootstrap | Giao diện tại `http://localhost:4200` |
-| `sql` | MariaDB dump | Tạo database `ecommerce` và dữ liệu mẫu |
+| `backend/ecommerce-api` | Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB | REST API at `http://localhost:8080/api` |
+| `frontend/angular-ecommerce` | Angular 14, Bootstrap, ng-bootstrap | Storefront at `http://localhost:4200` |
+| `sql` | MariaDB dump | Creates the `ecommerce` database with sample data |
 
-Đăng nhập hiện dùng Okta (OIDC). Kế hoạch phiên bản 2.0 sẽ chuyển sang Auth0.
+Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
 
-Những gì thay đổi ở từng phiên bản: xem [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-## Hình ảnh (v1.0)
+## Screenshots (v1.0)
 
-Chụp từ phiên bản 1.0 với dữ liệu mẫu trong thư mục `sql`.
+Taken from version 1.0 with the sample data in `sql`.
 
-| Trang chủ | Danh sách sản phẩm |
+| Home | Product list |
 | --- | --- |
-| ![Trang chủ](docs/screenshots/v1.0/home.png) | ![Danh sách sản phẩm](docs/screenshots/v1.0/products.png) |
+| ![Home](docs/screenshots/v1.0/home.png) | ![Product list](docs/screenshots/v1.0/products.png) |
 
-| Chi tiết sản phẩm | Giỏ hàng |
+| Product detail | Cart |
 | --- | --- |
-| ![Chi tiết sản phẩm](docs/screenshots/v1.0/product-detail.png) | ![Giỏ hàng](docs/screenshots/v1.0/cart.png) |
+| ![Product detail](docs/screenshots/v1.0/product-detail.png) | ![Cart](docs/screenshots/v1.0/cart.png) |
 
-| Checkout | Điện thoại |
+| Checkout | Phone |
 | --- | --- |
-| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Trang chủ trên điện thoại](docs/screenshots/v1.0/home-mobile.png) |
+| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Home on a phone](docs/screenshots/v1.0/home-mobile.png) |
 
-Khi có phiên bản mới, thêm ảnh vào `docs/screenshots/<phiên-bản>/` và cập nhật mục này cùng `CHANGELOG.md`.
+When a new version ships, add its screenshots under `docs/screenshots/<version>/` and update this section and `CHANGELOG.md`.
 
 ---
 
-## 1. Cài đặt công cụ
+## 1. Install the tools
 
-| Công cụ | Phiên bản | Ghi chú |
+| Tool | Version | Notes |
 | --- | --- | --- |
-| [Git](https://git-scm.com/downloads) | mới nhất | |
-| [JDK](https://adoptium.net/) | 17 | Không cần cài Maven, repo có sẵn Maven Wrapper (`mvnw`) |
-| [Node.js](https://nodejs.org/) | 16.x hoặc 18.x LTS | Angular 14 hỗ trợ chính thức Node 14.15+ và 16.10+ |
-| [MariaDB](https://mariadb.org/download/) | 10.4 trở lên | Hoặc XAMPP có sẵn MariaDB |
-| IDE (tuỳ chọn) | | IntelliJ IDEA hoặc VS Code |
+| [Git](https://git-scm.com/downloads) | latest | |
+| [JDK](https://adoptium.net/) | 17 | You don't need Maven; the repo has the Maven Wrapper (`mvnw`) |
+| [Node.js](https://nodejs.org/) | 16.x or 18.x LTS | Angular 14 officially supports Node 14.15+ and 16.10+ |
+| [MariaDB](https://mariadb.org/download/) | 10.4 or newer | XAMPP ships with MariaDB too |
+| IDE (optional) | | IntelliJ IDEA or VS Code |
 
-Kiểm tra sau khi cài:
+Check that everything is installed:
 
 ```bash
 git --version
-java -version      # phải là 17
+java -version      # should say 17
 node -v
 npm -v
 ```
 
 ---
 
-## 2. Tải mã nguồn
+## 2. Get the code
 
 ```bash
 git clone https://github.com/quangnguyen1705/ecommerce-website.git
@@ -62,49 +62,49 @@ cd ecommerce-website
 
 ---
 
-## 3. Tạo database
+## 3. Set up the database
 
-1. Khởi động MariaDB.
-2. Tạo user cho ứng dụng (đặt mật khẩu của riêng bạn):
+1. Start MariaDB.
+2. Create a user for the app (pick your own password):
 
    ```sql
-   CREATE USER 'ecommerceapp'@'localhost' IDENTIFIED BY 'mat-khau-cua-ban';
+   CREATE USER 'ecommerceapp'@'localhost' IDENTIFIED BY 'your-password';
    GRANT ALL PRIVILEGES ON ecommerce.* TO 'ecommerceapp'@'localhost';
    FLUSH PRIVILEGES;
    ```
 
-3. Import các file trong thư mục `sql`. Mỗi file tự tạo database `ecommerce` nếu chưa có và tạm tắt kiểm tra khoá ngoại, nên thứ tự không quan trọng.
+3. Import the files in `sql`. Each file creates the `ecommerce` database if it's missing and turns off foreign key checks while it runs, so the order doesn't matter.
 
-   Bằng dòng lệnh (macOS/Linux, hoặc Git Bash trên Windows):
+   From a terminal (macOS/Linux, or Git Bash on Windows):
 
    ```bash
    for f in sql/*.sql; do mariadb -u root -p < "$f"; done
    ```
 
-   Bản MariaDB cũ dùng lệnh `mysql` thay cho `mariadb`.
+   Older MariaDB installs call the client `mysql` instead of `mariadb`.
 
-   Hoặc dùng HeidiSQL, DBeaver, phpMyAdmin: mở từng file trong `sql` và chạy.
+   You can also open each file in HeidiSQL, DBeaver or phpMyAdmin and run it.
 
 ---
 
-## 4. Chạy backend
+## 4. Run the backend
 
-Profile `dev` đọc tài khoản database từ **biến môi trường**. Hãy luôn đặt `DB_PASSWORD` bằng mật khẩu của bạn.
+The `dev` profile reads the database login from **environment variables**. Always set `DB_PASSWORD` to your own password.
 
-| Biến | Bắt buộc | Mặc định |
+| Variable | Required | Default |
 | --- | --- | --- |
-| `DB_PASSWORD` | Có | (đặt mật khẩu của bạn) |
-| `DB_USERNAME` | Không | `ecommerceapp` |
-| `FRONTEND_URL` | Không | `http://localhost:4200` |
-| `OKTA_ISSUER`, `OKTA_AUDIENCE` | Không ở môi trường dev | giá trị trong `application-dev.properties` |
+| `DB_PASSWORD` | Yes | (set your own) |
+| `DB_USERNAME` | No | `ecommerceapp` |
+| `FRONTEND_URL` | No | `http://localhost:4200` |
+| `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
 
-Chạy với profile `dev`:
+Run it with the `dev` profile:
 
 **Windows (PowerShell)**
 
 ```powershell
 cd backend/ecommerce-api
-$env:DB_PASSWORD="mat-khau-cua-ban"
+$env:DB_PASSWORD="your-password"
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
 ```
 
@@ -112,19 +112,19 @@ $env:DB_PASSWORD="mat-khau-cua-ban"
 
 ```bash
 cd backend/ecommerce-api
-export DB_PASSWORD="mat-khau-cua-ban"
+export DB_PASSWORD="your-password"
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-**IntelliJ IDEA:** mở `EcommerceApiApplication`, vào *Run › Edit Configurations*, đặt *Active profiles* = `dev` và thêm `DB_PASSWORD=...` vào *Environment variables*.
+**IntelliJ IDEA:** open `EcommerceApiApplication`, go to *Run › Edit Configurations*, set *Active profiles* to `dev` and add `DB_PASSWORD=...` under *Environment variables*.
 
-Kiểm tra: mở http://localhost:8080/api/products, thấy danh sách sản phẩm dạng JSON là được.
+To check it works, open http://localhost:8080/api/products. You should get the product list as JSON.
 
-> Không bao giờ commit mật khẩu vào repo.
+> Never commit a password to the repo.
 
 ---
 
-## 5. Chạy frontend
+## 5. Run the frontend
 
 ```bash
 cd frontend/angular-ecommerce
@@ -132,33 +132,33 @@ npm install
 npx ng serve
 ```
 
-Mở http://localhost:4200.
+Then open http://localhost:4200.
 
 ---
 
-## 6. Quy trình làm việc và tạo Pull Request
+## 6. Branches and pull requests
 
-### Các nhánh
+### Branches
 
-| Nhánh | Dùng để |
+| Branch | Used for |
 | --- | --- |
-| `main` | Bản ổn định đang dùng. Không commit trực tiếp. |
-| `release/v2.0` | Gom các thay đổi của phiên bản 2.0 (UX mới, Auth0). |
-| `feature/...`, `fix/...`, `docs/...` | Mỗi việc một nhánh, tách ra từ nhánh `release` đang làm. |
+| `main` | The stable version. Don't commit to it directly. |
+| `release/v2.0` | Collects everything for version 2.0 (new UX, Auth0). |
+| `feature/...`, `fix/...`, `docs/...` | One branch per piece of work, created from the release branch you're working on. |
 
-Mỗi phiên bản phát hành được gắn tag (`v1.0`, `v2.0`, …) để có thể quay lại bất cứ lúc nào.
+Every release gets a tag (`v1.0`, `v2.0`, …) so you can always go back to it.
 
-### Các bước tạo PR
+### Opening a pull request
 
-1. Cập nhật nhánh gốc và tạo nhánh mới:
+1. Update the base branch and create your own:
 
    ```bash
    git checkout release/v2.0
    git pull
-   git checkout -b feature/ten-tinh-nang
+   git checkout -b feature/your-feature
    ```
 
-2. Code, rồi kiểm tra trước khi commit:
+2. Make your changes, then check them before committing:
 
    ```bash
    # frontend
@@ -168,25 +168,25 @@ Mỗi phiên bản phát hành được gắn tag (`v1.0`, `v2.0`, …) để c�
 
    # backend
    cd backend/ecommerce-api
-   ./mvnw test        # cần MariaDB đang chạy và đã đặt DB_PASSWORD
+   ./mvnw test        # needs MariaDB running and DB_PASSWORD set
    ```
 
-3. Commit với nội dung ngắn gọn, rõ việc đã làm:
+3. Commit with a short message that says what you did, and push:
 
    ```bash
    git add .
    git commit -m "Add price filter to product list"
-   git push -u origin feature/ten-tinh-nang
+   git push -u origin feature/your-feature
    ```
 
-4. Trên GitHub, bấm **Compare & pull request**. Chọn **base** là `release/v2.0` (không phải `main`).
-5. Trong mô tả PR, ghi: làm gì, vì sao, cách test, ảnh chụp màn hình nếu có thay đổi giao diện. Thêm một dòng vào mục đang phát triển trong `CHANGELOG.md`.
-6. Chờ review. Sửa theo góp ý bằng commit mới trên cùng nhánh, PR sẽ tự cập nhật.
-7. Khi được duyệt thì merge. Xoá nhánh sau khi merge.
+4. On GitHub, click **Compare & pull request**. Set **base** to `release/v2.0`, not `main`.
+5. In the description, say what you changed, why, and how to test it. Add screenshots if the UI changed, and add a line to the in-progress section of `CHANGELOG.md`.
+6. Wait for review. Fix review comments with new commits on the same branch; the PR updates by itself.
+7. Merge once it's approved, then delete the branch.
 
-### Phát hành phiên bản
+### Releasing a version
 
-Khi `release/v2.0` hoàn tất và đã test: mở PR từ `release/v2.0` vào `main`, merge, rồi gắn tag:
+When `release/v2.0` is finished and tested, open a PR from `release/v2.0` into `main`, merge it, then tag the release:
 
 ```bash
 git checkout main
@@ -197,12 +197,12 @@ git push origin v2.0
 
 ---
 
-## 7. Lỗi thường gặp
+## 7. Common problems
 
-| Lỗi | Cách xử lý |
+| Problem | Fix |
 | --- | --- |
-| `Access denied for user 'ecommerceapp'` | Chưa đặt `DB_PASSWORD` hoặc sai mật khẩu. |
-| `Could not resolve placeholder 'fnstore.cors.allowed-origins'` | Chưa bật profile `dev`. |
-| Frontend gọi API bị lỗi CORS | Backend chưa chạy, hoặc `FRONTEND_URL` không khớp địa chỉ frontend. |
-| `ng: command not found` | Dùng `npx ng ...` thay cho `ng ...`. |
-| Port 8080 hoặc 4200 đã bị dùng | Tắt ứng dụng đang chiếm port, hoặc đặt `SERVER_PORT` cho backend / `npx ng serve --port 4300` cho frontend. |
+| `Access denied for user 'ecommerceapp'` | `DB_PASSWORD` isn't set, or the password is wrong. |
+| `Could not resolve placeholder 'fnstore.cors.allowed-origins'` | The `dev` profile isn't active. |
+| The frontend gets CORS errors calling the API | The backend isn't running, or `FRONTEND_URL` doesn't match the frontend's address. |
+| `ng: command not found` | Use `npx ng ...` instead of `ng ...`. |
+| Port 8080 or 4200 is already in use | Stop whatever is using it, or set `SERVER_PORT` for the backend / run `npx ng serve --port 4300` for the frontend. |
