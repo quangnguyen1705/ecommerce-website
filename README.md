@@ -12,6 +12,18 @@ Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
+## UX update: before and after (v2.0, in progress)
+
+The v2.0 redesign is done page by page. Each row is added when that page's pull request is merged.
+
+| | Before (v1.0) | After (v2.0) |
+| --- | --- | --- |
+| Home | ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Home, v2.0](docs/screenshots/v2.0/home.png) |
+| Phone | ![Home on a phone, v1.0](docs/screenshots/v1.0/home-mobile.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
+| Product list | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Product list, v2.0](docs/screenshots/v2.0/products.png) |
+
+Still to come: product detail, cart, checkout and order history.
+
 ## Screenshots (v1.0)
 
 Taken from version 1.0 with the sample data in `sql`.

@@ -15,9 +15,12 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
 - **Docs:** added `README.md` (setup guide, pull request workflow) and this file.
 - **New header, footer and home page (theme A):** search bar, account menu, Orders link and cart badge in the header; a category bar with Best sellers; a hero, category cards and best sellers on the home page; a footer with shop and account links. Works on phones (390px).
 
-| Home | Home on a phone |
-| --- | --- |
-| ![Home, v2.0](docs/screenshots/v2.0/home.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
+
+| | Before (v1.0) | After (v2.0) |
+| --- | --- | --- |
+| Home | ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Home, v2.0](docs/screenshots/v2.0/home.png) |
+| Phone | ![Home on a phone, v1.0](docs/screenshots/v1.0/home-mobile.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
+| Product list | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Product list, v2.0](docs/screenshots/v2.0/products.png) |
 
 ### Planned
 
