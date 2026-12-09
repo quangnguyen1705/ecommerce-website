@@ -20,5 +20,9 @@ Project facts the `dev-workflow`, `testing` and `docs-writing` skills rely on.
 - Repo docs (README, CHANGELOG, PR descriptions, comments) are written in English. The owner chats in Vietnamese.
 - UI changes: before/after screenshots in the PR; release screenshots go in `docs/screenshots/<version>/`.
 
+## Design tools
+- `.claude/skills/ui-ux-pro-max`: use it for UI and UX work (`python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --stack angular`). Its picks never override the theme A tokens.
+- `.mcp.json`: Google Stitch (`STITCH_API_KEY`) and 21st.dev (`API_KEY_21ST`). Treat their React/Tailwind output as a reference and rebuild it in Angular with the tokens.
+
 ## v2.0 plan
 New UX (theme A), Vietnamese/English, multiple currencies with a daily exchange rate (ExchangeRate-API), guest checkout, sign-in moving from Okta to Auth0. See `CHANGELOG.md`.

@@ -200,6 +200,35 @@ git push origin v2.0
 
 ---
 
+## Design tools for Claude Code
+
+The repo ships with UX tools that Claude Code picks up when you open the project.
+
+| Tool | What it does | Setup |
+| --- | --- | --- |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill (`.claude/skills/ui-ux-pro-max`) | Local database of UI styles, palettes, font pairings and UX rules, with Angular guidelines. Runs offline with Python 3. | None. Ask for UI work, or type `/ui-ux-pro-max`. |
+| [Google Stitch](https://stitch.withgoogle.com) MCP (`.mcp.json`) | Generates screen designs and HTML from a prompt. | Create a key in Stitch: profile picture > Stitch settings > API Keys. Set `STITCH_API_KEY`. |
+| [21st.dev](https://21st.dev/mcp) MCP (`.mcp.json`) | Searches and generates UI components. Search is free; component retrieval and generation are paid. | Create a key at https://21st.dev/mcp. Set `API_KEY_21ST`. |
+
+Set the keys in your shell before starting Claude Code (never commit them):
+
+```bash
+export STITCH_API_KEY=...
+export API_KEY_21ST=...
+claude
+```
+
+Claude Code asks once whether to trust the servers in `.mcp.json`. Run `/mcp` to check they are connected.
+
+Stitch and 21st.dev mostly produce React or Tailwind code. Use their output as a reference and rebuild it as Angular components that use the tokens in `src/styles/tokens.css`.
+
+To use the skill in other projects, install it as a plugin inside Claude Code:
+
+```
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+```
+
 ## 7. Common problems
 
 | Problem | Fix |
