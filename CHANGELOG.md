@@ -1,41 +1,41 @@
-# Lịch sử phiên bản
+# Changelog
 
-Ghi lại những gì thay đổi ở mỗi phiên bản của FN Store. Phiên bản mới nhất ở trên cùng.
+What changed in each version of FN Store. Newest first.
 
-## [2.0] - Đang phát triển (nhánh `release/v2.0`)
+## [2.0] - In progress (branch `release/v2.0`)
 
-Mục tiêu: giao diện (UX) mới, đa ngôn ngữ, nhiều loại tiền tệ, mua hàng không cần tài khoản và đăng nhập bằng Auth0.
+Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in through Auth0.
 
-### Đã xong
+### Done
 
-- **Nền tảng giao diện:** thêm design token dùng chung (`src/styles/tokens.css`) và ba theme: A "Hiện đại, gọn gàng" (mặc định), B "Tươi sáng, thân thiện", C "Công nghệ, cá tính". Đổi theme bằng `ACTIVE_THEME` trong `src/app/config/theme-config.ts`.
-- **Font tự host:** Inter, Nunito Sans, Space Grotesk qua gói `@fontsource`.
-- **Bootstrap:** từ bản thử nghiệm `6.0.0-alpha.2` về bản ổn định `~5.2.3`.
-- **Bảo mật:** mật khẩu database đọc từ biến môi trường `DB_PASSWORD`, không còn ghi trong code. Thêm `.env.example`.
-- **Tài liệu:** thêm `README.md` (hướng dẫn cài đặt, quy trình PR) và file này.
+- **UI foundation:** shared design tokens (`src/styles/tokens.css`) and three themes: A "Modern and clean" (default), B "Bright and friendly" and C "Tech and bold". Switch with `ACTIVE_THEME` in `src/app/config/theme-config.ts`.
+- **Self-hosted fonts:** Inter, Nunito Sans and Space Grotesk through `@fontsource`.
+- **Bootstrap:** moved from the pre-release `6.0.0-alpha.2` to the stable `~5.2.3`.
+- **Security:** the database password comes from the `DB_PASSWORD` environment variable instead of being in the code. Added `.env.example`.
+- **Docs:** added `README.md` (setup guide, pull request workflow) and this file.
 
-### Dự kiến
+### Planned
 
-- Làm lại giao diện: header, footer, danh sách sản phẩm (sắp xếp, lọc theo giá), chi tiết sản phẩm, giỏ hàng, checkout, lịch sử đơn hàng.
-- Đa ngôn ngữ: tiếng Việt và tiếng Anh, đổi ngay trên header.
-- Nhiều loại tiền tệ, quy đổi theo tỷ giá cập nhật hằng ngày; mỗi đơn lưu tỷ giá lúc đặt.
-- Khách vãng lai đặt hàng bằng email; mời đăng ký thành viên sau khi đặt.
-- Chuyển đăng nhập từ Okta sang Auth0 (Universal Login, đăng ký, quên mật khẩu, đăng nhập Google).
+- New UI for the header, footer, product list (sorting, price filter), product detail, cart, checkout and order history.
+- Vietnamese and English, switchable from the header.
+- Multiple currencies, converted with an exchange rate that updates daily. Each order keeps the rate it was placed at.
+- Guest checkout with just an email, with an invitation to sign up afterwards.
+- Sign-in moves from Okta to Auth0 (Universal Login, sign-up, password reset, Google sign-in).
 
 ## [1.0] - 2026-12-03
 
-Phiên bản đầu tiên (tag `v1.0`).
+First version (tag `v1.0`).
 
-| Trang chủ | Danh sách sản phẩm |
+| Home | Product list |
 | --- | --- |
-| ![Trang chủ v1.0](docs/screenshots/v1.0/home.png) | ![Danh sách sản phẩm v1.0](docs/screenshots/v1.0/products.png) |
+| ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Product list, v1.0](docs/screenshots/v1.0/products.png) |
 
-### Tính năng
+### Features
 
-- **Cửa hàng:** trang chủ, danh sách sản phẩm có phân trang, lọc theo danh mục (Books, Coffee Mugs, Mouse Pads, Luggage Tags), tìm kiếm theo tên.
-- **Chi tiết sản phẩm** kèm mục "You may also like".
-- **Gợi ý sản phẩm:** sản phẩm liên quan (theo danh mục, giá gần nhau, độ phổ biến) và trang Best Sellers.
-- **Giỏ hàng:** lưu trên trình duyệt (localStorage), tăng giảm số lượng, xoá sản phẩm.
-- **Checkout 4 bước:** thông tin liên hệ, địa chỉ giao hàng, địa chỉ thanh toán, phương thức thanh toán. Chưa xử lý thanh toán thật.
-- **Tài khoản:** đăng nhập bằng Okta, xem lịch sử đơn hàng (chỉ khi đã đăng nhập).
-- **Backend:** Spring Boot 2.7 + MariaDB, REST API chỉ đọc cho sản phẩm và danh mục, API đặt hàng và lịch sử đơn được bảo vệ bằng JWT.
+- **Store:** home page, paged product list, filtering by category (Books, Coffee Mugs, Mouse Pads, Luggage Tags) and search by name.
+- **Product detail** with a "You may also like" section.
+- **Recommendations:** related products (by category, similar price and popularity) and a Best Sellers page.
+- **Cart:** kept in the browser (localStorage); change quantities or remove items.
+- **Four-step checkout:** contact details, shipping address, billing address and payment method. No real payment is taken.
+- **Account:** sign in with Okta and see your order history (signed-in users only).
+- **Backend:** Spring Boot 2.7 with MariaDB. Products and categories are read-only REST endpoints; placing an order and order history are protected by JWT.
