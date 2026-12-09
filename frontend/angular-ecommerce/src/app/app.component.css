@@ -1,3 +1,10 @@
 :host { display:block; min-height:100vh; }
 .fn-shell { display:flex; flex-direction:column; min-height:100vh; background:var(--fn-color-bg); }
 .fn-content { flex:1; min-width:0; }
+
+/* Minimal checkout header (Stitch "Checkout" design). */
+.fn-checkout-header { background:var(--fn-color-surface); border-bottom:1px solid var(--fn-color-border); }
+.fn-checkout-header-inner { display:flex; align-items:center; justify-content:space-between; min-height:64px; }
+.fn-checkout-header img { display:block; height:36px; width:auto; }
+.fn-back-to-cart { display:inline-flex; align-items:center; gap:var(--fn-space-1); min-height:var(--fn-tap-target); color:var(--fn-color-primary); font-size:var(--fn-text-sm); font-weight:600; text-decoration:none; }
+.fn-back-to-cart:hover { color:var(--fn-color-link); text-decoration:underline; }

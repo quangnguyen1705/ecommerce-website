@@ -1,11 +1,12 @@
-<div class="fn-checkout" *ngIf="checkoutFormGroup">
-  <div class="fn-checkout-heading"><div><p class="fn-eyebrow">FN STORE / CHECKOUT</p><h1>Checkout</h1></div><a routerLink="/cart-details">Return to cart</a></div>
+<div class="fn-container fn-checkout" *ngIf="checkoutFormGroup">
+  <nav class="fn-breadcrumb" aria-label="Breadcrumb"><ol><li><a routerLink="/">Home</a></li><li><a routerLink="/cart-details">Cart</a></li><li aria-current="page">Checkout</li></ol></nav>
+  <div class="fn-checkout-heading"><h1>Checkout</h1><p class="fn-secure"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Demo checkout, no payment is taken</p></div>
   <form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()" class="fn-checkout-grid" novalidate>
     <div class="fn-checkout-steps">
-      <p class="fn-progress">{{ activeStep === 0 ? 'All 4 steps completed' : (editingStep !== null ? 'Editing step ' + activeStep : 'Step ' + activeStep + ' of 4') }}</p>
-      <progress max="4" [value]="completedCount" aria-label="Checkout progress"></progress>
+      <div class="fn-progress-wrap"><p class="fn-progress">{{ activeStep === 0 ? 'All 4 steps completed' : (editingStep !== null ? 'Editing step ' + activeStep : 'Step ' + activeStep + ' of 4') }}</p>
+      <progress max="4" [value]="completedCount" aria-label="Checkout progress"></progress></div>
       <section class="fn-step" formGroupName="customer" [class.fn-active]="activeStep === 1">
-        <div class="fn-step-heading"><h2><span>{{ completedSteps[0] ? '✓' : '1' }}</span>Contact information</h2><button type="button" class="fn-edit" *ngIf="completedSteps[0] && activeStep !== 1 && !submitted && !submitting && editingStep === null" (click)="editStep(1)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[0]"><ng-container *ngIf="!completedSteps[0]">1</ng-container><svg *ngIf="completedSteps[0]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Contact information</h2><button type="button" class="fn-edit" *ngIf="completedSteps[0] && activeStep !== 1 && !submitted && !submitting && editingStep === null" (click)="editStep(1)">Edit</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[0] && activeStep !== 1">{{ group('customer').value.firstName }} {{ group('customer').value.lastName }} · {{ group('customer').value.email }}</p>
         <div *ngIf="activeStep === 1 && !submitted">
 
@@ -26,7 +27,7 @@
         </div>
       </section>
       <section class="fn-step" formGroupName="shippingAddress" [class.fn-active]="activeStep === 2">
-        <div class="fn-step-heading"><h2><span>{{ completedSteps[1] ? '✓' : '2' }}</span>Shipping address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[1] && activeStep !== 2 && !submitted && !submitting && editingStep === null" (click)="editStep(2)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[1]"><ng-container *ngIf="!completedSteps[1]">2</ng-container><svg *ngIf="completedSteps[1]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Shipping address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[1] && activeStep !== 2 && !submitted && !submitting && editingStep === null" (click)="editStep(2)">Edit</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[1] && activeStep !== 2">{{ group('shippingAddress').value.street }}, {{ group('shippingAddress').value.city }}, {{ group('shippingAddress').value.state }} {{ group('shippingAddress').value.zipCode }}, {{ countryName(group('shippingAddress').value.country) }}</p>
         <div *ngIf="activeStep === 2 && !submitted">
 
@@ -63,7 +64,7 @@
         </div>
       </section>
       <section class="fn-step" formGroupName="billingAddress" [class.fn-active]="activeStep === 3">
-        <div class="fn-step-heading"><h2><span>{{ completedSteps[2] ? '✓' : '3' }}</span>Billing address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[2] && activeStep !== 3 && !submitted && !submitting && editingStep === null" (click)="editStep(3)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[2]"><ng-container *ngIf="!completedSteps[2]">3</ng-container><svg *ngIf="completedSteps[2]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Billing address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[2] && activeStep !== 3 && !submitted && !submitting && editingStep === null" (click)="editStep(3)">Edit</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[2] && activeStep !== 3">{{ sameAddress ? 'Same as shipping address' : group('billingAddress').value.street + ', ' + group('billingAddress').value.city + ', ' + group('billingAddress').value.state + ' ' + group('billingAddress').value.zipCode + ', ' + countryName(group('billingAddress').value.country) }}</p>
         <div *ngIf="activeStep === 3 && !submitted"><label class="fn-same-address"><input type="checkbox" [checked]="sameAddress" (change)="copyShippingAddressToBillingAddress($event)"> Use shipping address as billing address</label>
           <p class="fn-error" *ngIf="sameAddress && (countriesError || statesError.billingAddress)">{{ countriesError || statesError.billingAddress }}</p>
@@ -102,11 +103,11 @@
         </div>
       </section>
       <section class="fn-step" formGroupName="creditCard" [class.fn-active]="activeStep === 4 && !submitted">
-        <div class="fn-step-heading"><h2><span>{{ completedSteps[3] ? '✓' : '4' }}</span>Payment method</h2><button type="button" class="fn-edit" *ngIf="completedSteps[3] && activeStep !== 4 && !submitted && !submitting && editingStep === null" (click)="editStep(4)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[3]"><ng-container *ngIf="!completedSteps[3]">4</ng-container><svg *ngIf="completedSteps[3]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Payment method</h2><button type="button" class="fn-edit" *ngIf="completedSteps[3] && activeStep !== 4 && !submitted && !submitting && editingStep === null" (click)="editStep(4)">Edit</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[3] && activeStep !== 4">{{ paymentSummary }}</p>
         <div *ngIf="activeStep === 4 && !submitted">
           <p class="fn-demo">Test card information only. Do not enter real card details. No payment will be processed.</p>
-          <div class="fn-card-brands"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>DISCOVER</span></div>
+          <div class="fn-card-brands" aria-label="Accepted test cards"><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Discover</span></div>
           <div class="fn-fields">
             <div class="fn-field fn-field-full">
               <label for="payment-cardType">Card type</label>
@@ -150,10 +151,17 @@
       </section>
     </div>
     <aside #orderSummary class="fn-summary" tabindex="-1" aria-label="Order summary">
-      <h2>Order Summary</h2>
-      <div class="fn-summary-row"><span>Items ({{ submitted ? placedTotalQuantity : totalQuantity }}):</span><span>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</span></div>
-      <div class="fn-summary-row"><span>Shipping:</span><span class="fn-free">FREE</span></div>
-      <div class="fn-summary-total"><span>Subtotal:</span><strong>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</strong></div>
+      <h2>Order summary</h2>
+      <ul class="fn-summary-items" *ngIf="!submitted && summaryItems.length > 0">
+        <li *ngFor="let item of summaryItems">
+          <span class="fn-summary-thumb"><img [src]="item.imageUrl" alt="" width="48" height="48"><span class="fn-summary-qty" [attr.aria-label]="'Quantity ' + item.quantity">{{ item.quantity }}</span></span>
+          <span class="fn-summary-name">{{ item.name }}</span>
+          <span class="fn-summary-price">{{ item.quantity * item.unitPrice | currency:'USD' }}</span>
+        </li>
+      </ul>
+      <div class="fn-summary-row"><span>Items ({{ submitted ? placedTotalQuantity : totalQuantity }})</span><span>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</span></div>
+      <div class="fn-summary-row"><span>Shipping</span><span class="fn-free">Free</span></div>
+      <div class="fn-summary-total"><span>Total</span><strong>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</strong></div>
       <button #placeOrderButton type="submit" class="fn-place-order" [disabled]="!canPlaceOrder">{{ submitting ? 'Placing your order...' : 'Place your order' }}</button>
       <p class="fn-success" role="status" *ngIf="submitted">Order tracking number: {{ orderTrackingNumber }}. <a routerLink="/order-confirmation">View order confirmation</a></p>
       <p class="fn-error" role="alert" *ngIf="orderError">{{ orderError }}</p>
