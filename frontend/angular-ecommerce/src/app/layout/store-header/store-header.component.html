@@ -5,16 +5,21 @@
       <img src="assets/images/logo/fn-store-dark.svg" alt="FN Store">
     </a>
     <app-search class="fn-header-search"></app-search>
-    <app-login-status></app-login-status>
-    <a routerLink="/order-history" class="fn-orders"><small>Returns &amp;</small><strong>Orders</strong></a>
-    <app-cart-status></app-cart-status>
+    <div class="fn-header-actions">
+      <app-login-status></app-login-status>
+      <a routerLink="/order-history" class="fn-header-link">
+        <i class="fa fa-box" aria-hidden="true"></i>
+        <span>Orders</span>
+      </a>
+      <app-cart-status></app-cart-status>
+    </div>
   </div>
   <nav class="fn-navigation" aria-label="Store navigation">
     <div class="fn-nav-inner">
       <a routerLink="/" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">Home</a>
       <a routerLink="/products" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">All products</a>
       <app-product-category-menu></app-product-category-menu>
-      <a routerLink="/best-sellers" routerLinkActive="fn-active">Best Sellers</a>
+      <a routerLink="/best-sellers" routerLinkActive="fn-active">Best sellers</a>
     </div>
   </nav>
 </header>

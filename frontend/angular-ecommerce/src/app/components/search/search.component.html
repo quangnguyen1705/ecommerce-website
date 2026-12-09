@@ -1,4 +1,5 @@
-<form class="fn-search" (submit)="$event.preventDefault(); doSearch(myInput.value)">
-  <input #myInput type="search" aria-label="Search products" placeholder="Search books, mugs and more">
-  <button type="submit">Search</button>
+<form class="fn-search" role="search" (submit)="$event.preventDefault(); doSearch(myInput.value)">
+  <label class="fn-visually-hidden" for="fn-search-input">Search products</label>
+  <input #myInput id="fn-search-input" type="search" placeholder="Search books, mugs and more">
+  <button type="submit" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
 </form>

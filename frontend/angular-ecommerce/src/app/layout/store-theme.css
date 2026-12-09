@@ -10,3 +10,8 @@ body { background:var(--fn-background); color:var(--fn-text); }
 @media(max-width:600px) { .fn-shell .section-content-p30 { padding:0 12px; } }
 
 @media(max-width:700px) { .fn-shell .fn-product-detail { padding:12px !important; } }
+
+/* v2.0: global type and colours come from the active theme (src/styles/themes). */
+body { font-family:var(--fn-font-body); background:var(--fn-color-bg); color:var(--fn-color-text); }
+h1,h2,h3,h4 { font-family:var(--fn-font-heading); }
+.fn-shell a:focus-visible,.fn-shell button:focus-visible,.fn-shell input:focus-visible { outline:var(--fn-focus-ring); }

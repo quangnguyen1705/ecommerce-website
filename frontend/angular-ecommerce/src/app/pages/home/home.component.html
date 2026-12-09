@@ -1,10 +1,13 @@
 <div class="fn-home">
   <section class="fn-hero" aria-labelledby="hero-title">
     <div class="fn-hero-copy">
-      <p class="fn-kicker">THE FN STORE COLLECTION</p>
-      <h1 id="hero-title">Discover something<br>new.</h1>
-      <p>Explore programming books, colorful mugs and everyday essentials for work and life.</p>
-      <a class="fn-cta" routerLink="/products">Shop all products <span aria-hidden="true">→</span></a>
+      <p class="fn-kicker">FN Store</p>
+      <h1 id="hero-title">Things for work and everyday life</h1>
+      <p class="fn-hero-text">Programming books, coffee mugs and desk accessories. No account needed to shop.</p>
+      <div class="fn-hero-actions">
+        <a class="fn-button fn-button-cta" routerLink="/products">Shop all products</a>
+        <a class="fn-button fn-button-outline" routerLink="/best-sellers">See best sellers</a>
+      </div>
     </div>
     <div class="fn-hero-art" aria-hidden="true">
       <img class="hero-book" src="assets/images/products/books/book-luv2code-1002.png" alt="">
@@ -12,20 +15,32 @@
       <img class="hero-pad" src="assets/images/products/mousepads/mousepad-luv2code-1000.png" alt="">
     </div>
   </section>
-  <section class="fn-category-section" aria-labelledby="category-title">
-    <div class="fn-section-title"><h2 id="category-title">Shop by category</h2><a routerLink="/products">View all products →</a></div>
+
+  <section class="fn-section" aria-labelledby="category-title">
+    <div class="fn-section-title">
+      <h2 id="category-title">Shop by category</h2>
+      <a routerLink="/products">View all products</a>
+    </div>
     <p *ngIf="loading" role="status">Loading categories...</p>
-    <p *ngIf="error" role="alert">{{ error }} <button type="button" (click)="loadCategories()">Retry</button></p>
+    <p *ngIf="error" role="alert">{{ error }} <button type="button" class="fn-button fn-button-outline-dark" (click)="loadCategories()">Retry</button></p>
     <div class="fn-category-grid">
       <a class="fn-category-card" *ngFor="let category of categories" [routerLink]="['/category', category.id]">
-        <img [src]="categoryImage(category.categoryName)" [alt]="category.categoryName" loading="lazy">
-        <strong>{{ category.categoryName }}</strong><span>Explore collection →</span>
+        <span class="fn-category-image"><img [src]="categoryImage(category.categoryName)" alt="" loading="lazy"></span>
+        <strong>{{ category.categoryName }}</strong>
       </a>
     </div>
   </section>
+
   <app-recommendation mode="POPULAR_PRODUCTS" [limit]="6" [showScores]="false"></app-recommendation>
-  <section class="fn-discovery">
-    <div><p class="fn-kicker">EXPLORE THE STORE</p><h2>More to discover</h2><p>Browse the full collection and find products for your everyday routine.</p><a routerLink="/products">Browse catalog →</a></div>
-    <div class="fn-account-panel"><p class="fn-kicker">YOUR FN STORE ACCOUNT</p><h2>Keep track of your orders</h2><p>Sign in to view your purchase history.</p><a routerLink="/order-history">Your orders →</a></div>
+
+  <section class="fn-member" aria-labelledby="member-title">
+    <div>
+      <h2 id="member-title">Guest or member?</h2>
+      <p>Guests can check out quickly. Members can see their order history in one place.</p>
+    </div>
+    <div class="fn-member-actions">
+      <a class="fn-button fn-button-primary" routerLink="/login">Sign in</a>
+      <a class="fn-button fn-button-outline-dark" routerLink="/order-history">Your orders</a>
+    </div>
   </section>
 </div>

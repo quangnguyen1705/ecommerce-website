@@ -1,8 +1,9 @@
 <!-- Native disclosure supports mouse and keyboard without extra dependencies. -->
 <details class="fn-account-menu">
   <summary class="fn-account-info">
-    <span class="fn-account-greeting">Hello, {{ (isAuthenticated$ | async) ? (customerName$ | async) : 'sign in' }}</span>
-    <strong class="fn-account-title">Account &amp; Lists ▾</strong>
+    <i class="fa fa-circle-user" aria-hidden="true"></i>
+    <span class="fn-account-label">{{ (isAuthenticated$ | async) ? (customerName$ | async) : 'Sign in' }}</span>
+    <i class="fa fa-chevron-down fn-account-caret" aria-hidden="true"></i>
   </summary>
   <div class="fn-account-panel">
     <ng-container *ngIf="isAuthenticated$ | async; else guest">
@@ -10,8 +11,11 @@
       <a routerLink="/order-history" (click)="closeMenu($event)">Your orders</a>
       <button type="button" class="fn-logout-button" [disabled]="signingOut" (click)="logout()">{{ signingOut ? 'Signing out...' : 'Sign out' }}</button>
     </ng-container>
-    <ng-template #guest><a class="fn-signin" routerLink="/login" (click)="closeMenu($event)">Sign in</a></ng-template>
-    <h3>Your lists</h3>
+    <ng-template #guest>
+      <a class="fn-signin" routerLink="/login" (click)="closeMenu($event)">Sign in</a>
+      <p class="fn-account-hint">Sign in to see your orders.</p>
+    </ng-template>
+    <h3>Shortcuts</h3>
     <a routerLink="/cart-details" (click)="closeMenu($event)">Shopping cart</a>
     <a routerLink="/best-sellers" (click)="closeMenu($event)">Best sellers</a>
     <span *ngIf="logoutError" role="alert">{{ logoutError }}</span>

@@ -1,185 +1,59 @@
+/* FN Store header: brand bar + category navigation. Colours come from theme tokens. */
+:host { display:block; width:100%; }
 
-/* ==========================================
-   FN Store - Full Width Header
-   Hybrid Marketplace Design
-   ========================================== */
-
-:host {
-    display: block;
-    width: 100%;
-}
-
-/* Main header container. */
-
-.fn-store-header {
-    position: relative;
-    width: 100%;
-    background: var(--fn-primary);
-    color: white;
-}
-
-/* Remove the previous 1600px width restriction. */
-
-.fn-header-inner,
-.fn-nav-inner {
-    display: flex;
-    align-items: center;
-
-    width: 100%;
-    max-width: none;
-
-    margin: 0;
-    padding: 14px 28px;
-    gap: 24px;
-
-    box-sizing: border-box;
-}
-
-/* Main header height. */
+.fn-store-header { position:relative; width:100%; background:var(--fn-color-header-bg); color:var(--fn-color-header-text); }
 
 .fn-header-inner {
-    min-height: 76px;
+  display:flex; align-items:center; gap:var(--fn-space-5);
+  max-width:1440px; margin:0 auto; padding:var(--fn-space-4) var(--fn-space-6);
+  min-height:76px;
 }
 
-/* Transparent FN Store logo. */
+.fn-brand { flex-shrink:0; display:flex; align-items:center; }
+.fn-brand img { display:block; width:168px; height:48px; object-fit:contain; }
 
-.fn-brand {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
+.fn-header-search { flex:1 1 auto; min-width:180px; }
 
-    background: transparent;
-    border-radius: 0;
-    padding: 0;
-    text-decoration: none;
+.fn-header-actions { display:flex; align-items:center; gap:var(--fn-space-2); flex-shrink:0; }
+
+.fn-header-link {
+  display:flex; align-items:center; gap:var(--fn-space-2);
+  min-height:var(--fn-tap-target); padding:0 var(--fn-space-3);
+  border-radius:var(--fn-radius);
+  color:var(--fn-color-header-text); font-size:var(--fn-text-sm); font-weight:600;
+  text-decoration:none; white-space:nowrap;
 }
+.fn-header-link i { font-size:18px; }
+.fn-header-link:hover { background:rgba(255,255,255,.1); color:var(--fn-color-header-text); }
 
-.fn-brand img {
-    display: block;
-    width: 190px;
-    height: 56px;
-    object-fit: contain;
-}
-
-/* Expand the search bar into available space. */
-
-.fn-header-search {
-    flex: 1 1 auto;
-    min-width: 180px;
-}
-
-/* Prevent account and cart controls from shrinking. */
-
-app-login-status,
-app-cart-status {
-    flex-shrink: 0;
-}
-
-/* Returns and Orders link. */
-
-.fn-orders {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-
-    color: white;
-    line-height: 1.35;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-.fn-orders small {
-    color: #c7d9e7;
-}
-
-/* Full-width secondary navigation. */
-
-.fn-navigation {
-    width: 100%;
-    background: var(--fn-navigation);
-}
-
+/* Category navigation on the page surface. */
+.fn-navigation { width:100%; background:var(--fn-color-surface); border-bottom:1px solid var(--fn-color-border); }
 .fn-nav-inner {
-    min-height: 48px;
-    padding: 8px 28px;
-    gap: 24px;
-    flex-wrap: wrap;
+  display:flex; align-items:center; flex-wrap:wrap; gap:var(--fn-space-2) var(--fn-space-5);
+  max-width:1440px; margin:0 auto; padding:0 var(--fn-space-6); min-height:48px;
 }
-
-/* Navigation links. */
-
 .fn-nav-inner a {
-    color: #edf5fa;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 6px 0;
-    text-decoration: none;
+  display:inline-flex; align-items:center; min-height:48px;
+  color:var(--fn-color-text); font-size:var(--fn-text-sm); font-weight:600;
+  text-decoration:none; border-bottom:2px solid transparent;
+}
+.fn-nav-inner a:hover { color:var(--fn-color-link); }
+.fn-nav-inner a.fn-active { border-bottom-color:var(--fn-color-cta); }
+
+/* Skip link for keyboard users. */
+.fn-skip { position:absolute; left:12px; top:-60px; z-index:5; padding:var(--fn-space-2) var(--fn-space-3); background:var(--fn-color-surface); color:var(--fn-color-text); border-radius:var(--fn-radius); }
+.fn-skip:focus { top:8px; }
+
+@media (max-width:900px) {
+  .fn-header-inner { flex-wrap:wrap; gap:var(--fn-space-3); padding:var(--fn-space-3) var(--fn-space-4); }
+  .fn-header-actions { margin-left:auto; }
+  .fn-header-search { order:5; flex:1 0 100%; min-width:0; }
+  .fn-nav-inner { padding:0 var(--fn-space-4); overflow-x:auto; flex-wrap:nowrap; }
+  .fn-nav-inner a { white-space:nowrap; }
 }
 
-.fn-nav-inner a:hover {
-    color: #79e0f6;
-}
-
-.fn-nav-inner a.fn-active {
-    border-bottom: 2px solid #62d6f4;
-}
-
-/* Accessibility: skip navigation link. */
-
-.fn-skip {
-    position: absolute;
-    left: 12px;
-    top: -60px;
-    background: white;
-    color: #112c43;
-    padding: 8px;
-    z-index: 5;
-}
-
-.fn-skip:focus {
-    top: 8px;
-}
-
-/* Tablet responsive layout. */
-
-@media (max-width: 900px) {
-
-    .fn-header-inner {
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px 16px;
-    }
-
-    .fn-header-search {
-        order: 5;
-        flex: 1 0 100%;
-        min-width: 0;
-    }
-
-    .fn-nav-inner {
-        padding: 8px 16px;
-        gap: 12px;
-    }
-
-}
-
-/* Mobile responsive layout. */
-
-@media (max-width: 480px) {
-
-    .fn-brand img {
-        width: 125px;
-        height: 42px;
-    }
-
-    .fn-header-inner {
-        gap: 8px;
-        padding: 10px 12px;
-    }
-
-    .fn-nav-inner {
-        gap: 12px;
-        padding: 8px 12px;
-    }
-
+@media (max-width:480px) {
+  .fn-brand img { width:120px; height:40px; }
+  .fn-header-link span { display:none; }
+  .fn-header-link { padding:0 var(--fn-space-2); }
 }

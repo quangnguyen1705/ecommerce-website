@@ -38,3 +38,18 @@ h2 { font-size: 24px; margin: 0 0 18px; font-weight: 600; }
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* v2.0 theme tokens. */
+.recommendation-section { background:var(--fn-color-surface); border-color:var(--fn-color-border); border-radius:var(--fn-radius-lg); color:var(--fn-color-text); }
+h2 { font-family:var(--fn-font-heading); font-size:var(--fn-text-xl); font-weight:700; }
+.recommendation-card { border-color:var(--fn-color-border); border-radius:var(--fn-radius-lg); }
+.rank { padding:2px var(--fn-space-2); border-radius:var(--fn-radius-pill); background:var(--fn-color-tint); color:var(--fn-color-text); }
+.product-image { border-radius:var(--fn-radius); background:var(--fn-color-tint); }
+.product-name { color:var(--fn-color-text); font-weight:600; }
+.product-name:hover { color:var(--fn-color-link); }
+.price { color:var(--fn-color-text); }
+.score { color:var(--fn-color-text-muted); }
+.add-button { min-height:var(--fn-tap-target); border-radius:var(--fn-radius); background:var(--fn-color-cta); border-color:var(--fn-color-cta); color:var(--fn-color-on-cta); }
+.add-button:hover:not(:disabled) { background:var(--fn-color-cta); filter:brightness(.92); }
+.recommendation-error { color:var(--fn-color-danger); }
+.cart-success { color:var(--fn-color-success); }
