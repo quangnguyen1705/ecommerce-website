@@ -22,6 +22,7 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
   - Checkout: step badges, progress bar and a summary with thumbnails. The checkout logic is unchanged.
   - Order history: order cards with status, thumbnails, item list, search by order number and **Buy again**.
   - Order confirmation, Best sellers (ranked) and Sign in (brand panel around the Okta widget) restyled.
+- **Tests:** the frontend unit tests compile and run again (72 passing), with tests for sorting, the price filter, Add to cart / Buy now, the product card, Buy again and the checkout header. Fixed `Address`, which copied the state into the country and ZIP code.
 - **API:** new product search methods for the price filter: `findByUnitPriceBetween`, `findByCategoryIdAndUnitPriceBetween` and `findByNameContainingAndUnitPriceBetween` (params `minPrice`, `maxPrice`). All product endpoints accept `sort=field,dir`.
 
 | Page | Before (v1.0) | After (v2.0) |
