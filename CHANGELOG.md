@@ -13,7 +13,7 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
 - **Bootstrap:** moved from the pre-release `6.0.0-alpha.2` to the stable `~5.2.3`.
 - **Security:** the database password comes from the `DB_PASSWORD` environment variable instead of being in the code. Added `.env.example`.
 - **Docs:** added `README.md` (setup guide, pull request workflow) and this file.
-- **New header, footer and home page (theme A):** search bar with a clear button, account menu, Orders link and cart badge in the header; a category bar with Best sellers; a hero, category cards and best sellers on the home page; a footer with shop and account links. Works on phones (390px).
+- **New header, footer and home page (theme A):** search bar, account menu, Orders link and cart badge in the header; a category bar with Best sellers; a hero, category cards and best sellers on the home page; a footer with shop and account links. Works on phones (390px).
 
 | Home | Home on a phone |
 | --- | --- |
