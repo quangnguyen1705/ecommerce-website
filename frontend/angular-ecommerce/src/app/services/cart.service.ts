@@ -100,13 +100,16 @@ export class CartService {
     return false;
   }
 
-  addToCart(theCartItem: CartItem): void {
+  /** Add one item, or `quantity` items (product detail page), to the cart. */
+  addToCart(theCartItem: CartItem, quantity = 1): void {
     if (!this.allowMutation()) return;
+    if (!Number.isSafeInteger(quantity) || quantity < 1) return;
     const existing = this.cartItems.find(item => item.id === theCartItem.id);
     if (existing) {
-      if (!Number.isSafeInteger(existing.quantity + 1)) return;
-      existing.quantity++;
+      if (!Number.isSafeInteger(existing.quantity + quantity)) return;
+      existing.quantity += quantity;
     } else {
+      theCartItem.quantity = quantity;
       this.cartItems.push(theCartItem);
     }
     this.commitCartChange();

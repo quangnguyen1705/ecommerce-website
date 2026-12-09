@@ -21,8 +21,12 @@ The v2.0 redesign is done page by page. Each row is added when that page's pull 
 | Home | ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Home, v2.0](docs/screenshots/v2.0/home.png) |
 | Phone | ![Home on a phone, v1.0](docs/screenshots/v1.0/home-mobile.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
 | Product list | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Product list, v2.0](docs/screenshots/v2.0/products.png) |
+| Product list, filtered and sorted | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Books up to $20, price high to low, v2.0](docs/screenshots/v2.0/products-filtered.png) |
+| Product list on a phone | _No v1.0 phone screenshot_ | ![Product list on a phone, v2.0](docs/screenshots/v2.0/products-mobile.png) |
+| Product detail | ![Product detail, v1.0](docs/screenshots/v1.0/product-detail.png) | ![Product detail, v2.0](docs/screenshots/v2.0/product-detail.png) |
+| Product detail on a phone | _No v1.0 phone screenshot_ | ![Product detail on a phone, v2.0](docs/screenshots/v2.0/product-detail-mobile.png) |
 
-Still to come: product detail, cart, checkout and order history.
+Still to come: cart, checkout and order history.
 
 ## Screenshots (v1.0)
 

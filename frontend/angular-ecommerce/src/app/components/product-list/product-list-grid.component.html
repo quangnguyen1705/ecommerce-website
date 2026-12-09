@@ -1,120 +1,182 @@
+<div class="fn-catalog">
 
-<div class="main-content">
+  <!-- Breadcrumb and heading -->
+  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a routerLink="/">Home</a></li>
+      <li *ngIf="currentCategoryId !== null || keyword !== null"><a routerLink="/products">Products</a></li>
+      <li aria-current="page">{{ catalogHeading }}</li>
+    </ol>
+  </nav>
 
-    <div class="section-content section-content-p30">
+  <header class="fn-catalog-head">
+    <h1>{{ catalogHeading }}</h1>
+    <p class="fn-result-count" *ngIf="!loading && !error" role="status">
+      <ng-container *ngIf="theTotalElements > 0">Showing {{ rangeStart }} to {{ rangeEnd }} of {{ theTotalElements }} products</ng-container>
+      <ng-container *ngIf="theTotalElements === 0">No products match</ng-container>
+    </p>
+  </header>
 
-        <div class="container-fluid">
+  <div class="fn-catalog-layout">
 
-            <!-- Homepage owns the Best Sellers section. -->
-            <div class="fn-catalog-heading"><div><a routerLink="/">Home</a><h1>{{ catalogHeading }}</h1><p *ngIf="!loading && !error">{{ theTotalElements }} products</p></div></div>
-            <p *ngIf="loading" role="status">Loading products...</p>
-            <p *ngIf="error" role="alert">{{ error }} <button type="button" (click)="listProducts()">Retry</button></p>
+    <!-- ===================== Filters ===================== -->
+    <aside id="catalog-filters" class="fn-filters" [class.is-open]="filtersOpen" aria-label="Filters">
 
-            <!-- ======================================= -->
-            <!-- Product Catalog Grid                    -->
-            <!-- ======================================= -->
+      <section class="fn-filter-group">
+        <h2>Category</h2>
+        <ul class="fn-category-list">
+          <li>
+            <a routerLink="/products" queryParamsHandling="preserve"
+               [class.is-active]="currentCategoryId === null && keyword === null"
+               [attr.aria-current]="currentCategoryId === null && keyword === null ? 'page' : null">All products</a>
+          </li>
+          <li *ngFor="let category of categories">
+            <a [routerLink]="['/category', category.id]" queryParamsHandling="preserve"
+               [class.is-active]="currentCategoryId === category.id"
+               [attr.aria-current]="currentCategoryId === category.id ? 'page' : null">{{ category.categoryName }}</a>
+          </li>
+        </ul>
+      </section>
 
-            <div class="product-grid" *ngIf="!loading && !error">
-
-                <div *ngFor="let tempProduct of products"
-                     class="product-grid-item">
-
-                    <div class="product-box">
-
-                        <!-- Product Image -->
-                        <a [routerLink]="['/products', tempProduct.id]"
-                           class="product-image-link">
-
-                            <img [src]="tempProduct.imageUrl"
-                                 [alt]="tempProduct.name"
-                                 class="product-image">
-
-                        </a>
-
-                        <!-- Product Name -->
-                        <a [routerLink]="['/products', tempProduct.id]"
-                           class="product-title-link">
-
-                            <h2>{{ tempProduct.name }}</h2>
-
-                        </a>
-
-                        <!-- Product Price -->
-                        <div class="price">
-
-                            {{ tempProduct.unitPrice | currency:'USD' }}
-
-                        </div>
-
-                        <!-- Add Product to Shopping Cart -->
-                        <button type="button"
-                                (click)="addToCart(tempProduct)"
-                                class="fn-cart-button">
-
-                            Add to cart
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <!-- Display an empty catalog message. -->
-                <div *ngIf="products?.length === 0"
-                     class="alert alert-warning no-products-alert"
-                     role="alert">
-
-                    No products found
-
-                </div>
-
-            </div>
-
-            <!-- ======================================= -->
-            <!-- Pagination Footer                       -->
-            <!-- ======================================= -->
-
-            <div class="pagination-footer" *ngIf="!loading && !error">
-
-                <!-- Pagination Controls -->
-                <div class="pagination-controls">
-
-                    <ngb-pagination
-                        [(page)]="thePageNumber"
-                        [pageSize]="thePageSize"
-                        [collectionSize]="theTotalElements"
-                        [maxSize]="5"
-                        [boundaryLinks]="true"
-                        (pageChange)="listProducts()">
-
-                    </ngb-pagination>
-
-                </div>
-
-                <!-- Page Size Selection -->
-                <div class="page-size-control">
-
-                    <label for="pageSize">Page Size:</label>
-
-                    <select [value]="thePageSize" id="pageSize"
-                            #myPageSelect
-                            (change)="updatePageSize(myPageSelect.value)">
-
-                        <option value="5">5</option>
-                        <option value="10">10</option>
-                        <option value="20">20</option>
-                        <option value="50">50</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-            <!-- End Pagination Footer -->
-
+      <section class="fn-filter-group">
+        <h2 id="price-heading">Price</h2>
+        <div class="fn-chip-list" role="group" aria-labelledby="price-heading">
+          <button type="button" class="fn-chip" *ngFor="let preset of pricePresets"
+                  [class.is-active]="isPresetActive(preset)"
+                  [attr.aria-pressed]="isPresetActive(preset)"
+                  (click)="applyPreset(preset)">{{ preset.label }}</button>
         </div>
 
-    </div>
+        <form class="fn-price-form" (submit)="$event.preventDefault(); applyCustomPrice(minEl.value, maxEl.value)" novalidate>
+          <div class="fn-price-fields">
+            <label>
+              <span>Min ($)</span>
+              <input #minEl type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"
+                     [value]="minPrice ?? ''" [attr.aria-invalid]="priceError ? true : null"
+                     aria-describedby="price-error">
+            </label>
+            <span class="fn-price-dash" aria-hidden="true">to</span>
+            <label>
+              <span>Max ($)</span>
+              <input #maxEl type="number" inputmode="decimal" min="0" step="0.01" placeholder="Any"
+                     [value]="maxPrice ?? ''" [attr.aria-invalid]="priceError ? true : null"
+                     aria-describedby="price-error">
+            </label>
+          </div>
+          <p id="price-error" class="fn-field-error" role="alert" *ngIf="priceError">{{ priceError }}</p>
+          <button type="submit" class="fn-button fn-button-primary fn-button-block">Apply price</button>
+        </form>
+      </section>
 
+      <button type="button" class="fn-link-button" *ngIf="hasAnyFilter" (click)="clearAll()">Clear all filters</button>
+    </aside>
+
+    <!-- ===================== Results ===================== -->
+    <section class="fn-results" aria-label="Products">
+
+      <div class="fn-toolbar">
+        <button type="button" class="fn-button fn-button-outline fn-filter-toggle"
+                aria-controls="catalog-filters" [attr.aria-expanded]="filtersOpen"
+                (click)="filtersOpen = !filtersOpen">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          {{ filtersOpen ? 'Hide filters' : 'Filters' }}
+        </button>
+
+        <div class="fn-active-filters" *ngIf="hasPriceFilter || keyword !== null">
+          <span class="fn-active-chip" *ngIf="keyword !== null">
+            Search: {{ keyword }}
+            <a routerLink="/products" queryParamsHandling="preserve" [attr.aria-label]="'Remove search ' + keyword">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </a>
+          </span>
+          <span class="fn-active-chip" *ngIf="hasPriceFilter">
+            {{ priceLabel }}
+            <button type="button" (click)="clearPrice()" aria-label="Remove price filter">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </span>
+        </div>
+
+        <label class="fn-sort">
+          <span>Sort by</span>
+          <select #sortEl [value]="sortKey" (change)="onSortChange(sortEl.value)">
+            <option *ngFor="let option of sortOptions" [value]="option.key" [selected]="option.key === sortKey">{{ option.label }}</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Loading skeleton -->
+      <div class="fn-product-grid" *ngIf="loading" aria-hidden="true">
+        <div class="fn-product-card fn-skeleton" *ngFor="let n of [1,2,3,4,5,6,7,8]">
+          <div class="fn-product-media"></div>
+          <div class="fn-skeleton-line"></div>
+          <div class="fn-skeleton-line short"></div>
+        </div>
+      </div>
+      <p *ngIf="loading" class="fn-visually-hidden" role="status">Loading products</p>
+
+      <!-- Error -->
+      <div class="fn-state" *ngIf="error" role="alert">
+        <h2>Something went wrong</h2>
+        <p>{{ error }}</p>
+        <button type="button" class="fn-button fn-button-primary" (click)="listProducts()">Try again</button>
+      </div>
+
+      <!-- Empty -->
+      <div class="fn-state" *ngIf="!loading && !error && products.length === 0">
+        <h2>No products found</h2>
+        <p>Try a different price range or category.</p>
+        <button type="button" class="fn-button fn-button-primary" (click)="clearAll()">Clear all filters</button>
+      </div>
+
+      <!-- Product grid -->
+      <ul class="fn-product-grid" *ngIf="!loading && !error && products.length > 0">
+        <li class="fn-product-card" *ngFor="let tempProduct of products; trackBy: trackById">
+          <a [routerLink]="['/products', tempProduct.id]" class="fn-product-media" tabindex="-1" aria-hidden="true">
+            <img [src]="tempProduct.imageUrl" alt="" loading="lazy" width="200" height="200">
+          </a>
+          <div class="fn-product-body">
+            <h2 class="fn-product-name">
+              <a [routerLink]="['/products', tempProduct.id]">{{ tempProduct.name }}</a>
+            </h2>
+            <p class="fn-product-price">{{ tempProduct.unitPrice | currency:'USD' }}</p>
+            <p class="fn-stock fn-stock-low" *ngIf="tempProduct.unitsInStock > 0 && tempProduct.unitsInStock <= 5">Only {{ tempProduct.unitsInStock }} left</p>
+            <p class="fn-stock fn-stock-out" *ngIf="tempProduct.unitsInStock <= 0">Out of stock</p>
+          </div>
+          <button type="button" class="fn-button fn-button-cta fn-button-block"
+                  [disabled]="tempProduct.unitsInStock <= 0"
+                  [attr.aria-label]="'Add ' + tempProduct.name + ' to cart'"
+                  (click)="addToCart(tempProduct)">
+            <ng-container *ngIf="addedId !== tempProduct.id">Add to cart</ng-container>
+            <ng-container *ngIf="addedId === tempProduct.id">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+              Added
+            </ng-container>
+          </button>
+        </li>
+      </ul>
+      <p class="fn-visually-hidden" role="status">{{ addedId !== null ? 'Added to cart' : '' }}</p>
+
+      <!-- Pagination -->
+      <div class="fn-pagination" *ngIf="!loading && !error && theTotalElements > 0">
+        <ngb-pagination
+            [(page)]="thePageNumber"
+            [pageSize]="thePageSize"
+            [collectionSize]="theTotalElements"
+            [maxSize]="5"
+            [rotate]="true"
+            [boundaryLinks]="false"
+            aria-label="Product pages"
+            (pageChange)="onPageChange()">
+        </ngb-pagination>
+
+        <label class="fn-page-size">
+          <span>Per page</span>
+          <select #pageSizeEl (change)="updatePageSize(pageSizeEl.value)">
+            <option *ngFor="let size of pageSizes" [value]="size" [selected]="size === thePageSize">{{ size }}</option>
+          </select>
+        </label>
+      </div>
+    </section>
+  </div>
 </div>
