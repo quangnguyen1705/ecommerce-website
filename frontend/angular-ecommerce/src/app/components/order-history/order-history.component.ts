@@ -3,6 +3,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { OrderHistoryService } from '../../services/order-history.service';
 import { OrderHistory } from '../../dto/order-history';
+import { CartService } from '../../services/cart.service';
+import { CartItem } from '../../common/cart-item';
+import { Product } from '../../common/product';
+import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { ProductService } from '../../services/product.service';
 
 /** Display server-paginated orders without caching private order data in browser storage. */
 @Component({ selector: 'app-order-history', templateUrl: './order-history.component.html', styleUrls: ['./order-history.component.css'] })
@@ -16,9 +22,48 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
   error = '';
   needsLogin = false;
   private request?: Subscription;
+  /** Client-side filter on the current page by order number. */
+  query = '';
+  expanded = new Set<string>();
+  cartMessage = '';
 
-  constructor(private history: OrderHistoryService) {}
-  ngOnInit(): void { this.loadOrders(0); }
+  constructor(private history: OrderHistoryService, private cartService: CartService,
+              private products: ProductService, private router: Router) {}
+
+  ngOnInit(): void {
+    this.loadOrders(0);
+  }
+
+  get visibleOrders(): OrderHistory[] {
+    const q = this.query.trim().toLowerCase();
+    return q ? this.orders.filter(o => o.orderTrackingNumber.toLowerCase().includes(q)) : this.orders;
+  }
+
+  toggle(order: OrderHistory): void {
+    const key = order.orderTrackingNumber;
+    this.expanded.has(key) ? this.expanded.delete(key) : this.expanded.add(key);
+  }
+
+  itemNames(order: OrderHistory): string {
+    return order.items.map(i => i.productName).join(', ');
+  }
+
+  statusLabel(status: string): string {
+    return status === 'PLACED' ? 'Placed' : status.charAt(0) + status.slice(1).toLowerCase();
+  }
+
+  /** Put every item of a past order back in the cart at today's price, then open the cart. */
+  buyAgain(order: OrderHistory): void {
+    this.cartMessage = '';
+    if (!this.cartService.isCartReady) { this.cartMessage = 'Your cart is still loading. Please try again.'; return; }
+    forkJoin(order.items.map(item => this.products.getProduct(item.productId))).subscribe({
+      next: current => {
+        current.forEach((product: Product, i: number) => this.cartService.addToCart(new CartItem(product), order.items[i].quantity));
+        this.router.navigate(['/cart-details']);
+      },
+      error: () => this.cartMessage = 'Some of these products are no longer available.'
+    });
+  }
 
   /** Cancel stale requests when changing pages or leaving the component. */
   loadOrders(page: number): void {

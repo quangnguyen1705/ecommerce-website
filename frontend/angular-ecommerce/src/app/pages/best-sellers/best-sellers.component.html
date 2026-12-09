@@ -1,0 +1,33 @@
+<div class="fn-container fn-best">
+  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a routerLink="/">Home</a></li><li aria-current="page">Best sellers</li></ol>
+  </nav>
+  <header class="fn-best-head">
+    <span class="fn-pill">Ranked by units sold</span>
+    <h1>Best sellers</h1>
+    <p>The products customers order most, updated from real orders.</p>
+  </header>
+
+  <ul class="fn-best-grid" *ngIf="loading" aria-hidden="true">
+    <li class="fn-skeleton" *ngFor="let n of [1,2,3,4,5,6,7,8]"></li>
+  </ul>
+  <p *ngIf="loading" class="fn-visually-hidden" role="status">Loading best sellers</p>
+
+  <div class="fn-state" *ngIf="error" role="alert">
+    <h2>Something went wrong</h2>
+    <p>{{ error }}</p>
+    <button type="button" class="fn-btn fn-btn-primary" (click)="load()">Try again</button>
+  </div>
+
+  <div class="fn-state" *ngIf="!loading && !error && items.length === 0">
+    <h2>No best sellers yet</h2>
+    <p>Once orders come in, the most popular products show up here.</p>
+    <a routerLink="/products" class="fn-btn fn-btn-cta">Browse all products</a>
+  </div>
+
+  <ol class="fn-best-grid" *ngIf="!loading && !error && items.length > 0">
+    <li *ngFor="let item of items; let i = index">
+      <app-product-card [product]="item" [badge]="'#' + (i + 1)" [tone]="i < 3 ? 'cta' : 'quiet'"></app-product-card>
+    </li>
+  </ol>
+</div>
