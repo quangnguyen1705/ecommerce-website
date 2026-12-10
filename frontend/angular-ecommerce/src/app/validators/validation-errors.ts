@@ -29,5 +29,6 @@ export function messagesFor(control: AbstractControl | null, label: string,
   const override = (key: string) => messages[key] ? translate(messages[key], { label: name }) : '';
   if (errors['required']) return [override('required') || defaults['required']];
   if (errors['whitespace']) return [defaults['whitespace']];
-  return Object.keys(errors).map(key => override(key) || defaults[key] || translate('validation.failed', { label: name, key }));
+  // Two validators can describe the same problem (email + pattern): show it once.
+  return [...new Set(Object.keys(errors).map(key => override(key) || defaults[key] || translate('validation.failed', { label: name, key })))];
 }

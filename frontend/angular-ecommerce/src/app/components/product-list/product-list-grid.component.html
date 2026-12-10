@@ -133,7 +133,7 @@
 
       <div class="fn-pagination" *ngIf="!loading && !error && theTotalElements > thePageSize">
         <ngb-pagination [(page)]="thePageNumber" [pageSize]="thePageSize" [collectionSize]="theTotalElements"
-                        [maxSize]="5" [rotate]="true" [ellipses]="true" [attr.aria-label]="'catalog.pages' | t" (pageChange)="onPageChange()">
+                        [maxSize]="narrow ? 3 : 5" [rotate]="true" [ellipses]="!narrow" [attr.aria-label]="'catalog.pages' | t" (pageChange)="onPageChange()">
           <ng-template ngbPaginationPrevious><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span class="fn-visually-hidden">{{ 'common.previous' | t }}</span></ng-template>
           <ng-template ngbPaginationNext><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="fn-visually-hidden">{{ 'common.next' | t }}</span></ng-template>
         </ngb-pagination>
