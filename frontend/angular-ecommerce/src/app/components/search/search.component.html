@@ -1,4 +1,5 @@
-<form class="fn-search" (submit)="$event.preventDefault(); doSearch(myInput.value)">
+<form class="fn-search" role="search" (submit)="$event.preventDefault(); doSearch(myInput.value)">
+  <svg class="fn-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
   <input #myInput type="search" aria-label="Search products" placeholder="Search books, mugs and more">
-  <button type="submit">Search</button>
+  <button type="submit" class="fn-visually-hidden">Search</button>
 </form>

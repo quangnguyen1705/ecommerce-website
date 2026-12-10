@@ -12,21 +12,23 @@ Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-## Screenshots (v1.0)
+## Screenshots: v1.0 and v2.0
 
-Taken from version 1.0 with the sample data in `sql`.
+Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch `release/v2.0` with the sample data in `sql`, served by a mock of the REST API (order history uses three sample orders). The sign-in screenshot shows the Okta widget's error state, because Okta could not be reached from the machine that took it.
 
-| Home | Product list |
-| --- | --- |
-| ![Home](docs/screenshots/v1.0/home.png) | ![Product list](docs/screenshots/v1.0/products.png) |
-
-| Product detail | Cart |
-| --- | --- |
-| ![Product detail](docs/screenshots/v1.0/product-detail.png) | ![Cart](docs/screenshots/v1.0/cart.png) |
-
-| Checkout | Phone |
-| --- | --- |
-| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Home on a phone](docs/screenshots/v1.0/home-mobile.png) |
+| Page | Before (v1.0) | After (v2.0) |
+| --- | --- | --- |
+| Home | ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Home, v2.0](docs/screenshots/v2.0/home.png) |
+| Product list | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Product list, v2.0](docs/screenshots/v2.0/products.png) |
+| Product detail | ![Product detail, v1.0](docs/screenshots/v1.0/product-detail.png) | ![Product detail, v2.0](docs/screenshots/v2.0/product-detail.png) |
+| Cart | ![Cart, v1.0](docs/screenshots/v1.0/cart.png) | ![Cart, v2.0](docs/screenshots/v2.0/cart.png) |
+| Checkout | ![Checkout, v1.0](docs/screenshots/v1.0/checkout.png) | ![Checkout, v2.0](docs/screenshots/v2.0/checkout.png) |
+| Home on a phone | ![Home on a phone, v1.0](docs/screenshots/v1.0/home-mobile.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
+| Product list on a phone | _No v1.0 screenshot_ | ![Product list on a phone, v2.0](docs/screenshots/v2.0/products-mobile.png) |
+| Best sellers | _No v1.0 screenshot_ | ![Best sellers, v2.0](docs/screenshots/v2.0/best-sellers.png) |
+| Order history | _No v1.0 screenshot_ | ![Order history, v2.0](docs/screenshots/v2.0/order-history.png) |
+| Order confirmation | _No v1.0 screenshot_ | ![Order confirmation, v2.0](docs/screenshots/v2.0/order-confirmation.png) |
+| Sign in | _No v1.0 screenshot_ | ![Sign in, v2.0](docs/screenshots/v2.0/login.png) |
 
 When a new version ships, add its screenshots under `docs/screenshots/<version>/` and update this section and `CHANGELOG.md`.
 

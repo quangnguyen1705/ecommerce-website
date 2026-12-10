@@ -1,40 +1,92 @@
-<!-- Order History uses the existing application header and sidebar. -->
-<section class="orders-page" aria-labelledby="orders-title">
-  <nav class="breadcrumb"><a routerLink="/products">Home</a> / Your Orders</nav>
-  <h1 id="orders-title">Your Orders</h1>
-  <p *ngIf="loading" role="status">Loading your orders...</p>
-  <div *ngIf="error" class="order-error" role="alert">
-    <p>{{ error }}</p>
-    <a *ngIf="needsLogin" routerLink="/login" [queryParams]="{returnUrl: '/order-history'}">Sign in</a>
-    <button *ngIf="!needsLogin" type="button" (click)="loadOrders(page)">Try again</button>
+<section class="fn-container fn-orders" aria-labelledby="orders-title">
+  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a routerLink="/">Home</a></li><li aria-current="page">Your orders</li></ol>
+  </nav>
+
+  <header class="fn-orders-head">
+    <h1 id="orders-title">Your orders</h1>
+    <p>Every order you placed while signed in, newest first.</p>
+  </header>
+
+  <div class="fn-orders-tools" *ngIf="!loading && !error && orders.length > 0">
+    <label class="fn-order-search">
+      <span class="fn-visually-hidden">Find an order by number</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input #q type="search" placeholder="Find an order by number" [value]="query" (input)="query = q.value">
+    </label>
+    <span class="fn-orders-count">{{ totalElements }} {{ totalElements === 1 ? 'order' : 'orders' }}</span>
   </div>
+
+  <p class="fn-orders-msg" role="alert" *ngIf="cartMessage">{{ cartMessage }}</p>
+
+  <div class="fn-order-card fn-skeleton" *ngIf="loading" aria-hidden="true"></div>
+  <p *ngIf="loading" class="fn-visually-hidden" role="status">Loading your orders</p>
+
+  <div class="fn-state" *ngIf="error" role="alert">
+    <h2>{{ needsLogin ? 'Please sign in' : 'Something went wrong' }}</h2>
+    <p>{{ error }}</p>
+    <a *ngIf="needsLogin" class="fn-btn fn-btn-primary" routerLink="/login" [queryParams]="{returnUrl: '/order-history'}">Sign in</a>
+    <button *ngIf="!needsLogin" type="button" class="fn-btn fn-btn-primary" (click)="loadOrders(page)">Try again</button>
+  </div>
+
   <ng-container *ngIf="!loading && !error">
-    <p>{{ totalElements }} {{ totalElements === 1 ? 'order' : 'orders' }} placed</p>
-    <div *ngIf="!orders.length" class="empty-orders">
-      <p>No orders on this page.</p><a routerLink="/products">Continue shopping</a>
+    <div class="fn-state" *ngIf="!orders.length">
+      <h2>No orders yet</h2>
+      <p>When you place an order, it shows up here.</p>
+      <a routerLink="/products" class="fn-btn fn-btn-cta">Start shopping</a>
     </div>
-    <!-- All prices are taken from order history, not the current catalog. -->
-    <article class="order-card" *ngFor="let order of orders; trackBy: trackOrder">
-      <header class="order-meta">
-        <div><small>ORDER PLACED</small><strong>{{ order.dateCreated | date:'mediumDate' }}</strong></div>
-        <div><small>TOTAL</small><strong>{{ order.totalPrice | currency:'USD' }}</strong></div>
-        <div><small>QUANTITY</small><strong>{{ order.totalQuantity }}</strong></div>
-        <div class="tracking"><small>ORDER #</small><span>{{ order.orderTrackingNumber }}</span></div>
+    <p class="fn-orders-msg" *ngIf="orders.length && !visibleOrders.length">No order on this page matches "{{ query }}".</p>
+
+    <!-- Prices are the prices paid, taken from the order, not the current catalog. -->
+    <article class="fn-order-card" *ngFor="let order of visibleOrders; trackBy: trackOrder">
+      <header class="fn-order-top">
+        <div>
+          <h2>#{{ order.orderTrackingNumber }}</h2>
+          <p>Placed {{ order.dateCreated | date:'mediumDate' }}</p>
+        </div>
+        <span class="fn-status">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          {{ statusLabel(order.status) }}
+        </span>
       </header>
-      <div class="order-body">
-        <h2>{{ order.status === 'PLACED' ? 'Order placed' : order.status }}</h2>
-        <div class="order-item" *ngFor="let item of order.items">
-          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.productName" loading="lazy">
-          <div><a [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
-            <p>Quantity: {{ item.quantity }}</p><p>{{ item.unitPrice | currency:'USD' }} each</p>
-          </div>
+
+      <div class="fn-order-body">
+        <div class="fn-thumbs" aria-hidden="true">
+          <span class="fn-thumb" *ngFor="let item of order.items.slice(0, 3)"><img [src]="item.imageUrl" alt="" loading="lazy"></span>
+          <span class="fn-thumb fn-thumb-more" *ngIf="order.items.length > 3">+{{ order.items.length - 3 }}</span>
+        </div>
+        <div class="fn-order-summary">
+          <strong>{{ order.totalQuantity }} {{ order.totalQuantity === 1 ? 'item' : 'items' }}</strong>
+          <span>{{ itemNames(order) }}</span>
+        </div>
+        <div class="fn-order-total">
+          <small>Total</small>
+          <strong>{{ order.totalPrice | currency:'USD' }}</strong>
+        </div>
+        <div class="fn-order-actions">
+          <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" (click)="toggle(order)"
+                  [attr.aria-expanded]="expanded.has(order.orderTrackingNumber)" [attr.aria-controls]="'items-' + order.orderTrackingNumber">
+            {{ expanded.has(order.orderTrackingNumber) ? 'Hide items' : 'View items' }}</button>
+          <button type="button" class="fn-btn fn-btn-cta fn-btn-sm" (click)="buyAgain(order)">Buy again</button>
         </div>
       </div>
+
+      <ul class="fn-order-items" [id]="'items-' + order.orderTrackingNumber" *ngIf="expanded.has(order.orderTrackingNumber)">
+        <li *ngFor="let item of order.items">
+          <span class="fn-thumb"><img *ngIf="item.imageUrl" [src]="item.imageUrl" alt="" loading="lazy"></span>
+          <a [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
+          <span class="fn-item-qty">× {{ item.quantity }}</span>
+          <span class="fn-item-price">{{ item.unitPrice * item.quantity | currency:'USD' }}</span>
+        </li>
+      </ul>
     </article>
-    <nav *ngIf="totalPages > 1" class="orders-pagination" aria-label="Order pages">
-      <button type="button" [disabled]="page === 0" (click)="loadOrders(page - 1)">Previous</button>
+
+    <nav *ngIf="totalPages > 1" class="fn-orders-pages" aria-label="Order pages">
       <span>Page {{ page + 1 }} of {{ totalPages }}</span>
-      <button type="button" [disabled]="page + 1 >= totalPages" (click)="loadOrders(page + 1)">Next</button>
+      <div>
+        <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" [disabled]="page === 0" (click)="loadOrders(page - 1)">Previous</button>
+        <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" [disabled]="page + 1 >= totalPages" (click)="loadOrders(page + 1)">Next</button>
+      </div>
     </nav>
   </ng-container>
 </section>

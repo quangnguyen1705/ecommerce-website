@@ -1,31 +1,109 @@
 <div class="fn-home">
+
+  <!-- Hero -->
   <section class="fn-hero" aria-labelledby="hero-title">
-    <div class="fn-hero-copy">
-      <p class="fn-kicker">THE FN STORE COLLECTION</p>
-      <h1 id="hero-title">Discover something<br>new.</h1>
-      <p>Explore programming books, colorful mugs and everyday essentials for work and life.</p>
-      <a class="fn-cta" routerLink="/products">Shop all products <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="fn-hero-art" aria-hidden="true">
-      <img class="hero-book" src="assets/images/products/books/book-luv2code-1002.png" alt="">
-      <img class="hero-mug" src="assets/images/products/coffeemugs/coffeemug-luv2code-1000.png" alt="">
-      <img class="hero-pad" src="assets/images/products/mousepads/mousepad-luv2code-1000.png" alt="">
+    <div class="fn-container fn-hero-grid">
+      <div class="fn-hero-copy">
+        <span class="fn-pill">Books · Mugs · Desk accessories</span>
+        <h1 id="hero-title">A better desk, every&nbsp;day</h1>
+        <p>Programming books to learn from, mugs for the morning coffee, and mouse pads and luggage tags that make your things your own.</p>
+        <div class="fn-hero-actions">
+          <a routerLink="/products" class="fn-btn fn-btn-cta">Shop now</a>
+          <a routerLink="/best-sellers" class="fn-btn fn-btn-outline">See best sellers</a>
+        </div>
+      </div>
+      <div class="fn-hero-art" aria-hidden="true">
+        <img class="art-book" src="assets/images/products/books/book-luv2code-1002.png" alt="">
+        <img class="art-mug" src="assets/images/products/coffeemugs/coffeemug-luv2code-1000.png" alt="">
+        <img class="art-pad" src="assets/images/products/mousepads/mousepad-luv2code-1000.png" alt="">
+        <img class="art-tag" src="assets/images/products/luggagetags/luggagetag-luv2code-1000.png" alt="">
+      </div>
     </div>
   </section>
-  <section class="fn-category-section" aria-labelledby="category-title">
-    <div class="fn-section-title"><h2 id="category-title">Shop by category</h2><a routerLink="/products">View all products →</a></div>
-    <p *ngIf="loading" role="status">Loading categories...</p>
-    <p *ngIf="error" role="alert">{{ error }} <button type="button" (click)="loadCategories()">Retry</button></p>
-    <div class="fn-category-grid">
-      <a class="fn-category-card" *ngFor="let category of categories" [routerLink]="['/category', category.id]">
-        <img [src]="categoryImage(category.categoryName)" [alt]="category.categoryName" loading="lazy">
-        <strong>{{ category.categoryName }}</strong><span>Explore collection →</span>
+
+  <!-- What the store actually offers -->
+  <section class="fn-trust" aria-label="Why shop with us">
+    <ul class="fn-container">
+      <li>
+        <span class="fn-trust-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <span><strong>Free shipping</strong><small>On every order</small></span>
+      </li>
+      <li>
+        <span class="fn-trust-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/></svg></span>
+        <span><strong>Your cart is kept</strong><small>Saved on this device until you check out</small></span>
+      </li>
+      <li>
+        <span class="fn-trust-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span>
+        <span><strong>Order history</strong><small>Sign in to see every order</small></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Categories -->
+  <section class="fn-container fn-section" aria-labelledby="category-title">
+    <div class="fn-section-head">
+      <div><h2 id="category-title">Shop by category</h2><p>Pick what fits the way you work.</p></div>
+    </div>
+    <p *ngIf="categoriesError" role="alert" class="fn-inline-error">{{ categoriesError }} <button type="button" class="fn-link-btn" (click)="loadCategories()">Try again</button></p>
+    <div class="fn-category-grid" *ngIf="categoriesLoading" aria-hidden="true">
+      <div class="fn-category-tile fn-skeleton" *ngFor="let n of [1,2,3,4]"></div>
+    </div>
+    <div class="fn-category-grid" *ngIf="!categoriesLoading && !categoriesError">
+      <a class="fn-category-tile" *ngFor="let tile of tiles" [routerLink]="['/category', tile.category.id]">
+        <span class="fn-category-media"><img [src]="tile.image" alt="" loading="lazy"></span>
+        <span class="fn-category-text">
+          <strong>{{ tile.category.categoryName }}</strong>
+          <small *ngIf="tile.count !== null">{{ tile.count }} products</small>
+        </span>
+        <svg class="fn-category-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </section>
-  <app-recommendation mode="POPULAR_PRODUCTS" [limit]="6" [showScores]="false"></app-recommendation>
-  <section class="fn-discovery">
-    <div><p class="fn-kicker">EXPLORE THE STORE</p><h2>More to discover</h2><p>Browse the full collection and find products for your everyday routine.</p><a routerLink="/products">Browse catalog →</a></div>
-    <div class="fn-account-panel"><p class="fn-kicker">YOUR FN STORE ACCOUNT</p><h2>Keep track of your orders</h2><p>Sign in to view your purchase history.</p><a routerLink="/order-history">Your orders →</a></div>
+
+  <!-- Best sellers -->
+  <section class="fn-container fn-section" aria-labelledby="best-title">
+    <div class="fn-section-head">
+      <div><h2 id="best-title">Best sellers</h2><p>What other customers buy most.</p></div>
+      <a routerLink="/best-sellers" class="fn-more-link">See all
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <p *ngIf="bestError" role="alert" class="fn-inline-error">{{ bestError }} <button type="button" class="fn-link-btn" (click)="loadBestSellers()">Try again</button></p>
+    <ul class="fn-product-row" *ngIf="bestLoading" aria-hidden="true">
+      <li class="fn-skeleton fn-skeleton-card" *ngFor="let n of [1,2,3,4]"></li>
+    </ul>
+    <ul class="fn-product-row" *ngIf="!bestLoading && !bestError">
+      <li *ngFor="let product of bestSellers; let i = index">
+        <app-product-card [product]="product" [badge]="'#' + (i + 1)" tone="cta"></app-product-card>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Band -->
+  <section class="fn-band" aria-labelledby="band-title">
+    <div class="fn-container fn-band-inner">
+      <div>
+        <p class="fn-band-kicker">Find it faster</p>
+        <h2 id="band-title">Browse all {{ totalProducts ?? '' }} products, sorted the way you like</h2>
+        <p>Filter by category and price, then sort by price, name or newest.</p>
+      </div>
+      <a routerLink="/products" [queryParams]="{ sort: 'price-asc' }" class="fn-btn fn-btn-band">Browse the catalog</a>
+    </div>
+  </section>
+
+  <!-- Newest products -->
+  <section class="fn-container fn-section" aria-labelledby="new-title" *ngIf="newLoading || newArrivals.length > 0">
+    <div class="fn-section-head">
+      <div><h2 id="new-title">New in the store</h2><p>The latest products added to the catalog.</p></div>
+      <a routerLink="/products" [queryParams]="{ sort: 'newest' }" class="fn-more-link">See more
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <ul class="fn-product-row" *ngIf="newLoading" aria-hidden="true">
+      <li class="fn-skeleton fn-skeleton-card" *ngFor="let n of [1,2,3,4]"></li>
+    </ul>
+    <ul class="fn-product-row" *ngIf="!newLoading">
+      <li *ngFor="let product of newArrivals">
+        <app-product-card [product]="product" tone="quiet"></app-product-card>
+      </li>
+    </ul>
   </section>
 </div>

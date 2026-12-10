@@ -21,6 +21,9 @@ export class AppComponent {
   // Identify whether the current route is an authentication page.
   readonly isAuthPage$: Observable<boolean>;
 
+  // Checkout uses a minimal header so the shopper can focus on finishing the order.
+  readonly isCheckoutPage$: Observable<boolean>;
+
   constructor(private router: Router) {
 
     this.isAuthPage$ = this.router.events.pipe(
@@ -37,6 +40,13 @@ export class AppComponent {
       // Avoid unnecessary layout updates.
       distinctUntilChanged()
 
+    );
+
+    this.isCheckoutPage$ = this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      startWith(null),
+      map(() => this.router.url.split(/[?#]/)[0] === '/checkout'),
+      distinctUntilChanged()
     );
   }
 

@@ -1,5 +1,2 @@
-:host { display:block; }
-.fn-category-links { display:flex; align-items:center; flex-wrap:wrap; gap:18px; }
-.fn-category-links a { color:#edf5fa; font-size:14px; font-weight:500; padding:6px 0; white-space:nowrap; }
-.fn-category-links a.fn-category-active { border-bottom:2px solid #62d6f4; }
-@media(max-width:600px) { .fn-category-links { gap:12px; } }
+:host { display:contents; }
+.fn-category-links { display:flex; align-items:center; }

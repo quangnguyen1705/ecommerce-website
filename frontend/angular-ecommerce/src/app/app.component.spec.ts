@@ -1,50 +1,50 @@
-
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+import { Router } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
-@Component({
-  selector: 'app-product-list',
-  template: ''
-})
-class MockProductListComponent {}
+import { AppComponent } from './app.component';
+import { TEST_MODULE } from './testing/test-module';
+
+@Component({ template: '' })
+class BlankPage {}
 
 describe('AppComponent', () => {
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        AppComponent,
-        MockProductListComponent
-      ],
-      errorOnUnknownElements: true
+      ...TEST_MODULE,
+      imports: [RouterTestingModule.withRoutes([
+        { path: '', component: BlankPage },
+        { path: 'checkout', component: BlankPage },
+        { path: 'login', component: BlankPage }
+      ])],
+      declarations: [AppComponent, BlankPage]
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  async function render(url: string): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(AppComponent);
-    expect(fixture.componentInstance).toBeTruthy();
-  });
-
-  it(`should have as title 'angular-ecommerce'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    expect(fixture.componentInstance.title)
-      .toEqual('angular-ecommerce');
-  });
-
-  it('should render Products heading and product list', () => {
-
-    const fixture = TestBed.createComponent(AppComponent);
+    await TestBed.inject(Router).navigateByUrl(url);
     fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
 
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('h1')?.textContent?.trim())
-      .toBe('Products');
-
-    expect(compiled.querySelector('app-product-list'))
-      .not.toBeNull();
-
+  it('shows the store header and footer on store pages', async () => {
+    const page = await render('/');
+    expect(page.querySelector('app-store-header')).not.toBeNull();
+    expect(page.querySelector('app-store-footer')).not.toBeNull();
   });
 
+  it('uses the minimal header and no footer on checkout', async () => {
+    const page = await render('/checkout');
+    expect(page.querySelector('app-store-header')).toBeNull();
+    expect(page.querySelector('.fn-checkout-header')?.textContent).toContain('Back to cart');
+    expect(page.querySelector('app-store-footer')).toBeNull();
+  });
+
+  it('shows no store chrome on the sign-in page', async () => {
+    const page = await render('/login');
+    expect(page.querySelector('app-store-header')).toBeNull();
+    expect(page.querySelector('app-store-footer')).toBeNull();
+  });
 });

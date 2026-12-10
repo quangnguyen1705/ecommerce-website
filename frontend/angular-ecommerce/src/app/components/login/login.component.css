@@ -1,15 +1,37 @@
-/* Standalone login layout; avoid global store header/footer styles. */
-:host { display: block; width: 100%; }
-.fn-login-page {
-  min-height: 100vh; width: 100%; box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 40px 20px 24px; background: #fff; color: #0f1111;
-  font-family: Arial, Helvetica, sans-serif;
+/* v2.0 sign-in, from the Stitch "Login" design: navy brand panel + form card (theme A tokens). */
+:host { display:block; width:100%; }
+.fn-auth { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); min-height:100vh; background:var(--fn-color-bg); color:var(--fn-color-text); font-family:var(--fn-font-body); }
+.fn-auth-brand { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:var(--fn-space-7); background:var(--fn-color-hero-bg); color:var(--fn-color-hero-text); overflow:hidden; }
+.fn-auth-brand img { display:block; height:45px; width:auto; }
+.fn-auth-copy h2 { margin:0 0 var(--fn-space-3); font-size:40px; font-weight:700; line-height:1.15; color:var(--fn-color-hero-text); }
+.fn-auth-copy p { max-width:380px; margin:0 0 var(--fn-space-5); font-size:var(--fn-text-lg); opacity:.85; }
+.fn-auth-copy ul { display:flex; flex-direction:column; gap:var(--fn-space-3); margin:0; padding:0; list-style:none; }
+.fn-auth-copy li { display:flex; align-items:center; gap:var(--fn-space-3); }
+.fn-auth-copy svg { flex:none; color:var(--fn-color-focus); }
+.fn-auth-art { display:flex; align-items:flex-end; gap:var(--fn-space-4); height:160px; }
+.fn-auth-art img { height:100%; width:auto; object-fit:contain; filter:drop-shadow(0 12px 16px rgba(0,0,0,.35)); }
+.fn-auth-art img:first-child { transform:rotate(-6deg); }
+.fn-auth-art img:last-child { height:70%; }
+
+.fn-auth-main { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:var(--fn-space-6) var(--fn-space-4); }
+.fn-auth-logo { display:none; margin-bottom:var(--fn-space-5); }
+.fn-auth-logo img { height:40px; width:auto; }
+.fn-auth-card { width:100%; max-width:440px; padding:var(--fn-space-6); background:var(--fn-color-surface); border:1px solid var(--fn-color-border); border-radius:var(--fn-radius); box-shadow:0 12px 32px color-mix(in srgb, var(--fn-color-primary) 8%, transparent); }
+.fn-auth-card h1 { margin:0 0 var(--fn-space-3); font-size:var(--fn-text-2xl); font-weight:700; color:var(--fn-color-primary); }
+.fn-auth-notice { display:flex; align-items:center; justify-content:center; gap:var(--fn-space-1); margin:var(--fn-space-3) 0 0; font-size:var(--fn-text-sm); color:var(--fn-color-text-muted); }
+.fn-auth-error { margin:var(--fn-space-3) 0; padding:var(--fn-space-3); border:1px solid var(--fn-color-danger); border-radius:var(--fn-radius); color:var(--fn-color-danger); font-size:var(--fn-text-sm); }
+.fn-auth-back { display:inline-flex; align-items:center; gap:var(--fn-space-1); min-height:var(--fn-tap-target); margin-top:var(--fn-space-4); color:var(--fn-color-link); font-weight:600; text-decoration:none; }
+.fn-auth-back:hover { text-decoration:underline; }
+.fn-auth-footer { margin:var(--fn-space-5) 0 0; font-size:var(--fn-text-xs); color:var(--fn-color-text-muted); }
+
+/* The Okta widget draws its own box; let it sit flat inside our card. */
+.fn-auth-card ::ng-deep #okta-sign-in.auth-container.main-container { width:100%; margin:0; border:0; box-shadow:none; background:transparent; }
+.fn-auth-card ::ng-deep #okta-sign-in .okta-sign-in-header { display:none; }
+.fn-auth-card ::ng-deep #okta-sign-in .auth-content { padding:0; max-width:none; }
+
+@media (max-width:900px) {
+  .fn-auth { grid-template-columns:1fr; }
+  .fn-auth-brand { display:none; }
+  .fn-auth-logo { display:block; }
+  .fn-auth-card { padding:var(--fn-space-5) var(--fn-space-4); }
 }
-.fn-login-main { width: 100%; max-width: 420px; min-width: 0; text-align: center; }
-.fn-login-notice { margin: 16px 0; color: #565959; font-size: 13px; line-height: 1.5; }
-.fn-login-error { margin: 12px 0; padding: 12px; border: 1px solid #b12704; border-radius: 6px; color: #b12704; font-size: 14px; }
-.fn-login-back { display: inline-block; padding: 8px; color: #007185; font-size: 14px; text-decoration: none; }
-.fn-login-back:hover { text-decoration: underline; }
-.fn-login-footer { width: 100%; margin-top: 36px; padding: 22px 0; border-top: 1px solid #e7e7e7; text-align: center; color: #565959; font-size: 12px; }
-@media (max-width: 480px) { .fn-login-page { padding: 24px 12px; } }

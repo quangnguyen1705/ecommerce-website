@@ -1,7 +1,8 @@
-import { Billing.Validators } from './billing.validators';
+import { BillingValidators } from './billing.validators';
 
-describe('Billing.Validators', () => {
-  it('should create an instance', () => {
-    expect(new Billing.Validators()).toBeTruthy();
+describe('BillingValidators', () => {
+  it('requires the same address fields as shipping', () => {
+    expect(Object.keys(BillingValidators.billingRules()).sort())
+      .toEqual(['city', 'country', 'state', 'street', 'zipCode']);
   });
 });

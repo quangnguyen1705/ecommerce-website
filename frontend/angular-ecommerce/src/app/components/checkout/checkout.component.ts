@@ -58,6 +58,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   orderTrackingNumber = '';
   orderError = '';
   placedTotalPrice = 0;
+  /** Cart lines shown in the order summary (same array as the cart). */
+  get summaryItems() { return this.cartService.cartItems; }
   placedTotalQuantity = 0;
   paymentError = '';
   totalPrice = 0;

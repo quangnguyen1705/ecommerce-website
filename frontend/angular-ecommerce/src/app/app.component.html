@@ -1,7 +1,19 @@
 <div class="fn-shell">
-  <app-store-header *ngIf="!(isAuthPage$ | async)"></app-store-header>
+  <ng-container *ngIf="!(isAuthPage$ | async)">
+    <app-store-header *ngIf="!(isCheckoutPage$ | async); else checkoutHeader"></app-store-header>
+  </ng-container>
+  <ng-template #checkoutHeader>
+    <header class="fn-checkout-header">
+      <div class="fn-container fn-checkout-header-inner">
+        <a routerLink="/" aria-label="FN Store home"><img src="assets/images/logo/fn-store-light.svg" alt="FN Store" width="132" height="40"></a>
+        <a routerLink="/cart-details" class="fn-back-to-cart">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+          Back to cart</a>
+      </div>
+    </header>
+  </ng-template>
   <div class="fn-content" id="store-content" tabindex="-1">
     <router-outlet></router-outlet>
   </div>
-  <app-store-footer *ngIf="!(isAuthPage$ | async)"></app-store-footer>
+  <app-store-footer *ngIf="!(isAuthPage$ | async) && !(isCheckoutPage$ | async)"></app-store-footer>
 </div>

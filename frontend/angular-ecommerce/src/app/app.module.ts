@@ -37,6 +37,7 @@ import { LoginComponent } from './components/login/login.component';
 import { LoginStatusComponent } from './components/login-status/login-status.component';
 import { OrderHistoryComponent } from './components/order-history/order-history.component';
 import { RecommendationComponent } from './components/recommendation/recommendation.component';
+import { ProductCardComponent } from './components/product-card/product-card.component';
 
 
 // Public storefront layout and landing pages.
@@ -103,6 +104,7 @@ const routes: Routes =[
 
 @NgModule({
   declarations: [
+    ProductCardComponent,
     AppComponent,
     ProductListComponent,
     ProductCategoryMenuComponent,

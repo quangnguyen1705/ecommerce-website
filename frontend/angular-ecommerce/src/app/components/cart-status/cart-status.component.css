@@ -1,7 +1,5 @@
-:host { display:block; }
-.fn-cart-link { display:flex; align-items:center; gap:9px; color:white; white-space:nowrap; }
-.fn-cart-link i { font-size:23px; }
-.fn-cart-link span { display:flex; flex-direction:column; line-height:1.35; }
-.fn-cart-link small { color:#c7d9e7; }
-
-.fn-cart-notice,.fn-cart-notice a { color:#f6d899; font-size:12px; }
+:host { display:flex; align-items:center; gap:var(--fn-space-2); }
+.fn-cart-link { position:relative; display:inline-flex; align-items:center; justify-content:center; width:var(--fn-tap-target); height:var(--fn-tap-target); border-radius:var(--fn-radius); color:var(--fn-color-header-text); }
+.fn-cart-link:hover { background:color-mix(in srgb, var(--fn-color-header-text) 10%, transparent); color:var(--fn-color-header-text); }
+.fn-cart-badge { position:absolute; top:2px; right:0; display:grid; place-items:center; min-width:20px; height:20px; padding:0 5px; border:2px solid var(--fn-color-header-bg); border-radius:var(--fn-radius-pill); background:var(--fn-color-cta); color:var(--fn-color-on-cta); font-size:11px; font-weight:700; line-height:1; }
+.fn-cart-notice { color:var(--fn-color-header-text); font-size:var(--fn-text-xs); text-decoration:underline; }
