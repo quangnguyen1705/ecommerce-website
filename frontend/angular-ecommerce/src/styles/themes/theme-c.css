@@ -1,0 +1,24 @@
+/* Theme C · Tech and bold (backup). Dark header, deep violet, Space Grotesk headings. */
+[data-theme='c'] {
+  --fn-font-body: 'Inter', system-ui, sans-serif;
+  --fn-font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --fn-radius: 8px;
+  --fn-radius-lg: 12px;
+
+  --fn-color-primary: #6d28d9;
+  --fn-color-on-primary: #ffffff;
+  --fn-color-cta: #6d28d9;
+  --fn-color-on-cta: #ffffff;
+  --fn-color-link: #5b21b6;
+  --fn-color-focus: #6d28d9;
+  --fn-color-text: #0b1220;
+  --fn-color-text-muted: #4b5263;
+  --fn-color-bg: #f5f5f7;
+  --fn-color-surface: #ffffff;
+  --fn-color-border: #e2e2ea;
+  --fn-color-tint: #ede9fe;
+  --fn-color-header-bg: #0b1220;
+  --fn-color-header-text: #ffffff;
+  --fn-color-hero-bg: #0b1220;
+  --fn-color-hero-text: #ffffff;
+}

@@ -35,6 +35,10 @@
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/@okta/okta-signin-widget/dist/css/okta-sign-in.min.css",
               "src/okta-widget-overrides.css",
+              "src/styles/tokens.css",
+              "src/styles/themes/theme-a.css",
+              "src/styles/themes/theme-b.css",
+              "src/styles/themes/theme-c.css",
               "src/styles.css"
             ],
             "scripts": []

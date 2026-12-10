@@ -1,0 +1,211 @@
+# FN Store – E-commerce Web Application
+
+FN Store is an online shop with two parts:
+
+| Folder | Stack | What it is |
+| --- | --- | --- |
+| `backend/ecommerce-api` | Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB | REST API at `http://localhost:8080/api` |
+| `frontend/angular-ecommerce` | Angular 14, Bootstrap 5.2, ng-bootstrap | Storefront at `http://localhost:4200` |
+| `sql` | MariaDB dump | Creates the `ecommerce` database with sample data |
+
+Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## Screenshots (v1.0)
+
+Taken from version 1.0 with the sample data in `sql`.
+
+| Home | Product list |
+| --- | --- |
+| ![Home](docs/screenshots/v1.0/home.png) | ![Product list](docs/screenshots/v1.0/products.png) |
+
+| Product detail | Cart |
+| --- | --- |
+| ![Product detail](docs/screenshots/v1.0/product-detail.png) | ![Cart](docs/screenshots/v1.0/cart.png) |
+
+| Checkout | Phone |
+| --- | --- |
+| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Home on a phone](docs/screenshots/v1.0/home-mobile.png) |
+
+When a new version ships, add its screenshots under `docs/screenshots/<version>/` and update this section and `CHANGELOG.md`.
+
+---
+
+## 1. Install the tools
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| [Git](https://git-scm.com/downloads) | latest | |
+| [JDK](https://adoptium.net/) | 17 | You don't need Maven; the repo has the Maven Wrapper (`mvnw`) |
+| [Node.js](https://nodejs.org/) | 16.x or 18.x LTS | Angular 14 officially supports Node 14.15+ and 16.10+ |
+| [MariaDB](https://mariadb.org/download/) | 10.4 or newer | XAMPP ships with MariaDB too |
+| IDE (optional) | | IntelliJ IDEA or VS Code |
+
+Check that everything is installed:
+
+```bash
+git --version
+java -version      # should say 17
+node -v
+npm -v
+```
+
+---
+
+## 2. Get the code
+
+```bash
+git clone https://github.com/quangnguyen1705/ecommerce-website.git
+cd ecommerce-website
+```
+
+---
+
+## 3. Set up the database
+
+1. Start MariaDB.
+2. Create a user for the app (pick your own password):
+
+   ```sql
+   CREATE USER 'ecommerceapp'@'localhost' IDENTIFIED BY 'your-password';
+   GRANT ALL PRIVILEGES ON ecommerce.* TO 'ecommerceapp'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
+
+3. Import the files in `sql`. Each file creates the `ecommerce` database if it's missing and turns off foreign key checks while it runs, so the order doesn't matter.
+
+   From a terminal (macOS/Linux, or Git Bash on Windows):
+
+   ```bash
+   for f in sql/*.sql; do mariadb -u root -p < "$f"; done
+   ```
+
+   Older MariaDB installs call the client `mysql` instead of `mariadb`.
+
+   You can also open each file in HeidiSQL, DBeaver or phpMyAdmin and run it.
+
+---
+
+## 4. Run the backend
+
+The backend reads secrets from **environment variables**, never from the code. There's a template in `backend/ecommerce-api/.env.example`.
+
+| Variable | Required | Default |
+| --- | --- | --- |
+| `DB_PASSWORD` | Yes | (none) |
+| `DB_USERNAME` | No | `ecommerceapp` |
+| `DB_URL` | No | `jdbc:mariadb://localhost:3306/ecommerce` |
+| `FRONTEND_URL` | No | `http://localhost:4200` |
+| `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
+
+Run it with the `dev` profile:
+
+**Windows (PowerShell)**
+
+```powershell
+cd backend/ecommerce-api
+$env:DB_PASSWORD="your-password"
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+**macOS / Linux**
+
+```bash
+cd backend/ecommerce-api
+export DB_PASSWORD="your-password"
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+**IntelliJ IDEA:** open `EcommerceApiApplication`, go to *Run › Edit Configurations*, set *Active profiles* to `dev` and add `DB_PASSWORD=...` under *Environment variables*.
+
+To check it works, open http://localhost:8080/api/products. You should get the product list as JSON.
+
+> Never commit a password or a `.env` file. `.env` is already in `.gitignore`.
+
+---
+
+## 5. Run the frontend
+
+```bash
+cd frontend/angular-ecommerce
+npm install
+npx ng serve
+```
+
+Then open http://localhost:4200.
+
+To switch theme (A, B or C), change `ACTIVE_THEME` in `src/app/config/theme-config.ts`.
+
+---
+
+## 6. Branches and pull requests
+
+### Branches
+
+| Branch | Used for |
+| --- | --- |
+| `main` | The stable version. Don't commit to it directly. |
+| `release/v2.0` | Collects everything for version 2.0 (new UX, Auth0). |
+| `feature/...`, `fix/...`, `docs/...` | One branch per piece of work, created from the release branch you're working on. |
+
+Every release gets a tag (`v1.0`, `v2.0`, …) so you can always go back to it.
+
+### Opening a pull request
+
+1. Update the base branch and create your own:
+
+   ```bash
+   git checkout release/v2.0
+   git pull
+   git checkout -b feature/your-feature
+   ```
+
+2. Make your changes, then check them before committing:
+
+   ```bash
+   # frontend
+   cd frontend/angular-ecommerce
+   npx ng build
+   npx ng test --watch=false
+
+   # backend
+   cd backend/ecommerce-api
+   ./mvnw test        # needs MariaDB running and DB_PASSWORD set
+   ```
+
+3. Commit with a short message that says what you did, and push:
+
+   ```bash
+   git add .
+   git commit -m "Add price filter to product list"
+   git push -u origin feature/your-feature
+   ```
+
+4. On GitHub, click **Compare & pull request**. Set **base** to `release/v2.0`, not `main`.
+5. In the description, say what you changed, why, and how to test it. Add screenshots if the UI changed, and add a line to the in-progress section of `CHANGELOG.md`.
+6. Wait for review. Fix review comments with new commits on the same branch; the PR updates by itself.
+7. Merge once it's approved, then delete the branch.
+
+### Releasing a version
+
+When `release/v2.0` is finished and tested, open a PR from `release/v2.0` into `main`, merge it, then tag the release:
+
+```bash
+git checkout main
+git pull
+git tag -a v2.0 -m "FN Store v2.0"
+git push origin v2.0
+```
+
+---
+
+## 7. Common problems
+
+| Problem | Fix |
+| --- | --- |
+| `Access denied for user 'ecommerceapp'` | `DB_PASSWORD` isn't set, or the password is wrong. |
+| `Could not resolve placeholder 'fnstore.cors.allowed-origins'` | The `dev` profile isn't active. |
+| The frontend gets CORS errors calling the API | The backend isn't running, or `FRONTEND_URL` doesn't match the frontend's address. |
+| `ng: command not found` | Use `npx ng ...` instead of `ng ...`. |
+| Port 8080 or 4200 is already in use | Stop whatever is using it, or set `SERVER_PORT` for the backend / run `npx ng serve --port 4300` for the frontend. |
