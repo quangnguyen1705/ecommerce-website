@@ -63,7 +63,7 @@
 
 /* Pagination (ng-bootstrap markup) */
 .fn-pagination { display:flex; justify-content:center; margin-top:var(--fn-space-6); }
-.fn-pagination ::ng-deep .pagination { margin:0; gap:var(--fn-space-2); }
+.fn-pagination ::ng-deep .pagination { margin:0; gap:var(--fn-space-2); flex-wrap:wrap; justify-content:center; }
 .fn-pagination ::ng-deep .page-link { display:flex; align-items:center; justify-content:center; min-width:var(--fn-tap-target); height:var(--fn-tap-target); border:1px solid var(--fn-color-border); border-radius:var(--fn-radius) !important; background:var(--fn-color-surface); color:var(--fn-color-text); font-weight:600; box-shadow:none; }
 .fn-pagination ::ng-deep .page-link:hover { background:var(--fn-color-bg); color:var(--fn-color-text); }
 .fn-pagination ::ng-deep .page-item.active .page-link { background:var(--fn-color-primary); border-color:var(--fn-color-primary); color:var(--fn-color-on-primary); }
