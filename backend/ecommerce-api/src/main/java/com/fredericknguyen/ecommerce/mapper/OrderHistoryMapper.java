@@ -18,6 +18,8 @@ public class OrderHistoryMapper {
             .orderTrackingNumber(order.getOrderTrackingNumber())
             .totalQuantity(order.getTotalQuantity())
             .totalPrice(order.getTotalPrice())
+            .currency(order.getCurrency())
+            .exchangeRate(order.getExchangeRate())
             .status(order.getStatus())
             .dateCreated(order.getDateCreated())
             .items(order.getOrderItems().stream()

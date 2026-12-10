@@ -1,4 +1,5 @@
 package com.fredericknguyen.ecommerce.service;
+import com.fredericknguyen.ecommerce.currency.ExchangeRateService;
 import com.fredericknguyen.ecommerce.dao.CustomerRepository;
 import com.fredericknguyen.ecommerce.dto.Purchase;
 import com.fredericknguyen.ecommerce.dto.PurchaseResponse;
@@ -15,9 +16,11 @@ import java.util.*;
 public class CheckoutServiceImpl implements CheckoutService {
     private final CustomerRepository customers;
     private final EntityManager em;
-    public CheckoutServiceImpl(CustomerRepository customers, EntityManager em) {
+    private final ExchangeRateService exchangeRates;
+    public CheckoutServiceImpl(CustomerRepository customers, EntityManager em, ExchangeRateService exchangeRates) {
         this.customers = customers;
         this.em = em;
+        this.exchangeRates = exchangeRates;
     }
 
     @Override
@@ -77,9 +80,22 @@ public class CheckoutServiceImpl implements CheckoutService {
         }
         order.setTotalPrice(total);
         order.setTotalQuantity(quantity);
+        recordCurrency(order, purchase.getOrder().getCurrency());
         customer.add(order);
         customers.saveAndFlush(customer);
-        return new PurchaseResponse(order.getOrderTrackingNumber());
+        return new PurchaseResponse(order.getOrderTrackingNumber(), order.getCurrency(), order.getExchangeRate());
+    }
+
+    /**
+     * Keep the currency the shopper saw with the server's own rate for it (never a client rate).
+     * Unknown currencies, or one without a rate right now, are recorded as USD.
+     */
+    private void recordCurrency(Order order, String requested) {
+        String code = requested == null ? ExchangeRateService.BASE : requested.trim().toUpperCase(Locale.ROOT);
+        BigDecimal rate = exchangeRates.rateFor(code).orElse(null);
+        if (rate == null) { code = ExchangeRateService.BASE; rate = BigDecimal.ONE; }
+        order.setCurrency(code);
+        order.setExchangeRate(rate);
     }
 
     private Address copyAddress(Address source) {
