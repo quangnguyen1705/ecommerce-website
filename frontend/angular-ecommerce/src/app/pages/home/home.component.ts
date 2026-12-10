@@ -55,7 +55,7 @@ export class HomeComponent implements OnInit {
           map(r => r.page.totalElements as number | null), catchError(() => of(null)))))
           .subscribe(counts => counts.forEach((count, i) => this.tiles[i].count = count));
       },
-      error: () => { this.categoriesError = 'Categories are not available right now.'; this.categoriesLoading = false; }
+      error: () => { this.categoriesError = 'home.categoriesError'; this.categoriesLoading = false; }
     });
   }
 
@@ -68,7 +68,7 @@ export class HomeComponent implements OnInit {
           ({ id: r.productId, name: r.productName, imageUrl: r.imageUrl, unitPrice: r.unitPrice }));
         this.bestLoading = false;
       },
-      error: () => { this.bestError = 'Best sellers are not available right now.'; this.bestLoading = false; }
+      error: () => { this.bestError = 'home.bestError'; this.bestLoading = false; }
     });
   }
 

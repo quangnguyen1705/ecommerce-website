@@ -1,23 +1,24 @@
 <footer class="fn-footer">
   <div class="fn-container fn-footer-grid">
     <div class="fn-footer-brand">
-      <a routerLink="/" aria-label="FN Store home"><img src="assets/images/logo/fn-store-light.svg" alt="FN Store" width="132" height="40"></a>
-      <p>Books, coffee mugs, mouse pads and luggage tags for work and everyday life.</p>
+      <a routerLink="/" [attr.aria-label]="'common.storeHome' | t"><img src="assets/images/logo/fn-store-light.svg" alt="FN Store" width="132" height="40"></a>
+      <p>{{ 'footer.tagline' | t }}</p>
     </div>
     <nav aria-labelledby="footer-shop">
-      <h2 id="footer-shop">Shop</h2>
-      <a routerLink="/products">All products</a>
-      <a *ngFor="let category of categories" [routerLink]="['/category', category.id]">{{ category.categoryName }}</a>
-      <a routerLink="/best-sellers">Best sellers</a>
+      <h2 id="footer-shop">{{ 'footer.shop' | t }}</h2>
+      <a routerLink="/products">{{ 'common.allProducts' | t }}</a>
+      <a *ngFor="let category of categories" [routerLink]="['/category', category.id]">{{ category.categoryName | categoryName }}</a>
+      <a routerLink="/best-sellers">{{ 'common.bestSellers' | t }}</a>
     </nav>
     <nav aria-labelledby="footer-account">
-      <h2 id="footer-account">Your account</h2>
-      <a routerLink="/order-history">Your orders</a>
-      <a routerLink="/cart-details">Your cart</a>
-      <a routerLink="/login">Sign in</a>
+      <h2 id="footer-account">{{ 'footer.account' | t }}</h2>
+      <a routerLink="/order-history">{{ 'common.yourOrders' | t }}</a>
+      <a routerLink="/cart-details">{{ 'common.yourCart' | t }}</a>
+      <a routerLink="/login">{{ 'common.signIn' | t }}</a>
     </nav>
   </div>
   <div class="fn-container fn-footer-bottom">
     <p>© {{ year }} FN Store</p>
+    <p><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">{{ 'footer.rates' | t }}</a></p>
   </div>
 </footer>

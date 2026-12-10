@@ -20,6 +20,9 @@ public class OrderHistoryDto {
     private String orderTrackingNumber;
     private int totalQuantity;
     private BigDecimal totalPrice;
+    /** Currency the order was placed in and its USD rate then; null for orders before v2.0 (USD). */
+    private String currency;
+    private BigDecimal exchangeRate;
     private String status;
     private Date dateCreated;
     @Builder.Default

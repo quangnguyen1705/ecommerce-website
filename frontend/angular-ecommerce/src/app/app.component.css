@@ -8,3 +8,5 @@
 .fn-checkout-header img { display:block; height:36px; width:auto; }
 .fn-back-to-cart { display:inline-flex; align-items:center; gap:var(--fn-space-1); min-height:var(--fn-tap-target); color:var(--fn-color-primary); font-size:var(--fn-text-sm); font-weight:600; text-decoration:none; }
 .fn-back-to-cart:hover { color:var(--fn-color-link); text-decoration:underline; }
+.fn-checkout-header-inner { gap:var(--fn-space-3); }
+.fn-checkout-header-inner .fn-back-to-cart { margin-left:auto; }

@@ -25,7 +25,7 @@ export class BestSellersComponent implements OnInit {
         this.items = r.recommendations.map(x => ({ id: x.productId, name: x.productName, imageUrl: x.imageUrl, unitPrice: x.unitPrice }));
         this.loading = false;
       },
-      error: () => { this.error = 'Best sellers are not available right now.'; this.loading = false; }
+      error: () => { this.error = 'home.bestError'; this.loading = false; }
     });
   }
 }

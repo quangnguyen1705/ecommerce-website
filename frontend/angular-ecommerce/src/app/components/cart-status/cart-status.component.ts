@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CartService } from 'src/app/services/cart.service';
+import { translate } from 'src/app/i18n/translate';
 
 @Component({
   selector: 'app-cart-status',
@@ -25,7 +26,7 @@ export class CartStatusComponent implements OnInit, OnDestroy {
   retryCart(): void { this.cartService.restoreCart(); }
 
   discardSavedCart(): void {
-    if (window.confirm("Discard the saved shopping cart?")) this.cartService.discardSavedCart();
+    if (window.confirm(translate('cart.discardConfirm'))) this.cartService.discardSavedCart();
   }
 
   updateCartStatus() {

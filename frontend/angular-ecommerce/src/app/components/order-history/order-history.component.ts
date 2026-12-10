@@ -9,6 +9,7 @@ import { Product } from '../../common/product';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ProductService } from '../../services/product.service';
+import { hasMessage, translate } from '../../i18n/translate';
 
 /** Display server-paginated orders without caching private order data in browser storage. */
 @Component({ selector: 'app-order-history', templateUrl: './order-history.component.html', styleUrls: ['./order-history.component.css'] })
@@ -49,19 +50,21 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
   }
 
   statusLabel(status: string): string {
-    return status === 'PLACED' ? 'Placed' : status.charAt(0) + status.slice(1).toLowerCase();
+    const key = `orders.status.${status}`;
+    if (status && hasMessage(key)) return translate(key);
+    return status ? status.charAt(0) + status.slice(1).toLowerCase() : translate('orders.status.PLACED');
   }
 
   /** Put every item of a past order back in the cart at today's price, then open the cart. */
   buyAgain(order: OrderHistory): void {
     this.cartMessage = '';
-    if (!this.cartService.isCartReady) { this.cartMessage = 'Your cart is still loading. Please try again.'; return; }
+    if (!this.cartService.isCartReady) { this.cartMessage = 'orders.cartLoading'; return; }
     forkJoin(order.items.map(item => this.products.getProduct(item.productId))).subscribe({
       next: current => {
         current.forEach((product: Product, i: number) => this.cartService.addToCart(new CartItem(product), order.items[i].quantity));
         this.router.navigate(['/cart-details']);
       },
-      error: () => this.cartMessage = 'Some of these products are no longer available.'
+      error: () => this.cartMessage = 'orders.unavailable'
     });
   }
 
@@ -84,8 +87,8 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
       error: (err: HttpErrorResponse) => {
         this.loading = false;
         this.needsLogin = err.status === 401;
-        this.error = this.needsLogin ? 'Please sign in again to view your orders.' :
-          err.status === 403 ? 'You do not have permission to view these orders.' : 'Unable to load orders. Please try again.';
+        this.error = this.needsLogin ? 'orders.signInAgain' :
+          err.status === 403 ? 'orders.forbidden' : 'orders.loadError';
       }
     });
   }

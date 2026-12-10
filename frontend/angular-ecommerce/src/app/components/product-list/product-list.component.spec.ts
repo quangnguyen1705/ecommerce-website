@@ -1,7 +1,11 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { BehaviorSubject, of, throwError } from 'rxjs';
+
+import { I18nModule } from 'src/app/i18n/i18n.module';
+import { LanguageService, LANGUAGE_STORAGE_KEY } from 'src/app/i18n/language.service';
 
 import { makeProduct } from 'src/app/common/test-data';
 import { ProductService } from 'src/app/services/product.service';
@@ -27,6 +31,7 @@ describe('ProductListComponent', () => {
     query.next(convertToParamMap({}));
 
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule, I18nModule],
       declarations: [ProductListComponent],
       providers: [
         { provide: ProductService, useValue: productService },
@@ -69,11 +74,11 @@ describe('ProductListComponent', () => {
 
   it('rejects an invalid custom price range', () => {
     component.applyCustomPrice('30', '10');
-    expect(component.priceError).toContain('minimum');
+    expect(component.priceError).toBe('catalog.priceError.minAboveMax');
     component.applyCustomPrice('-1', '');
-    expect(component.priceError).toContain('negative');
+    expect(component.priceError).toBe('catalog.priceError.negative');
     component.applyCustomPrice('abc', '');
-    expect(component.priceError).toContain('numbers');
+    expect(component.priceError).toBe('catalog.priceError.notNumber');
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
@@ -81,6 +86,37 @@ describe('ProductListComponent', () => {
     productService.getCatalogPage.and.returnValue(throwError(() => new Error('offline')));
     component.listProducts();
     expect(component.loading).toBeFalse();
-    expect(component.error).toContain('could not load');
+    expect(component.error).toBe('catalog.loadError');
+  });
+
+  describe('in another language and currency', () => {
+    let language: LanguageService;
+
+    beforeEach(() => {
+      language = TestBed.inject(LanguageService);
+      language.use('vi');
+      // The currency service asks the backend for today's rates.
+      TestBed.inject(HttpTestingController).match(r => r.url.endsWith('/exchange-rates'))
+        .forEach(r => r.flush({ base: 'USD', updatedAt: '2026-12-10T00:00:00Z', rates: { USD: 1, VND: 25000 } }));
+    });
+
+    afterEach(() => { language.use('en'); localStorage.removeItem(LANGUAGE_STORAGE_KEY); });
+
+    it('shows the heading and preset labels in Vietnamese and VND', () => {
+      expect(component.catalogHeading).toBe('Tất cả sản phẩm');
+      const label = component.presetLabel(PRICE_PRESETS[0]).replace(/\s/g, ' ');
+      expect(label).toContain('Dưới');
+      expect(label).toContain('375.000');
+      expect(label).toContain('₫');
+    });
+
+    it('converts a custom price typed in VND back to USD for the URL', () => {
+      component.applyCustomPrice('250000', '500000');
+      expect(router.navigate).toHaveBeenCalledWith([], jasmine.objectContaining({ queryParams: { minPrice: 10, maxPrice: 20 } }));
+    });
+
+    it('shows the current USD filter in VND in the inputs', () => {
+      expect(component.priceInput(15)).toBe('375000');
+    });
   });
 });

@@ -1,28 +1,28 @@
 <div class="fn-container fn-best">
-  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
-    <ol><li><a routerLink="/">Home</a></li><li aria-current="page">Best sellers</li></ol>
+  <nav class="fn-breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
+    <ol><li><a routerLink="/">{{ 'common.home' | t }}</a></li><li aria-current="page">{{ 'common.bestSellers' | t }}</li></ol>
   </nav>
   <header class="fn-best-head">
-    <span class="fn-pill">Ranked by units sold</span>
-    <h1>Best sellers</h1>
-    <p>The products customers order most, updated from real orders.</p>
+    <span class="fn-pill">{{ 'best.pill' | t }}</span>
+    <h1>{{ 'common.bestSellers' | t }}</h1>
+    <p>{{ 'best.text' | t }}</p>
   </header>
 
   <ul class="fn-best-grid" *ngIf="loading" aria-hidden="true">
     <li class="fn-skeleton" *ngFor="let n of [1,2,3,4,5,6,7,8]"></li>
   </ul>
-  <p *ngIf="loading" class="fn-visually-hidden" role="status">Loading best sellers</p>
+  <p *ngIf="loading" class="fn-visually-hidden" role="status">{{ 'best.loading' | t }}</p>
 
   <div class="fn-state" *ngIf="error" role="alert">
-    <h2>Something went wrong</h2>
-    <p>{{ error }}</p>
-    <button type="button" class="fn-btn fn-btn-primary" (click)="load()">Try again</button>
+    <h2>{{ 'common.somethingWrong' | t }}</h2>
+    <p>{{ error | t }}</p>
+    <button type="button" class="fn-btn fn-btn-primary" (click)="load()">{{ 'common.tryAgain' | t }}</button>
   </div>
 
   <div class="fn-state" *ngIf="!loading && !error && items.length === 0">
-    <h2>No best sellers yet</h2>
-    <p>Once orders come in, the most popular products show up here.</p>
-    <a routerLink="/products" class="fn-btn fn-btn-cta">Browse all products</a>
+    <h2>{{ 'best.emptyTitle' | t }}</h2>
+    <p>{{ 'best.emptyText' | t }}</p>
+    <a routerLink="/products" class="fn-btn fn-btn-cta">{{ 'common.browseAllProducts' | t }}</a>
   </div>
 
   <ol class="fn-best-grid" *ngIf="!loading && !error && items.length > 0">

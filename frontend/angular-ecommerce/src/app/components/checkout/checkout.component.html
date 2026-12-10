@@ -1,176 +1,177 @@
 <div class="fn-container fn-checkout" *ngIf="checkoutFormGroup">
-  <nav class="fn-breadcrumb" aria-label="Breadcrumb"><ol><li><a routerLink="/">Home</a></li><li><a routerLink="/cart-details">Cart</a></li><li aria-current="page">Checkout</li></ol></nav>
-  <div class="fn-checkout-heading"><h1>Checkout</h1><p class="fn-secure"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Demo checkout, no payment is taken</p></div>
+  <nav class="fn-breadcrumb" [attr.aria-label]="'common.breadcrumb' | t"><ol><li><a routerLink="/">{{ 'common.home' | t }}</a></li><li><a routerLink="/cart-details">{{ 'common.cart' | t }}</a></li><li aria-current="page">{{ 'common.checkout' | t }}</li></ol></nav>
+  <div class="fn-checkout-heading"><h1>{{ 'common.checkout' | t }}</h1><p class="fn-secure"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{{ 'checkout.demoNotice' | t }}</p></div>
   <form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()" class="fn-checkout-grid" novalidate>
     <div class="fn-checkout-steps">
-      <div class="fn-progress-wrap"><p class="fn-progress">{{ activeStep === 0 ? 'All 4 steps completed' : (editingStep !== null ? 'Editing step ' + activeStep : 'Step ' + activeStep + ' of 4') }}</p>
-      <progress max="4" [value]="completedCount" aria-label="Checkout progress"></progress></div>
+      <div class="fn-progress-wrap"><p class="fn-progress">{{ activeStep === 0 ? ('checkout.allDone' | t) : ((editingStep !== null ? 'checkout.editingStep' : 'checkout.stepOf') | t:{ step: activeStep }) }}</p>
+      <progress max="4" [value]="completedCount" [attr.aria-label]="'checkout.progress' | t"></progress></div>
       <section class="fn-step" formGroupName="customer" [class.fn-active]="activeStep === 1">
-        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[0]"><ng-container *ngIf="!completedSteps[0]">1</ng-container><svg *ngIf="completedSteps[0]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Contact information</h2><button type="button" class="fn-edit" *ngIf="completedSteps[0] && activeStep !== 1 && !submitted && !submitting && editingStep === null" (click)="editStep(1)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[0]"><ng-container *ngIf="!completedSteps[0]">1</ng-container><svg *ngIf="completedSteps[0]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>{{ 'checkout.contact' | t }}</h2><button type="button" class="fn-edit" *ngIf="completedSteps[0] && activeStep !== 1 && !submitted && !submitting && editingStep === null" (click)="editStep(1)">{{ 'checkout.edit' | t }}</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[0] && activeStep !== 1">{{ group('customer').value.firstName }} {{ group('customer').value.lastName }} · {{ group('customer').value.email }}</p>
         <div *ngIf="activeStep === 1 && !submitted">
 
 
         <div class="fn-fields">
-        <div class="fn-field"><label for="customer-firstName">First name</label>
+        <div class="fn-field"><label for="customer-firstName">{{ 'checkout.firstName' | t }}</label>
           <input id="customer-firstName" formControlName="firstName" type="text" autocomplete="given-name"><small class="fn-error" *ngFor="let message of fieldErrors('customer', 'firstName')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="customer-lastName">Last name</label>
+        <div class="fn-field"><label for="customer-lastName">{{ 'checkout.lastName' | t }}</label>
           <input id="customer-lastName" formControlName="lastName" type="text" autocomplete="family-name"><small class="fn-error" *ngFor="let message of fieldErrors('customer', 'lastName')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field fn-field-full"><label for="customer-email">Email address</label>
+        <div class="fn-field fn-field-full"><label for="customer-email">{{ 'checkout.email' | t }}</label>
           <input id="customer-email" formControlName="email" type="email" autocomplete="email"><small class="fn-error" *ngFor="let message of fieldErrors('customer', 'email')" aria-live="polite">{{ message }}</small>
         </div>
         </div>
 
-          <div class="fn-nav"><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">Cancel</button><button type="button" class="fn-next" (click)="nextStep()">{{ editingStep !== null ? 'Save changes' : 'Continue' }}</button></div>
+          <div class="fn-nav"><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">{{ 'checkout.cancel' | t }}</button><button type="button" class="fn-next" (click)="nextStep()">{{ (editingStep !== null ? 'checkout.saveChanges' : 'checkout.continue') | t }}</button></div>
         </div>
       </section>
       <section class="fn-step" formGroupName="shippingAddress" [class.fn-active]="activeStep === 2">
-        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[1]"><ng-container *ngIf="!completedSteps[1]">2</ng-container><svg *ngIf="completedSteps[1]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Shipping address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[1] && activeStep !== 2 && !submitted && !submitting && editingStep === null" (click)="editStep(2)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[1]"><ng-container *ngIf="!completedSteps[1]">2</ng-container><svg *ngIf="completedSteps[1]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>{{ 'checkout.shippingAddress' | t }}</h2><button type="button" class="fn-edit" *ngIf="completedSteps[1] && activeStep !== 2 && !submitted && !submitting && editingStep === null" (click)="editStep(2)">{{ 'checkout.edit' | t }}</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[1] && activeStep !== 2">{{ group('shippingAddress').value.street }}, {{ group('shippingAddress').value.city }}, {{ group('shippingAddress').value.state }} {{ group('shippingAddress').value.zipCode }}, {{ countryName(group('shippingAddress').value.country) }}</p>
         <div *ngIf="activeStep === 2 && !submitted">
 
 
         <div class="fn-fields">
-        <div class="fn-field fn-field-full"><label for="shippingAddress-country">Country</label>
+        <div class="fn-field fn-field-full"><label for="shippingAddress-country">{{ 'checkout.country' | t }}</label>
           <select id="shippingAddress-country" formControlName="country">
-            <option value="" disabled>{{ countriesLoading ? 'Loading countries...' : 'Select country' }}</option>
+            <option value="" disabled>{{ (countriesLoading ? 'checkout.loadingCountries' : 'checkout.selectCountry') | t }}</option>
             <option *ngFor="let country of countries" [value]="country.code">{{ country.name }}</option>
           </select>
-          <small class="fn-error" role="alert" *ngIf="countriesError">{{ countriesError }}</small>
-          <button *ngIf="countriesError" type="button" class="fn-edit" (click)="loadCountries()">Retry countries</button><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'country')" aria-live="polite">{{ message }}</small>
+          <small class="fn-error" role="alert" *ngIf="countriesError">{{ countriesError | t }}</small>
+          <button *ngIf="countriesError" type="button" class="fn-edit" (click)="loadCountries()">{{ 'checkout.retryCountries' | t }}</button><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'country')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field fn-field-full"><label for="shippingAddress-street">Street address</label>
+        <div class="fn-field fn-field-full"><label for="shippingAddress-street">{{ 'checkout.street' | t }}</label>
           <input id="shippingAddress-street" formControlName="street" type="text" autocomplete="street-address"><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'street')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="shippingAddress-city">City</label>
+        <div class="fn-field"><label for="shippingAddress-city">{{ 'checkout.city' | t }}</label>
           <input id="shippingAddress-city" formControlName="city" type="text" autocomplete="address-level2"><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'city')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="shippingAddress-state">State</label>
+        <div class="fn-field"><label for="shippingAddress-state">{{ 'checkout.state' | t }}</label>
           <select id="shippingAddress-state" formControlName="state">
-            <option value="" disabled>{{ statesLoading.shippingAddress ? 'Loading states...' : 'Select state' }}</option>
+            <option value="" disabled>{{ (statesLoading.shippingAddress ? 'checkout.loadingStates' : 'checkout.selectState') | t }}</option>
             <option *ngFor="let state of states.shippingAddress" [value]="state.name">{{ state.name }}</option>
           </select>
-          <small class="fn-error" role="alert" *ngIf="statesError.shippingAddress">{{ statesError.shippingAddress }}</small>
-          <button *ngIf="statesError.shippingAddress" type="button" class="fn-edit" (click)="loadStates('shippingAddress')">Retry states</button><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'state')" aria-live="polite">{{ message }}</small>
+          <small class="fn-error" role="alert" *ngIf="statesError.shippingAddress">{{ statesError.shippingAddress | t }}</small>
+          <button *ngIf="statesError.shippingAddress" type="button" class="fn-edit" (click)="loadStates('shippingAddress')">{{ 'checkout.retryStates' | t }}</button><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'state')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="shippingAddress-zipCode">ZIP code</label>
+        <div class="fn-field"><label for="shippingAddress-zipCode">{{ 'checkout.zipCode' | t }}</label>
           <input id="shippingAddress-zipCode" formControlName="zipCode" type="text" autocomplete="postal-code"><small class="fn-error" *ngFor="let message of fieldErrors('shippingAddress', 'zipCode')" aria-live="polite">{{ message }}</small>
         </div>
         </div>
 
-          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">Back</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">Cancel</button><button type="button" class="fn-next" (click)="nextStep()">{{ editingStep !== null ? 'Save changes' : 'Continue' }}</button></div>
+          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">{{ 'checkout.back' | t }}</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">{{ 'checkout.cancel' | t }}</button><button type="button" class="fn-next" (click)="nextStep()">{{ (editingStep !== null ? 'checkout.saveChanges' : 'checkout.continue') | t }}</button></div>
         </div>
       </section>
       <section class="fn-step" formGroupName="billingAddress" [class.fn-active]="activeStep === 3">
-        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[2]"><ng-container *ngIf="!completedSteps[2]">3</ng-container><svg *ngIf="completedSteps[2]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Billing address</h2><button type="button" class="fn-edit" *ngIf="completedSteps[2] && activeStep !== 3 && !submitted && !submitting && editingStep === null" (click)="editStep(3)">Edit</button></div>
-        <p class="fn-collapsed" *ngIf="completedSteps[2] && activeStep !== 3">{{ sameAddress ? 'Same as shipping address' : group('billingAddress').value.street + ', ' + group('billingAddress').value.city + ', ' + group('billingAddress').value.state + ' ' + group('billingAddress').value.zipCode + ', ' + countryName(group('billingAddress').value.country) }}</p>
-        <div *ngIf="activeStep === 3 && !submitted"><label class="fn-same-address"><input type="checkbox" [checked]="sameAddress" (change)="copyShippingAddressToBillingAddress($event)"> Use shipping address as billing address</label>
-          <p class="fn-error" *ngIf="sameAddress && (countriesError || statesError.billingAddress)">{{ countriesError || statesError.billingAddress }}</p>
-          <p class="fn-error" *ngIf="sameAddress && !countriesLoading && !statesLoading.billingAddress && !addressReady('billingAddress') && !countriesError && !statesError.billingAddress">Edit the shipping address to complete the billing address.</p>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[2]"><ng-container *ngIf="!completedSteps[2]">3</ng-container><svg *ngIf="completedSteps[2]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>{{ 'checkout.billingAddress' | t }}</h2><button type="button" class="fn-edit" *ngIf="completedSteps[2] && activeStep !== 3 && !submitted && !submitting && editingStep === null" (click)="editStep(3)">{{ 'checkout.edit' | t }}</button></div>
+        <p class="fn-collapsed" *ngIf="completedSteps[2] && activeStep !== 3">{{ sameAddress ? ('checkout.sameAsShipping' | t) : group('billingAddress').value.street + ', ' + group('billingAddress').value.city + ', ' + group('billingAddress').value.state + ' ' + group('billingAddress').value.zipCode + ', ' + countryName(group('billingAddress').value.country) }}</p>
+        <div *ngIf="activeStep === 3 && !submitted"><label class="fn-same-address"><input type="checkbox" [checked]="sameAddress" (change)="copyShippingAddressToBillingAddress($event)"> {{ 'checkout.useShipping' | t }}</label>
+          <p class="fn-error" *ngIf="sameAddress && (countriesError || statesError.billingAddress)">{{ (countriesError || statesError.billingAddress) | t }}</p>
+          <p class="fn-error" *ngIf="sameAddress && !countriesLoading && !statesLoading.billingAddress && !addressReady('billingAddress') && !countriesError && !statesError.billingAddress">{{ 'checkout.editShippingFirst' | t }}</p>
 
 
         <div class="fn-fields" *ngIf="!sameAddress">
-        <div class="fn-field fn-field-full"><label for="billingAddress-country">Country</label>
+        <div class="fn-field fn-field-full"><label for="billingAddress-country">{{ 'checkout.country' | t }}</label>
           <select id="billingAddress-country" formControlName="country">
-            <option value="" disabled>{{ countriesLoading ? 'Loading countries...' : 'Select country' }}</option>
+            <option value="" disabled>{{ (countriesLoading ? 'checkout.loadingCountries' : 'checkout.selectCountry') | t }}</option>
             <option *ngFor="let country of countries" [value]="country.code">{{ country.name }}</option>
           </select>
-          <small class="fn-error" role="alert" *ngIf="countriesError">{{ countriesError }}</small>
-          <button *ngIf="countriesError" type="button" class="fn-edit" (click)="loadCountries()">Retry countries</button><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'country')" aria-live="polite">{{ message }}</small>
+          <small class="fn-error" role="alert" *ngIf="countriesError">{{ countriesError | t }}</small>
+          <button *ngIf="countriesError" type="button" class="fn-edit" (click)="loadCountries()">{{ 'checkout.retryCountries' | t }}</button><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'country')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field fn-field-full"><label for="billingAddress-street">Street address</label>
+        <div class="fn-field fn-field-full"><label for="billingAddress-street">{{ 'checkout.street' | t }}</label>
           <input id="billingAddress-street" formControlName="street" type="text" autocomplete="street-address"><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'street')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="billingAddress-city">City</label>
+        <div class="fn-field"><label for="billingAddress-city">{{ 'checkout.city' | t }}</label>
           <input id="billingAddress-city" formControlName="city" type="text" autocomplete="address-level2"><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'city')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="billingAddress-state">State</label>
+        <div class="fn-field"><label for="billingAddress-state">{{ 'checkout.state' | t }}</label>
           <select id="billingAddress-state" formControlName="state">
-            <option value="" disabled>{{ statesLoading.billingAddress ? 'Loading states...' : 'Select state' }}</option>
+            <option value="" disabled>{{ (statesLoading.billingAddress ? 'checkout.loadingStates' : 'checkout.selectState') | t }}</option>
             <option *ngFor="let state of states.billingAddress" [value]="state.name">{{ state.name }}</option>
           </select>
-          <small class="fn-error" role="alert" *ngIf="statesError.billingAddress">{{ statesError.billingAddress }}</small>
-          <button *ngIf="statesError.billingAddress" type="button" class="fn-edit" (click)="loadStates('billingAddress')">Retry states</button><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'state')" aria-live="polite">{{ message }}</small>
+          <small class="fn-error" role="alert" *ngIf="statesError.billingAddress">{{ statesError.billingAddress | t }}</small>
+          <button *ngIf="statesError.billingAddress" type="button" class="fn-edit" (click)="loadStates('billingAddress')">{{ 'checkout.retryStates' | t }}</button><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'state')" aria-live="polite">{{ message }}</small>
         </div>
-        <div class="fn-field"><label for="billingAddress-zipCode">ZIP code</label>
+        <div class="fn-field"><label for="billingAddress-zipCode">{{ 'checkout.zipCode' | t }}</label>
           <input id="billingAddress-zipCode" formControlName="zipCode" type="text" autocomplete="postal-code"><small class="fn-error" *ngFor="let message of fieldErrors('billingAddress', 'zipCode')" aria-live="polite">{{ message }}</small>
         </div>
         </div>
 
-          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">Back</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">Cancel</button><button type="button" class="fn-next" (click)="nextStep()">{{ editingStep !== null ? 'Save changes' : 'Continue' }}</button></div>
+          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">{{ 'checkout.back' | t }}</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">{{ 'checkout.cancel' | t }}</button><button type="button" class="fn-next" (click)="nextStep()">{{ (editingStep !== null ? 'checkout.saveChanges' : 'checkout.continue') | t }}</button></div>
         </div>
       </section>
       <section class="fn-step" formGroupName="creditCard" [class.fn-active]="activeStep === 4 && !submitted">
-        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[3]"><ng-container *ngIf="!completedSteps[3]">4</ng-container><svg *ngIf="completedSteps[3]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Payment method</h2><button type="button" class="fn-edit" *ngIf="completedSteps[3] && activeStep !== 4 && !submitted && !submitting && editingStep === null" (click)="editStep(4)">Edit</button></div>
+        <div class="fn-step-heading"><h2><span class="fn-step-badge" [class.is-done]="completedSteps[3]"><ng-container *ngIf="!completedSteps[3]">4</ng-container><svg *ngIf="completedSteps[3]" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>{{ 'checkout.payment' | t }}</h2><button type="button" class="fn-edit" *ngIf="completedSteps[3] && activeStep !== 4 && !submitted && !submitting && editingStep === null" (click)="editStep(4)">{{ 'checkout.edit' | t }}</button></div>
         <p class="fn-collapsed" *ngIf="completedSteps[3] && activeStep !== 4">{{ paymentSummary }}</p>
         <div *ngIf="activeStep === 4 && !submitted">
-          <p class="fn-demo">Test card information only. Do not enter real card details. No payment will be processed.</p>
-          <div class="fn-card-brands" aria-label="Accepted test cards"><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Discover</span></div>
+          <p class="fn-demo">{{ 'checkout.demoCard' | t }}</p>
+          <div class="fn-card-brands" [attr.aria-label]="'checkout.acceptedCards' | t"><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Discover</span></div>
           <div class="fn-fields">
             <div class="fn-field fn-field-full">
-              <label for="payment-cardType">Card type</label>
-              <select id="payment-cardType" formControlName="cardType"><option value="" disabled>Select card type</option><option>Visa</option><option>Mastercard</option><option>American Express</option><option>Discover</option></select>
+              <label for="payment-cardType">{{ 'checkout.cardType' | t }}</label>
+              <select id="payment-cardType" formControlName="cardType"><option value="" disabled>{{ 'checkout.selectCardType' | t }}</option><option>Visa</option><option>Mastercard</option><option>American Express</option><option>Discover</option></select>
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'cardType')" aria-live="polite">{{ message }}</small>
             </div>
             <div class="fn-field fn-field-full">
-              <label for="payment-nameOnCard">Name on card</label>
-              <input id="payment-nameOnCard" formControlName="nameOnCard" type="text" placeholder="Demo Customer" autocomplete="off">
+              <label for="payment-nameOnCard">{{ 'checkout.nameOnCard' | t }}</label>
+              <input id="payment-nameOnCard" formControlName="nameOnCard" type="text" [placeholder]="'checkout.namePlaceholder' | t" autocomplete="off">
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'nameOnCard')" aria-live="polite">{{ message }}</small>
             </div>
             <div class="fn-field fn-field-full">
-              <label for="payment-cardNumber">Card number</label>
-              <input id="payment-cardNumber" formControlName="cardNumber" type="text" inputmode="numeric" maxlength="16" [placeholder]="selectedTestCard || 'Select card type first'" autocomplete="off">
-              <small class="fn-test-hint" *ngIf="selectedTestCard">Test card number: {{ selectedTestCard }}</small>
+              <label for="payment-cardNumber">{{ 'checkout.cardNumber' | t }}</label>
+              <input id="payment-cardNumber" formControlName="cardNumber" type="text" inputmode="numeric" maxlength="16" [placeholder]="selectedTestCard || ('checkout.selectCardFirst' | t)" autocomplete="off">
+              <small class="fn-test-hint" *ngIf="selectedTestCard">{{ 'checkout.testCard' | t:{ number: selectedTestCard } }}</small>
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'cardNumber')" aria-live="polite">{{ message }}</small>
             </div>
             <div class="fn-field">
-              <label for="payment-expirationMonth">Expiration month</label>
-              <select id="payment-expirationMonth" formControlName="expirationMonth"><option value="" disabled>Month</option><option *ngFor="let month of expirationMonths" [value]="month">{{ month }}</option></select>
+              <label for="payment-expirationMonth">{{ 'checkout.expirationMonth' | t }}</label>
+              <select id="payment-expirationMonth" formControlName="expirationMonth"><option value="" disabled>{{ 'checkout.month' | t }}</option><option *ngFor="let month of expirationMonths" [value]="month">{{ month }}</option></select>
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'expirationMonth')" aria-live="polite">{{ message }}</small>
             </div>
             <div class="fn-field">
-              <label for="payment-expirationYear">Expiration year</label>
-              <select id="payment-expirationYear" formControlName="expirationYear"><option value="" disabled>Year</option><option *ngFor="let year of expirationYears" [value]="year">{{ year }}</option></select>
+              <label for="payment-expirationYear">{{ 'checkout.expirationYear' | t }}</label>
+              <select id="payment-expirationYear" formControlName="expirationYear"><option value="" disabled>{{ 'checkout.year' | t }}</option><option *ngFor="let year of expirationYears" [value]="year">{{ year }}</option></select>
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'expirationYear')" aria-live="polite">{{ message }}</small>
             </div>
             <div class="fn-field">
-              <label for="payment-securityCode">Security code (CVV)</label>
+              <label for="payment-securityCode">{{ 'checkout.securityCode' | t }}</label>
               <input id="payment-securityCode" formControlName="securityCode" type="password" inputmode="numeric" maxlength="4" [placeholder]="selectedTestCvv" autocomplete="off">
-              <small class="fn-test-hint" *ngIf="selectedTestCard">Test CVV: {{ selectedTestCvv }}</small>
+              <small class="fn-test-hint" *ngIf="selectedTestCard">{{ 'checkout.testCvv' | t:{ cvv: selectedTestCvv } }}</small>
               <small class="fn-error" *ngFor="let message of fieldErrors('creditCard', 'securityCode')" aria-live="polite">{{ message }}</small>
             </div>
           </div>
           
 
           
-          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">Back</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">Cancel</button><button type="button" class="fn-next" (click)="confirmPaymentMethod()">{{ editingStep === 4 ? 'Save changes' : 'Confirm payment method' }}</button></div>
+          <div class="fn-nav"><button *ngIf="editingStep === null" type="button" class="fn-back" (click)="previousStep()">{{ 'checkout.back' | t }}</button><button *ngIf="editingStep !== null" type="button" class="fn-back" (click)="cancelEdit()">{{ 'checkout.cancel' | t }}</button><button type="button" class="fn-next" (click)="confirmPaymentMethod()">{{ (editingStep === 4 ? 'checkout.saveChanges' : 'checkout.confirmPayment') | t }}</button></div>
         </div>
-        <p class="fn-success" role="status" *ngIf="submitted">Order submitted successfully. No payment was processed.</p>
+        <p class="fn-success" role="status" *ngIf="submitted">{{ 'checkout.submitted' | t }}</p>
       </section>
     </div>
-    <aside #orderSummary class="fn-summary" tabindex="-1" aria-label="Order summary">
-      <h2>Order summary</h2>
+    <aside #orderSummary class="fn-summary" tabindex="-1" [attr.aria-label]="'common.orderSummary' | t">
+      <h2>{{ 'common.orderSummary' | t }}</h2>
       <ul class="fn-summary-items" *ngIf="!submitted && summaryItems.length > 0">
         <li *ngFor="let item of summaryItems">
-          <span class="fn-summary-thumb"><img [src]="item.imageUrl" alt="" width="48" height="48"><span class="fn-summary-qty" [attr.aria-label]="'Quantity ' + item.quantity">{{ item.quantity }}</span></span>
+          <span class="fn-summary-thumb"><img [src]="item.imageUrl" alt="" width="48" height="48"><span class="fn-summary-qty" [attr.aria-label]="'checkout.quantity' | t:{ count: item.quantity }">{{ item.quantity }}</span></span>
           <span class="fn-summary-name">{{ item.name }}</span>
-          <span class="fn-summary-price">{{ item.quantity * item.unitPrice | currency:'USD' }}</span>
+          <span class="fn-summary-price">{{ item.quantity * item.unitPrice | money }}</span>
         </li>
       </ul>
-      <div class="fn-summary-row"><span>Items ({{ submitted ? placedTotalQuantity : totalQuantity }})</span><span>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</span></div>
-      <div class="fn-summary-row"><span>Shipping</span><span class="fn-free">Free</span></div>
-      <div class="fn-summary-total"><span>Total</span><strong>{{ (submitted ? placedTotalPrice : totalPrice) | currency:'USD' }}</strong></div>
-      <button #placeOrderButton type="submit" class="fn-place-order" [disabled]="!canPlaceOrder">{{ submitting ? 'Placing your order...' : 'Place your order' }}</button>
-      <p class="fn-success" role="status" *ngIf="submitted">Order tracking number: {{ orderTrackingNumber }}. <a routerLink="/order-confirmation">View order confirmation</a></p>
-      <p class="fn-error" role="alert" *ngIf="orderError">{{ orderError }}</p>
-      <p class="fn-note" *ngIf="editingStep !== null">Save or cancel your changes before placing your order.</p>
-      <p class="fn-note" *ngIf="!canPlaceOrder && !submitted && !submitting && editingStep === null && totalQuantity > 0">Complete and confirm all four steps to enable Place your order.</p>
-      <p class="fn-success" *ngIf="canPlaceOrder">Ready to place your order.</p>
-      <p class="fn-error" role="status" *ngIf="totalQuantity === 0 && !submitted">Your cart is empty. Return to cart and add items before placing your order.</p>
-      <p class="fn-note">Taxes and actual shipping are not calculated. No payment will be processed.</p>
-      <a class="fn-summary-return" routerLink="/cart-details">Return to cart</a>
+      <div class="fn-summary-row"><span>{{ 'common.items' | t:{ count: submitted ? placedTotalQuantity : totalQuantity } }}</span><span>{{ (submitted ? placedTotalPrice : totalPrice) | money }}</span></div>
+      <div class="fn-summary-row"><span>{{ 'common.shipping' | t }}</span><span class="fn-free">{{ 'common.free' | t }}</span></div>
+      <div class="fn-summary-total"><span>{{ 'common.total' | t }}</span><strong>{{ (submitted ? placedTotalPrice : totalPrice) | money }}</strong></div>
+      <button #placeOrderButton type="submit" class="fn-place-order" [disabled]="!canPlaceOrder">{{ (submitting ? 'checkout.placing' : 'checkout.place') | t }}</button>
+      <p class="fn-success" role="status" *ngIf="submitted">{{ 'checkout.tracking' | t:{ number: orderTrackingNumber } }} <a routerLink="/order-confirmation">{{ 'checkout.viewConfirmation' | t }}</a></p>
+      <p class="fn-error" role="alert" *ngIf="orderError">{{ orderError | t }}</p>
+      <p class="fn-note" *ngIf="editingStep !== null">{{ 'checkout.saveOrCancel' | t }}</p>
+      <p class="fn-note" *ngIf="!canPlaceOrder && !submitted && !submitting && editingStep === null && totalQuantity > 0">{{ 'checkout.completeSteps' | t }}</p>
+      <p class="fn-success" *ngIf="canPlaceOrder">{{ 'checkout.ready' | t }}</p>
+      <p class="fn-error" role="status" *ngIf="totalQuantity === 0 && !submitted">{{ 'checkout.emptyCart' | t }}</p>
+      <p class="fn-note">{{ 'checkout.taxNote' | t }}</p>
+      <p class="fn-note" *ngIf="currency.display.currency !== 'USD'">{{ 'cart.rateNote' | t:{ currency: currency.display.currency, rate: currency.rateLabel() } }}</p>
+      <a class="fn-summary-return" routerLink="/cart-details">{{ 'checkout.returnToCart' | t }}</a>
     </aside>
   </form>
 </div>

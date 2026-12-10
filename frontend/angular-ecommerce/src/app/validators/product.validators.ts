@@ -4,8 +4,8 @@ import { ValidatorFn, Validators, AbstractControl, ValidationErrors } from '@ang
 // Optional rules for a future admin product form. Not used by checkout.
 export class ProductValidators {
   static errors(field: string, control: AbstractControl | null): string[] {
-    const labels: Record<string,string> = {sku:'SKU', name:'Product name', description:'Description', unitPrice:'Unit price', imageUrl:'Image URL', unitsInStock:'Units in stock'};
-    return messagesFor(control, labels[field] || field, {number: `${labels[field] || field} must be a finite number.`});
+    const known = ['sku', 'name', 'description', 'unitPrice', 'imageUrl', 'unitsInStock'];
+    return messagesFor(control, known.includes(field) ? `field.${field}` : field, {number: 'validation.number'});
   }
   static finiteNumber(control: AbstractControl): ValidationErrors | null {
     const value = control.value;

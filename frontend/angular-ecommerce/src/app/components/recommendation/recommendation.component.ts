@@ -7,6 +7,7 @@ import { RecommendationService } from '../../services/recommendation.service';
 import { ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 import { CartItem } from '../../common/cart-item';
+import { message, Translatable } from '../../i18n/translate';
 
 /** Reusable public recommendation section for catalog and detail pages. */
 @Component({
@@ -23,7 +24,7 @@ export class RecommendationComponent implements OnChanges, OnDestroy {
   items: Recommendation[] = [];
   loading = false;
   error = '';
-  cartMessage = '';
+  cartMessage: Translatable = '';
   cartError = '';
   addingId: number | null = null;
 
@@ -37,7 +38,7 @@ export class RecommendationComponent implements OnChanges, OnDestroy {
   ) {}
 
   get heading(): string {
-    return this.mode === 'RELATED_PRODUCTS' ? 'You may also like' : 'Best Sellers';
+    return this.mode === 'RELATED_PRODUCTS' ? 'common.youMayAlsoLike' : 'common.bestSellers';
   }
 
   /** Reload when a parent changes the mode, source product or limit. */
@@ -70,7 +71,7 @@ export class RecommendationComponent implements OnChanges, OnDestroy {
     ).subscribe({
       // Preserve the ranking returned by the backend.
       next: response => this.items = response.recommendations,
-      error: () => this.error = 'Recommendations are unavailable. Please try again.'
+      error: () => this.error = 'recommendation.error'
     });
   }
 
@@ -89,7 +90,7 @@ export class RecommendationComponent implements OnChanges, OnDestroy {
         if (product.id !== item.productId || !product.active ||
             !Number.isFinite(product.unitPrice) || product.unitPrice < 0 ||
             !Number.isFinite(product.unitsInStock) || product.unitsInStock <= quantity) {
-          this.cartError = 'This product is unavailable or the stock limit has been reached.';
+          this.cartError = 'recommendation.unavailable';
           return;
         }
         // CartService owns quantity updates, totals and persistence.
@@ -97,12 +98,12 @@ export class RecommendationComponent implements OnChanges, OnDestroy {
         // Confirm synchronous cart changes before announcing success.
         const updated = this.cartService.cartItems.find(p => p.id === product.id)?.quantity ?? 0;
         if (updated > quantity) {
-          this.cartMessage = `${product.name} added to your cart.`;
+          this.cartMessage = message('recommendation.added', { name: product.name });
         } else {
-          this.cartError = 'Cart update not confirmed. Please check your cart and try again.';
+          this.cartError = 'recommendation.notConfirmed';
         }
       },
-      error: () => this.cartError = 'Could not load the product. Please try again.'
+      error: () => this.cartError = 'recommendation.loadProduct'
     });
   }
 

@@ -13,3 +13,5 @@
   .fn-footer-grid { grid-template-columns:1fr 1fr; gap:var(--fn-space-5); padding-top:var(--fn-space-6); }
   .fn-footer-brand { grid-column:1 / -1; }
 }
+.fn-footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--fn-space-2); }
+.fn-footer-bottom a { color:inherit; }

@@ -23,7 +23,7 @@ public class SecurityConfig {
             .authorizeRequests()
             .antMatchers(HttpMethod.OPTIONS, "/api/**").permitAll()
             .antMatchers(HttpMethod.GET, "/api/products", "/api/products/**", "/api/product-category", "/api/product-category/**",
-                "/api/countries", "/api/countries/**", "/api/states", "/api/states/**", "/api/recommendations/popular").permitAll()
+                "/api/countries", "/api/countries/**", "/api/states", "/api/states/**", "/api/recommendations/popular", "/api/exchange-rates").permitAll()
             .antMatchers(HttpMethod.POST, "/api/checkout/purchase").hasAuthority("SCOPE_openid")
             .antMatchers(HttpMethod.GET, "/api/orders/me").hasAuthority("SCOPE_openid")
             .anyRequest().denyAll().and().oauth2ResourceServer().jwt();

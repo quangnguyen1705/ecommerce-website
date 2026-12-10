@@ -4,6 +4,8 @@ import { Subscription } from 'rxjs';
 import { CartService } from 'src/app/services/cart.service';
 import { RecommendationService } from 'src/app/services/recommendation.service';
 import { CardProduct } from '../product-card/product-card.component';
+import { CurrencyService } from 'src/app/i18n/currency.service';
+import { translate } from 'src/app/i18n/translate';
 
 @Component({
   selector: 'app-cart-details',
@@ -24,7 +26,8 @@ export class CartDetailsComponent implements OnInit, OnDestroy {
 
   suggestions: CardProduct[] = [];
 
-  constructor(public readonly cartService: CartService, private recommendations: RecommendationService) { }
+  constructor(public readonly cartService: CartService, private recommendations: RecommendationService,
+              readonly currency: CurrencyService) { }
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
@@ -83,7 +86,7 @@ export class CartDetailsComponent implements OnInit, OnDestroy {
   retryRestore(): void { this.cartService.restoreCart(); }
 
   discardSavedCart(): void {
-    if (window.confirm('Discard the saved shopping cart?')) this.cartService.discardSavedCart();
+    if (window.confirm(translate('cart.discardConfirm'))) this.cartService.discardSavedCart();
   }
 
   trackById(_: number, item: CartItem): number { return item.id; }

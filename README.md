@@ -30,6 +30,15 @@ Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch 
 | Order confirmation | _No v1.0 screenshot_ | ![Order confirmation, v2.0](docs/screenshots/v2.0/order-confirmation.png) |
 | Sign in | _No v1.0 screenshot_ | ![Sign in, v2.0](docs/screenshots/v2.0/login.png) |
 
+### Languages and currencies (v2.0)
+
+The store speaks English, Vietnamese, Chinese, Japanese and Korean. The globe button in the header switches language without reloading, and prices follow: USD, VND, CNY, JPY and KRW. English and USD are the default.
+
+| Header | Cart in Vietnamese (VND) |
+| --- | --- |
+| ![Language switcher](docs/screenshots/v2.0/i18n/before-after-header.png) | ![Cart in VND](docs/screenshots/v2.0/i18n/before-after-cart.png) |
+| ![Product list in Japanese](docs/screenshots/v2.0/i18n/products-ja.png) | ![Checkout in Chinese](docs/screenshots/v2.0/i18n/checkout-zh.png) |
+
 When a new version ships, add its screenshots under `docs/screenshots/<version>/` and update this section and `CHANGELOG.md`.
 
 ---
@@ -87,6 +96,12 @@ cd ecommerce-website
 
    You can also open each file in HeidiSQL, DBeaver or phpMyAdmin and run it.
 
+4. **Upgrading an existing database?** Run the scripts in `sql/migrations` once, in name order. For example, v2.0 adds the order currency columns:
+
+   ```bash
+   mariadb -u root -p < sql/migrations/v2.0-001-order-currency.sql
+   ```
+
 ---
 
 ## 4. Run the backend
@@ -100,6 +115,7 @@ The backend reads secrets from **environment variables**, never from the code. T
 | `DB_URL` | No | `jdbc:mariadb://localhost:3306/ecommerce` |
 | `FRONTEND_URL` | No | `http://localhost:4200` |
 | `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
+| `EXCHANGE_RATE_API_KEY` | No | none: the free no-key endpoint of [ExchangeRate-API](https://www.exchangerate-api.com) is used |
 
 Run it with the `dev` profile:
 
@@ -138,6 +154,13 @@ npx ng serve
 Then open http://localhost:4200.
 
 To switch theme (A, B or C), change `ACTIVE_THEME` in `src/app/config/theme-config.ts`.
+
+### Languages and currencies
+
+- UI text lives in `src/app/i18n/messages/` (one file per language, English is the source). Use it in templates with the `t` pipe, e.g. `{{ 'cart.title' | t }}` or `{{ 'cart.removed' | t:{ name: item.name } }}`, and in code with `translate()`.
+- Prices are stored in USD. Show them with `{{ price | money }}` (the shopper's currency) or `{{ price | money:order }}` (the rate saved on an order). Never use `currency:'USD'`.
+- **Add a language:** add it to `LANGUAGES` in `src/app/i18n/languages.ts` (with its currency), copy `messages/en.ts` to a new file and translate it, and register it in `messages/index.ts`. A missing key fails the build. Add the currency to `fnstore.currency.supported` in the backend `application.properties`.
+- `npm run i18n:check` checks that every key used in the templates and code exists.
 
 ---
 

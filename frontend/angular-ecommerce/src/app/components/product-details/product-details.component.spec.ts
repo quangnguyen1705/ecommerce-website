@@ -1,3 +1,6 @@
+import { translate } from 'src/app/i18n/translate';
+import { I18nModule } from 'src/app/i18n/i18n.module';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
@@ -27,6 +30,7 @@ describe('ProductDetailsComponent', () => {
     const paramMap = convertToParamMap({ id: '3' });
 
     await TestBed.configureTestingModule({
+      imports: [I18nModule, HttpClientTestingModule],
       declarations: [ProductDetailsComponent],
       providers: [
         { provide: ProductService, useValue: productService },
@@ -62,7 +66,7 @@ describe('ProductDetailsComponent', () => {
     component.setQuantity(2);
     component.addToCart();
     expect(cart.addToCart).toHaveBeenCalledWith(jasmine.objectContaining({ id: 3 }), 2);
-    expect(component.addedMessage).toContain('2 ×');
+    expect(translate(component.addedMessage)).toContain('2 ×');
   });
 
   it('Buy now adds the item and opens checkout', () => {
@@ -75,13 +79,13 @@ describe('ProductDetailsComponent', () => {
     cart.isCartReady = false;
     component.addToCart();
     expect(cart.addToCart).not.toHaveBeenCalled();
-    expect(component.addedMessage).toContain('still loading');
+    expect(component.addedMessage).toBe('product.cartLoading');
   });
 
   it('shows an error when the product cannot load', () => {
     productService.getProduct.and.returnValue(throwError(() => new Error('404')));
     component.handleProductDetails();
     expect(component.product).toBeUndefined();
-    expect(component.error).toContain('could not load');
+    expect(component.error).toBe('product.loadError');
   });
 });

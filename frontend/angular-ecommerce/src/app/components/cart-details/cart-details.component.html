@@ -1,37 +1,37 @@
 <div class="fn-container fn-cart-page">
 
-  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+  <nav class="fn-breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
     <ol>
-      <li><a routerLink="/">Home</a></li>
-      <li aria-current="page">Cart</li>
+      <li><a routerLink="/">{{ 'common.home' | t }}</a></li>
+      <li aria-current="page">{{ 'common.cart' | t }}</li>
     </ol>
   </nav>
 
   <header class="fn-cart-head">
-    <h1>Your cart <span *ngIf="cartItems.length > 0">({{ totalQuantity }})</span></h1>
+    <h1>{{ 'cart.title' | t }} <span *ngIf="cartItems.length > 0">({{ totalQuantity }})</span></h1>
   </header>
 
   <!-- Cart restore states (the cart is restored from the browser on load) -->
-  <p class="fn-banner" role="status" *ngIf="(cartService.restoreState | async) === 'loading'">Restoring your saved cart...</p>
+  <p class="fn-banner" role="status" *ngIf="(cartService.restoreState | async) === 'loading'">{{ 'cart.restoring' | t }}</p>
   <div class="fn-banner fn-banner-error" role="alert" *ngIf="(cartService.restoreState | async) === 'error'">
-    <span>{{ cartService.cartMessage | async }}</span>
+    <span>{{ (cartService.cartMessage | async) | t }}</span>
     <span class="fn-banner-actions">
-      <button type="button" class="fn-btn fn-btn-primary fn-btn-sm" (click)="retryRestore()">Try again</button>
-      <button type="button" class="fn-link-button" (click)="discardSavedCart()">Discard saved cart</button>
+      <button type="button" class="fn-btn fn-btn-primary fn-btn-sm" (click)="retryRestore()">{{ 'common.tryAgain' | t }}</button>
+      <button type="button" class="fn-link-button" (click)="discardSavedCart()">{{ 'cart.discard' | t }}</button>
     </span>
   </div>
   <p class="fn-banner" role="status"
-     *ngIf="(cartService.restoreState | async) === 'ready' && (cartService.cartMessage | async) as message">{{ message }}</p>
+     *ngIf="(cartService.restoreState | async) === 'ready' && (cartService.cartMessage | async) as message">{{ message | t }}</p>
 
   <!-- Undo after removing a line -->
   <div class="fn-banner fn-banner-undo" role="status" *ngIf="lastRemoved">
-    <span>Removed {{ lastRemoved.item.name }}.</span>
-    <button type="button" class="fn-link-button" (click)="undoRemove()">Undo</button>
+    <span>{{ 'cart.removed' | t:{ name: lastRemoved.item.name } }}</span>
+    <button type="button" class="fn-link-button" (click)="undoRemove()">{{ 'cart.undo' | t }}</button>
   </div>
 
   <div class="fn-cart-layout" *ngIf="cartItems.length > 0">
 
-    <section class="fn-cart-lines" aria-label="Items in your cart">
+    <section class="fn-cart-lines" [attr.aria-label]="'cart.lines' | t">
       <ul>
         <li class="fn-cart-line" *ngFor="let item of cartItems; trackBy: trackById">
           <a [routerLink]="['/products', item.id]" class="fn-line-image" tabindex="-1" aria-hidden="true">
@@ -40,51 +40,52 @@
 
           <div class="fn-line-info">
             <a [routerLink]="['/products', item.id]" class="fn-line-name">{{ item.name }}</a>
-            <p class="fn-line-unit">{{ item.unitPrice | currency:'USD' }} each</p>
+            <p class="fn-line-unit">{{ 'common.each' | t:{ price: (item.unitPrice | money) } }}</p>
 
             <div class="fn-line-actions">
-              <div class="fn-quantity" role="group" [attr.aria-label]="'Quantity of ' + item.name">
+              <div class="fn-quantity" role="group" [attr.aria-label]="'cart.quantityOf' | t:{ name: item.name }">
                 <button type="button" (click)="decrementQuantity(item)"
-                        [attr.aria-label]="item.quantity <= 1 ? 'Remove ' + item.name : 'Decrease quantity'">
+                        [attr.aria-label]="item.quantity <= 1 ? ('cart.removeItem' | t:{ name: item.name }) : ('common.decreaseQuantity' | t)">
                   <svg *ngIf="item.quantity > 1" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
                   <svg *ngIf="item.quantity <= 1" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
                 </button>
                 <span class="fn-quantity-value" aria-live="polite">{{ item.quantity }}</span>
-                <button type="button" (click)="incrementQuantity(item)" aria-label="Increase quantity">
+                <button type="button" (click)="incrementQuantity(item)" [attr.aria-label]="'common.increaseQuantity' | t">
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </div>
-              <button type="button" class="fn-link-button" (click)="remove(item)" [attr.aria-label]="'Remove ' + item.name">Remove</button>
+              <button type="button" class="fn-link-button" (click)="remove(item)" [attr.aria-label]="'cart.removeItem' | t:{ name: item.name }">{{ 'cart.remove' | t }}</button>
             </div>
           </div>
 
-          <p class="fn-line-total">{{ item.quantity * item.unitPrice | currency:'USD' }}</p>
+          <p class="fn-line-total">{{ item.quantity * item.unitPrice | money }}</p>
         </li>
       </ul>
       <a routerLink="/products" class="fn-back-link">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
-        Continue shopping
+        {{ 'common.continueShopping' | t }}
       </a>
     </section>
 
     <aside class="fn-summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">Order summary</h2>
+      <h2 id="summary-heading">{{ 'common.orderSummary' | t }}</h2>
       <dl>
-        <div><dt>Items ({{ totalQuantity }})</dt><dd>{{ totalPrice | currency:'USD' }}</dd></div>
-        <div><dt>Shipping</dt><dd class="fn-free">Free</dd></div>
-        <div class="fn-summary-total"><dt>Total</dt><dd>{{ totalPrice | currency:'USD' }}</dd></div>
+        <div><dt>{{ 'common.items' | t:{ count: totalQuantity } }}</dt><dd>{{ totalPrice | money }}</dd></div>
+        <div><dt>{{ 'common.shipping' | t }}</dt><dd class="fn-free">{{ 'common.free' | t }}</dd></div>
+        <div class="fn-summary-total"><dt>{{ 'common.total' | t }}</dt><dd>{{ totalPrice | money }}</dd></div>
       </dl>
-      <a routerLink="/checkout" class="fn-btn fn-btn-cta fn-btn-block">Go to checkout
+      <a routerLink="/checkout" class="fn-btn fn-btn-cta fn-btn-block">{{ 'cart.goToCheckout' | t }}
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="fn-summary-note">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        You review everything before the order is placed.</p>
+        {{ 'cart.reviewNote' | t }}</p>
+      <p class="fn-summary-note fn-rate-note" *ngIf="currency.display.currency !== 'USD'">{{ 'cart.rateNote' | t:{ currency: currency.display.currency, rate: currency.rateLabel() } }}</p>
     </aside>
 
     <!-- Phones: keep the total and checkout button in reach. -->
     <div class="fn-mobile-bar">
-      <div><span>Total</span><strong>{{ totalPrice | currency:'USD' }}</strong></div>
-      <a routerLink="/checkout" class="fn-btn fn-btn-cta">Go to checkout</a>
+      <div><span>{{ 'common.total' | t }}</span><strong>{{ totalPrice | money }}</strong></div>
+      <a routerLink="/checkout" class="fn-btn fn-btn-cta">{{ 'cart.goToCheckout' | t }}</a>
     </div>
   </div>
 
@@ -93,19 +94,19 @@
     <span class="fn-empty-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/></svg>
     </span>
-    <h2>Your cart is empty</h2>
-    <p>Browse books, mugs and desk accessories, and add what you like.</p>
+    <h2>{{ 'cart.emptyTitle' | t }}</h2>
+    <p>{{ 'cart.emptyText' | t }}</p>
     <div class="fn-empty-actions">
-      <a routerLink="/products" class="fn-btn fn-btn-cta">Shop all products</a>
-      <a routerLink="/best-sellers" class="fn-btn fn-btn-outline">See best sellers</a>
+      <a routerLink="/products" class="fn-btn fn-btn-cta">{{ 'cart.shopAll' | t }}</a>
+      <a routerLink="/best-sellers" class="fn-btn fn-btn-outline">{{ 'common.seeBestSellers' | t }}</a>
     </div>
   </div>
 
   <!-- Suggestions -->
   <section class="fn-suggest" *ngIf="visibleSuggestions.length > 0" aria-labelledby="suggest-title">
     <div class="fn-section-head">
-      <h2 id="suggest-title">You may also like</h2>
-      <a routerLink="/best-sellers" class="fn-more-link">See best sellers
+      <h2 id="suggest-title">{{ 'common.youMayAlsoLike' | t }}</h2>
+      <a routerLink="/best-sellers" class="fn-more-link">{{ 'common.seeBestSellers' | t }}
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
     <ul class="fn-suggest-grid">

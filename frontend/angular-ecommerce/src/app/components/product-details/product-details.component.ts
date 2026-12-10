@@ -9,6 +9,7 @@ import { CartService } from 'src/app/services/cart.service';
 import { CartItem } from 'src/app/common/cart-item';
 import { RecommendationService } from 'src/app/services/recommendation.service';
 import { CardProduct } from '../product-card/product-card.component';
+import { message, Translatable } from 'src/app/i18n/translate';
 
 /** Most units a shopper can add in one go from the detail page. */
 const MAX_QUANTITY = 99;
@@ -25,7 +26,8 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   quantity = 1;
   loading = true;
   error = '';
-  addedMessage = '';
+  /** Message key (or key with values) for the add-to-cart status line. */
+  addedMessage: Translatable = '';
   activeTab: 'description' | 'details' = 'description';
   related: CardProduct[] = [];
 
@@ -72,7 +74,7 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
       error: () => {
         this.loading = false;
         this.product = undefined;
-        this.error = 'We could not load this product. It may no longer be available.';
+        this.error = 'product.loadError';
       }
     }));
     // Related products are optional; on failure the section is hidden.
@@ -108,11 +110,11 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   addToCart(): void {
     if (!this.product || !this.inStock) return;
     if (!this.cartService.isCartReady) {
-      this.addedMessage = 'Your cart is still loading. Please try again in a moment.';
+      this.addedMessage = 'product.cartLoading';
       return;
     }
     this.cartService.addToCart(new CartItem(this.product), this.quantity);
-    this.addedMessage = `${this.quantity} × ${this.product.name} added to your cart.`;
+    this.addedMessage = message('product.added', { quantity: this.quantity, name: this.product.name });
     clearTimeout(this.addedTimer);
     this.addedTimer = setTimeout(() => this.addedMessage = '', 4000);
   }
