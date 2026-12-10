@@ -15,6 +15,7 @@
     <ng-template #guest>
       <p class="fn-account-hello">{{ 'account.signInPrompt' | t }}</p>
       <a class="fn-signin" routerLink="/login" (click)="closeMenu($event)">{{ 'common.signIn' | t }}</a>
+      <a routerLink="/login" [queryParams]="{ mode: 'signup' }" (click)="closeMenu($event)">{{ 'account.createAccount' | t }}</a>
       <a routerLink="/cart-details" (click)="closeMenu($event)">{{ 'common.yourCart' | t }}</a>
     </ng-template>
     <span class="fn-account-error" *ngIf="logoutError" role="alert">{{ logoutError | t }}</span>

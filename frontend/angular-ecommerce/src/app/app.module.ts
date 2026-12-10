@@ -1,26 +1,17 @@
-import { NgModule,NgZone  } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
 import { HttpClientModule , HTTP_INTERCEPTORS } from '@angular/common/http';
-import  { Routes, RouterModule, Router  } from '@angular/router';
+import { Routes, RouterModule } from '@angular/router';
 
-// Okta authentication libraries.
-import { OktaAuth } from '@okta/okta-auth-js';
-
-import {
-    OKTA_CONFIG,
-    OktaAuthModule,
-    OktaCallbackComponent
-} from '@okta/okta-angular';
-
-// Okta OIDC configuration.
-import myAppConfig from './config/my-app-config';
+// Auth0 sign-in (hosted Universal Login).
+import { AuthModule } from '@auth0/auth0-angular';
+import { auth0Config } from './config/auth-config';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 
 import { OrderHistoryGuard } from './guards/order-history.guard';
-import { safeLoginReturnUrl } from './config/login-return-url';
 
 
 // app-routing.module.ts
@@ -34,6 +25,7 @@ import { CartDetailsComponent } from './components/cart-details/cart-details.com
 import { CheckoutComponent } from './components/checkout/checkout.component';
 import { OrderConfirmationComponent } from './components/order-confirmation/order-confirmation.component';
 import { LoginComponent } from './components/login/login.component';
+import { LoginCallbackComponent } from './components/login-callback/login-callback.component';
 import { LoginStatusComponent } from './components/login-status/login-status.component';
 import { OrderHistoryComponent } from './components/order-history/order-history.component';
 import { RecommendationComponent } from './components/recommendation/recommendation.component';
@@ -49,47 +41,11 @@ import { BestSellersComponent } from './pages/best-sellers/best-sellers.componen
 // Languages and currencies.
 import { I18nModule } from './i18n/i18n.module';
 
-/**
- * Create one shared Okta client using Angular dependency injection.
- * Restore only approved internal routes without a browser reload.
- */
-export function createOktaConfig(router: Router, zone: NgZone) {
-  const oktaAuth = new OktaAuth({
-
-      // Load the existing OIDC configuration.
-      ...myAppConfig.oidc,
-      /**
-       * Restore the approved Angular route
-       * without reloading the entire application.
-       */
-      restoreOriginalUri: async (
-        _oktaAuth,
-        originalUri
-      ) => {
-
-        const returnUrl =
-          safeLoginReturnUrl(originalUri);
-
-        await zone.run(() =>
-
-          router.navigateByUrl(
-            returnUrl,
-            { replaceUrl: true }
-          )
-
-        );
-
-      }
-  });
-
-  return { oktaAuth };
-}
-
 const routes: Routes =[
   {path: 'best-sellers', component: BestSellersComponent},
   // Private customer order history page.
   {path: 'order-history', component: OrderHistoryComponent, canActivate: [OrderHistoryGuard] },
-  {path: 'login/callback', component: OktaCallbackComponent},
+  {path: 'login/callback', component: LoginCallbackComponent},
   {path: 'login', component: LoginComponent},
   {path: 'order-confirmation', component: OrderConfirmationComponent},
   {path: 'checkout', component: CheckoutComponent},
@@ -118,6 +74,7 @@ const routes: Routes =[
     CheckoutComponent,
     OrderConfirmationComponent,
     LoginComponent,
+    LoginCallbackComponent,
     LoginStatusComponent,
     OrderHistoryComponent,
     RecommendationComponent,
@@ -128,8 +85,8 @@ const routes: Routes =[
   ],
   imports: [
     RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
-    // Import the module directly for Okta Angular 5.x.
-    OktaAuthModule,
+    // The SDK starts only when IdentityService finds Auth0 configured.
+    AuthModule.forRoot(auth0Config()),
     ReactiveFormsModule,
     BrowserModule,
     HttpClientModule,
@@ -138,12 +95,6 @@ const routes: Routes =[
   ],
   providers: [
     ProductService,
-    // Register the shared Okta configuration.
-    {
-        provide: OKTA_CONFIG,
-        useFactory: createOktaConfig,
-        deps: [Router, NgZone]
-    },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,

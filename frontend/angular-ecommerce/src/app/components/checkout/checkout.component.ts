@@ -2,12 +2,10 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef 
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
-import { Inject } from '@angular/core';
-import { OKTA_AUTH } from '@okta/okta-angular';
-import { OktaAuth } from '@okta/okta-auth-js';
 import { finalize } from 'rxjs/operators';
 
 import { CartService } from '../../services/cart.service';
+import { IdentityService } from '../../services/identity.service';
 import { CheckoutFormService } from '../../services/checkout-form.service';
 import { Country } from '../../common/country';
 import { State } from '../../common/state';
@@ -89,9 +87,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
               private router: Router,
               private checkoutState: CheckoutStateService,
               readonly currency: CurrencyService,
-               // Shared Okta authentication instance.
-              @Inject(OKTA_AUTH)
-              private oktaAuth: OktaAuth) {}
+              private identity: IdentityService) {}
 
   /** Initialize forms, cart totals and dependent country/state controls. */
   ngOnInit(): void {
@@ -500,18 +496,15 @@ async onSubmit(): Promise<void> {
 
     try {
 
-        // Check the current Okta authentication state.
+        // Check the current sign-in state.
         const isAuthenticated =
-            await this.oktaAuth.isAuthenticated();
+            await this.identity.isAuthenticated();
 
         // Guest customer must sign in first.
         if (!isAuthenticated) {
 
             // Preserve completed checkout information.
             this.saveCheckoutDraft();
-
-            // Remember the checkout destination.
-            this.oktaAuth.setOriginalUri('/checkout');
 
             // Navigate internally without reloading Angular.
             const navigated = await this.router.navigate(
