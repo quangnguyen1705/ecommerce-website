@@ -1,15 +1,7 @@
-
-import { Component, Inject } from '@angular/core';
-
-import {
-  OKTA_AUTH,
-  OktaAuthStateService
-} from '@okta/okta-angular';
-
-import { OktaAuth } from '@okta/okta-auth-js';
-
+import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map, distinctUntilChanged } from 'rxjs/operators';
+import { distinctUntilChanged, map } from 'rxjs/operators';
+import { IdentityService } from '../../services/identity.service';
 
 @Component({
   selector: 'app-login-status',
@@ -17,80 +9,35 @@ import { map, distinctUntilChanged } from 'rxjs/operators';
   styleUrls: ['./login-status.component.css']
 })
 export class LoginStatusComponent {
-
-  // Track the current authentication state.
+  /** Whether the shopper is signed in. */
   readonly isAuthenticated$: Observable<boolean>;
-
-  // Store the customer display name as an observable.
+  /** Display name from the Auth0 profile (name, nickname or email). */
   readonly customerName$: Observable<string>;
 
   signingOut = false;
   logoutError = '';
 
-  constructor(
-    private authStateService: OktaAuthStateService,
-
-    @Inject(OKTA_AUTH)
-    private oktaAuth: OktaAuth
-  ) {
-
-    // Determine whether the customer is authenticated.
-    this.isAuthenticated$ =
-      this.authStateService.authState$.pipe(
-        map(state => state.isAuthenticated === true),
-        distinctUntilChanged()
-      );
-
-    // Extract customer information from the ID token.
-    this.customerName$ =
-      this.authStateService.authState$.pipe(
-        map(state => {
-
-          if (!state.isAuthenticated) {
-            return '';
-          }
-
-          const claims = state.idToken?.claims;
-
-          return claims?.name
-            || claims?.preferred_username
-            || claims?.email
-            || '';
-
-        }),
-        distinctUntilChanged()
-      );
+  constructor(private identity: IdentityService) {
+    this.isAuthenticated$ = identity.isAuthenticated$.pipe(distinctUntilChanged());
+    this.customerName$ = identity.profile$.pipe(map(profile => profile?.name || ''), distinctUntilChanged());
   }
 
-  /**
-   * Sign out from Okta and return to the store.
-   */
-  // Close the native account disclosure after navigation.
+  /** Close the native account disclosure after navigation. */
   closeMenu(event: Event): void {
     (event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');
   }
 
+  /** Sign out of Auth0 and return to the store. */
   async logout(): Promise<void> {
-
     if (this.signingOut) return;
-
     this.signingOut = true;
     this.logoutError = '';
-
     try {
-
-      await this.oktaAuth.signOut({
-        postLogoutRedirectUri: window.location.origin
-      });
-
+      await this.identity.signOut();
     } catch {
-
       this.logoutError = 'account.logoutError';
-
     } finally {
-
       this.signingOut = false;
-
     }
   }
 }

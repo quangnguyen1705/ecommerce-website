@@ -8,13 +8,13 @@ FN Store is an online shop with two parts:
 | `frontend/angular-ecommerce` | Angular 14, Bootstrap 5.2, ng-bootstrap | Storefront at `http://localhost:4200` |
 | `sql` | MariaDB dump | Creates the `ecommerce` database with sample data |
 
-Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
+Sign-in uses Auth0 (OIDC, hosted Universal Login) from v2.0. v1.0 used Okta.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## Screenshots: v1.0 and v2.0
 
-Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch `release/v2.0` with the sample data in `sql`, served by a mock of the REST API (order history uses three sample orders). The sign-in screenshot shows the Okta widget's error state, because Okta could not be reached from the machine that took it.
+Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch `release/v2.0` with the sample data in `sql`, served by a mock of the REST API (order history uses three sample orders). The sign-in screenshot uses a placeholder Auth0 tenant; the password step happens on the Auth0 page.
 
 | Page | Before (v1.0) | After (v2.0) |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ The backend reads secrets from **environment variables**, never from the code. T
 | `DB_USERNAME` | No | `ecommerceapp` |
 | `DB_URL` | No | `jdbc:mariadb://localhost:3306/ecommerce` |
 | `FRONTEND_URL` | No | `http://localhost:4200` |
-| `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
+| `AUTH_ISSUER`, `AUTH_AUDIENCE` | Yes, for sign-in | dev falls back to the old Okta values in `application-dev.properties` so the API still starts. See [Sign-in with Auth0](#sign-in-with-auth0). `OKTA_ISSUER` / `OKTA_AUDIENCE` are still read as a fallback. |
 | `EXCHANGE_RATE_API_KEY` | No | none: the free no-key endpoint of [ExchangeRate-API](https://www.exchangerate-api.com) is used |
 
 Run it with the `dev` profile:
@@ -161,6 +161,42 @@ To switch theme (A, B or C), change `ACTIVE_THEME` in `src/app/config/theme-conf
 - Prices are stored in USD. Show them with `{{ price | money }}` (the shopper's currency) or `{{ price | money:order }}` (the rate saved on an order). Never use `currency:'USD'`.
 - **Add a language:** add it to `LANGUAGES` in `src/app/i18n/languages.ts` (with its currency), copy `messages/en.ts` to a new file and translate it, and register it in `messages/index.ts`. A missing key fails the build. Add the currency to `fnstore.currency.supported` in the backend `application.properties`.
 - `npm run i18n:check` checks that every key used in the templates and code exists.
+
+### Sign-in with Auth0
+
+The store never sees a password. The FN Store page (`/login`) has the **Sign in** and **Create account** tabs, an optional email and **Continue with Google**; the shopper then finishes on the Auth0 Universal Login page (password, sign-up, forgot password, email check) and comes back to `/login/callback`. Until the Auth0 values below are filled in, the store runs signed out and the sign-in page says that sign-in is not set up yet.
+
+**1. Create the tenant and the application** (free plan is enough)
+
+1. Sign up at [auth0.com](https://auth0.com) and create a tenant (for example `fnstore-dev`).
+2. *Applications › Applications › Create Application* › **Single Page Web Applications**.
+3. In its *Settings*:
+   - Allowed Callback URLs: `http://localhost:4200/login/callback`
+   - Allowed Logout URLs: `http://localhost:4200`
+   - Allowed Web Origins: `http://localhost:4200`
+   - *Refresh Token Rotation*: on.
+   Add your production address to each list when you deploy.
+
+**2. Create the API** (so the backend can check the token)
+
+1. *Applications › APIs › Create API*. Identifier: for example `https://api.fnstore.local` (it is only a name, it is never called).
+2. In its settings, turn on **Allow Offline Access** (needed for refresh tokens).
+
+**3. Fill in the values.** The domain and client id are public, not secrets.
+
+- Frontend: `src/environments/environment.ts` (and `environment.prod.ts`): `auth.domain` = the tenant domain (e.g. `fnstore-dev.us.auth0.com`), `auth.clientId` = the application's Client ID, `auth.audience` = the API identifier.
+- Backend: `AUTH_ISSUER=https://<tenant-domain>/` (**with** the trailing slash) and `AUTH_AUDIENCE=<API identifier>`.
+
+**4. Google sign-in.** *Authentication › Social › Google / Gmail* (`google-oauth2`), enable it for the application. Auth0's development keys are fine for testing; production needs your own Google OAuth client ID and secret.
+
+**5. Look and language.**
+
+- *Branding › Universal Login*: logo (a public `https` URL, e.g. the deployed `assets/images/logo/fn-store-light.svg`), primary colour `#c2410c` and page background `#112c43` (theme A).
+- *Settings › General › Languages*: enable English, Vietnamese, Chinese (`zh-CN`), Japanese and Korean. The store sends the shopper's language as `ui_locales`.
+
+**6. Roles for later (admin, data analyst).** *Applications › APIs › your API › RBAC Settings*: turn on **Enable RBAC** and **Add Permissions in the Access Token**. Create permissions (e.g. `read:reports`) and roles under *User Management › Roles*. The backend turns each permission into an authority `PERM_<permission>` (e.g. `PERM_read:reports`), so a future endpoint can use `hasAuthority("PERM_read:reports")`. Customers need no role.
+
+> Orders placed while signed in with Okta (v1.0) are linked to the Okta account, so they do not show in the order history of the new Auth0 account.
 
 ---
 

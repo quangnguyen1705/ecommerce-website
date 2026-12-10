@@ -36,6 +36,12 @@
   --fn-color-warning: #b45309;
   --fn-color-danger: #b91c1c;
 
+  /* Third-party brand marks (fixed by their brand guidelines, same in every theme) */
+  --fn-brand-google-blue: #4285f4;
+  --fn-brand-google-green: #34a853;
+  --fn-brand-google-yellow: #fbbc05;
+  --fn-brand-google-red: #ea4335;
+
   /* Interaction */
   --fn-focus-ring: 2px solid var(--fn-color-focus);
   --fn-tap-target: 44px;

@@ -1,22 +1,20 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { OKTA_AUTH } from '@okta/okta-angular';
-import { OktaAuth } from '@okta/okta-auth-js';
 import { defer, Observable, throwError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { API_BASE_URL } from '../config/api-config';
+import { IdentityService } from '../services/identity.service';
 
 /** Attach credentials only to explicitly protected FN Store endpoints. */
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(@Inject(OKTA_AUTH) private auth: OktaAuth) {}
+  constructor(private identity: IdentityService) {}
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     // Public catalog and third-party requests must never receive our token.
     if (!this.isProtected(req)) return next.handle(req);
-    return defer(() => this.auth.isAuthenticated()).pipe(
-      switchMap(authenticated => {
-        const token = authenticated ? this.auth.getAccessToken() : undefined;
+    return defer(() => this.identity.accessToken()).pipe(
+      switchMap(token => {
         if (!token) return throwError(() => new HttpErrorResponse({
           status: 401, statusText: 'Authentication required', url: req.url
         }));
