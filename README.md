@@ -1,5 +1,8 @@
 # FN Store – E-commerce Web Application
 
+[![Latest release](https://img.shields.io/github/v/release/quangnguyen1705/ecommerce-website?label=release)](https://github.com/quangnguyen1705/ecommerce-website/releases/latest)
+[![Latest tag](https://img.shields.io/github/v/tag/quangnguyen1705/ecommerce-website?label=tag)](https://github.com/quangnguyen1705/ecommerce-website/tags)
+
 FN Store is an online shop with two parts:
 
 | Folder | Stack | What it is |
@@ -11,6 +14,15 @@ FN Store is an online shop with two parts:
 Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
+## Versions
+
+| Version | Status | Date | Source | Notes |
+| --- | --- | --- | --- | --- |
+| [v2.0](https://github.com/quangnguyen1705/ecommerce-website/tree/release/v2.0) | In progress on `release/v2.0` | – | [branch](https://github.com/quangnguyen1705/ecommerce-website/tree/release/v2.0) | New UX, Vietnamese/English, multiple currencies, guest checkout, Auth0. See [CHANGELOG](CHANGELOG.md). |
+| [v1.0](https://github.com/quangnguyen1705/ecommerce-website/releases/tag/v1.0) | Released | 2026-12-03 | [tag `v1.0`](https://github.com/quangnguyen1705/ecommerce-website/tree/v1.0) · [zip](https://github.com/quangnguyen1705/ecommerce-website/archive/refs/tags/v1.0.zip) | First version. See [CHANGELOG](CHANGELOG.md#10---2026-12-03). |
+
+All releases: [Releases](https://github.com/quangnguyen1705/ecommerce-website/releases) · all tags: [Tags](https://github.com/quangnguyen1705/ecommerce-website/tags). When a version ships, add a row here and a section in `CHANGELOG.md`, then tag it (see [Releasing a version](#releasing-a-version)).
 
 ## Screenshots (v1.0)
 
@@ -194,6 +206,8 @@ git pull
 git tag -a v2.0 -m "FN Store v2.0"
 git push origin v2.0
 ```
+
+Then publish it on GitHub: open **Releases → Draft a new release**, pick the tag, paste that version's section from `CHANGELOG.md`, and publish. Finally move the version's row in [Versions](#versions) to "Released" and link it to its release page.
 
 ---
 
