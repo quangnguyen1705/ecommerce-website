@@ -46,6 +46,9 @@ import { StoreFooterComponent } from './layout/store-footer/store-footer.compone
 import { HomeComponent } from './pages/home/home.component';
 import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
 
+// Languages and currencies.
+import { I18nModule } from './i18n/i18n.module';
+
 /**
  * Create one shared Okta client using Angular dependency injection.
  * Restore only approved internal routes without a browser reload.
@@ -130,7 +133,8 @@ const routes: Routes =[
     ReactiveFormsModule,
     BrowserModule,
     HttpClientModule,
-    NgbModule
+    NgbModule,
+    I18nModule
   ],
   providers: [
     ProductService,

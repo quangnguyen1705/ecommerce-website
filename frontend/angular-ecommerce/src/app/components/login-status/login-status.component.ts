@@ -55,7 +55,7 @@ export class LoginStatusComponent {
           return claims?.name
             || claims?.preferred_username
             || claims?.email
-            || 'Customer';
+            || '';
 
         }),
         distinctUntilChanged()
@@ -85,8 +85,7 @@ export class LoginStatusComponent {
 
     } catch {
 
-      this.logoutError =
-        'Unable to sign out. Please try again.';
+      this.logoutError = 'account.logoutError';
 
     } finally {
 

@@ -1,26 +1,26 @@
 <div class="fn-container fn-catalog">
 
-  <nav class="fn-breadcrumb" aria-label="Breadcrumb">
+  <nav class="fn-breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
     <ol>
-      <li><a routerLink="/">Home</a></li>
-      <li *ngIf="currentCategoryId !== null || keyword !== null"><a routerLink="/products">All products</a></li>
+      <li><a routerLink="/">{{ 'common.home' | t }}</a></li>
+      <li *ngIf="currentCategoryId !== null || keyword !== null"><a routerLink="/products">{{ 'common.allProducts' | t }}</a></li>
       <li aria-current="page">{{ catalogHeading }}</li>
     </ol>
   </nav>
 
   <header class="fn-catalog-head">
     <h1>{{ catalogHeading }}</h1>
-    <span class="fn-count" *ngIf="!loading && !error">{{ theTotalElements }} {{ theTotalElements === 1 ? 'product' : 'products' }}</span>
+    <span class="fn-count" *ngIf="!loading && !error">{{ 'catalog.productCount' | t:{ count: theTotalElements } }}</span>
   </header>
 
   <!-- Category chips (Stitch: quick switch above the layout) -->
-  <nav class="fn-chips" aria-label="Categories">
+  <nav class="fn-chips" [attr.aria-label]="'catalog.categoriesNav' | t">
     <a routerLink="/products" queryParamsHandling="preserve" class="fn-chip"
        [class.is-active]="currentCategoryId === null && keyword === null"
-       [attr.aria-current]="currentCategoryId === null && keyword === null ? 'page' : null">All</a>
+       [attr.aria-current]="currentCategoryId === null && keyword === null ? 'page' : null">{{ 'catalog.all' | t }}</a>
     <a *ngFor="let category of categories" [routerLink]="['/category', category.id]" queryParamsHandling="preserve" class="fn-chip"
        [class.is-active]="currentCategoryId === category.id"
-       [attr.aria-current]="currentCategoryId === category.id ? 'page' : null">{{ category.categoryName }}</a>
+       [attr.aria-current]="currentCategoryId === category.id ? 'page' : null">{{ category.categoryName | categoryName }}</a>
   </nav>
 
   <div class="fn-catalog-layout">
@@ -30,80 +30,80 @@
       <div class="fn-filters-head">
         <h2 id="filters-title">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-          Filters
+          {{ 'catalog.filters' | t }}
         </h2>
-        <button type="button" class="fn-text-btn" *ngIf="hasAnyFilter" (click)="clearAll()">Reset</button>
+        <button type="button" class="fn-text-btn" *ngIf="hasAnyFilter" (click)="clearAll()">{{ 'catalog.reset' | t }}</button>
       </div>
 
       <section class="fn-filter-group">
-        <h3>Category</h3>
+        <h3>{{ 'catalog.category' | t }}</h3>
         <ul class="fn-radio-list">
           <li>
             <a routerLink="/products" queryParamsHandling="preserve" [class.is-active]="currentCategoryId === null">
-              <span class="fn-radio" aria-hidden="true"></span>All products
+              <span class="fn-radio" aria-hidden="true"></span>{{ 'common.allProducts' | t }}
             </a>
           </li>
           <li *ngFor="let category of categories">
             <a [routerLink]="['/category', category.id]" queryParamsHandling="preserve" [class.is-active]="currentCategoryId === category.id"
                [attr.aria-current]="currentCategoryId === category.id ? 'page' : null">
-              <span class="fn-radio" aria-hidden="true"></span>{{ category.categoryName }}
+              <span class="fn-radio" aria-hidden="true"></span>{{ category.categoryName | categoryName }}
             </a>
           </li>
         </ul>
       </section>
 
       <section class="fn-filter-group">
-        <h3 id="price-heading">Price</h3>
+        <h3 id="price-heading">{{ 'catalog.price' | t }}</h3>
         <div class="fn-preset-list" role="group" aria-labelledby="price-heading">
           <button type="button" class="fn-preset" *ngFor="let preset of pricePresets"
                   [class.is-active]="isPresetActive(preset)" [attr.aria-pressed]="isPresetActive(preset)"
-                  (click)="applyPreset(preset)">{{ preset.label }}</button>
+                  (click)="applyPreset(preset)">{{ presetLabel(preset) }}</button>
         </div>
         <form class="fn-price-form" (submit)="$event.preventDefault(); applyCustomPrice(minEl.value, maxEl.value)" novalidate>
           <div class="fn-price-fields">
-            <label><span>Min ($)</span>
-              <input #minEl type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" [value]="minPrice ?? ''"
+            <label><span>{{ 'catalog.min' | t:{ symbol: currency.symbol() } }}</span>
+              <input #minEl type="number" inputmode="decimal" min="0" step="any" placeholder="0" [value]="priceInput(minPrice)"
                      [attr.aria-invalid]="priceError ? true : null" aria-describedby="price-error"></label>
-            <label><span>Max ($)</span>
-              <input #maxEl type="number" inputmode="decimal" min="0" step="0.01" placeholder="Any" [value]="maxPrice ?? ''"
+            <label><span>{{ 'catalog.max' | t:{ symbol: currency.symbol() } }}</span>
+              <input #maxEl type="number" inputmode="decimal" min="0" step="any" [placeholder]="'catalog.any' | t" [value]="priceInput(maxPrice)"
                      [attr.aria-invalid]="priceError ? true : null" aria-describedby="price-error"></label>
           </div>
-          <p id="price-error" class="fn-field-error" role="alert" *ngIf="priceError">{{ priceError }}</p>
-          <button type="submit" class="fn-btn fn-btn-primary fn-btn-sm fn-btn-block">Apply</button>
+          <p id="price-error" class="fn-field-error" role="alert" *ngIf="priceError">{{ priceError | t }}</p>
+          <button type="submit" class="fn-btn fn-btn-primary fn-btn-sm fn-btn-block">{{ 'catalog.apply' | t }}</button>
         </form>
       </section>
     </aside>
 
     <!-- Results -->
-    <section class="fn-results" aria-label="Products">
+    <section class="fn-results" [attr.aria-label]="'catalog.products' | t">
       <div class="fn-toolbar">
         <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm fn-filter-toggle"
                 aria-controls="catalog-filters" [attr.aria-expanded]="filtersOpen" (click)="filtersOpen = !filtersOpen">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-          {{ filtersOpen ? 'Hide filters' : 'Filters' }}
+          {{ (filtersOpen ? 'catalog.hideFilters' : 'catalog.filters') | t }}
         </button>
 
         <div class="fn-applied" *ngIf="hasPriceFilter || keyword !== null || currentCategoryId !== null">
-          <span class="fn-applied-label">Filtered by:</span>
+          <span class="fn-applied-label">{{ 'catalog.filteredBy' | t }}</span>
           <span class="fn-tag" *ngIf="currentCategoryId !== null">{{ categoryName }}
-            <a routerLink="/products" queryParamsHandling="preserve" [attr.aria-label]="'Remove category ' + categoryName">
+            <a routerLink="/products" queryParamsHandling="preserve" [attr.aria-label]="'catalog.removeCategory' | t:{ name: categoryName }">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
           </span>
           <span class="fn-tag" *ngIf="keyword !== null">"{{ keyword }}"
-            <a routerLink="/products" queryParamsHandling="preserve" [attr.aria-label]="'Remove search ' + keyword">
+            <a routerLink="/products" queryParamsHandling="preserve" [attr.aria-label]="'catalog.removeSearch' | t:{ keyword: keyword }">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
           </span>
           <span class="fn-tag" *ngIf="hasPriceFilter">{{ priceLabel }}
-            <button type="button" (click)="clearPrice()" aria-label="Remove price filter">
+            <button type="button" (click)="clearPrice()" [attr.aria-label]="'catalog.removePrice' | t">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </span>
-          <button type="button" class="fn-text-btn fn-clear" (click)="clearAll()">Clear all</button>
+          <button type="button" class="fn-text-btn fn-clear" (click)="clearAll()">{{ 'catalog.clearAll' | t }}</button>
         </div>
 
         <label class="fn-sort">
-          <span>Sort by</span>
+          <span>{{ 'catalog.sortBy' | t }}</span>
           <select #sortEl (change)="onSortChange(sortEl.value)">
-            <option *ngFor="let option of sortOptions" [value]="option.key" [selected]="option.key === sortKey">{{ option.label }}</option>
+            <option *ngFor="let option of sortOptions" [value]="option.key" [selected]="option.key === sortKey">{{ option.label | t }}</option>
           </select>
         </label>
       </div>
@@ -111,18 +111,18 @@
       <ul class="fn-grid" *ngIf="loading" aria-hidden="true">
         <li class="fn-skeleton" *ngFor="let n of [1,2,3,4,5,6,7,8]"></li>
       </ul>
-      <p *ngIf="loading" class="fn-visually-hidden" role="status">Loading products</p>
+      <p *ngIf="loading" class="fn-visually-hidden" role="status">{{ 'catalog.loading' | t }}</p>
 
       <div class="fn-state" *ngIf="error" role="alert">
-        <h2>Something went wrong</h2>
-        <p>{{ error }}</p>
-        <button type="button" class="fn-btn fn-btn-primary" (click)="listProducts()">Try again</button>
+        <h2>{{ 'common.somethingWrong' | t }}</h2>
+        <p>{{ error | t }}</p>
+        <button type="button" class="fn-btn fn-btn-primary" (click)="listProducts()">{{ 'common.tryAgain' | t }}</button>
       </div>
 
       <div class="fn-state" *ngIf="!loading && !error && products.length === 0">
-        <h2>No products match</h2>
-        <p>Try another price range or category.</p>
-        <button type="button" class="fn-btn fn-btn-primary" (click)="clearAll()">Clear all filters</button>
+        <h2>{{ 'catalog.noMatch' | t }}</h2>
+        <p>{{ 'catalog.noMatchText' | t }}</p>
+        <button type="button" class="fn-btn fn-btn-primary" (click)="clearAll()">{{ 'catalog.clearFilters' | t }}</button>
       </div>
 
       <ul class="fn-grid" *ngIf="!loading && !error && products.length > 0">
@@ -133,12 +133,12 @@
 
       <div class="fn-pagination" *ngIf="!loading && !error && theTotalElements > thePageSize">
         <ngb-pagination [(page)]="thePageNumber" [pageSize]="thePageSize" [collectionSize]="theTotalElements"
-                        [maxSize]="5" [rotate]="true" [ellipses]="true" aria-label="Product pages" (pageChange)="onPageChange()">
-          <ng-template ngbPaginationPrevious><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span class="fn-visually-hidden">Previous</span></ng-template>
-          <ng-template ngbPaginationNext><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="fn-visually-hidden">Next</span></ng-template>
+                        [maxSize]="5" [rotate]="true" [ellipses]="true" [attr.aria-label]="'catalog.pages' | t" (pageChange)="onPageChange()">
+          <ng-template ngbPaginationPrevious><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span class="fn-visually-hidden">{{ 'common.previous' | t }}</span></ng-template>
+          <ng-template ngbPaginationNext><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="fn-visually-hidden">{{ 'common.next' | t }}</span></ng-template>
         </ngb-pagination>
       </div>
-      <p class="fn-range" *ngIf="!loading && !error && theTotalElements > 0">Showing {{ rangeStart }} to {{ rangeEnd }} of {{ theTotalElements }}</p>
+      <p class="fn-range" *ngIf="!loading && !error && theTotalElements > 0">{{ 'catalog.showing' | t:{ start: rangeStart, end: rangeEnd, total: theTotalElements } }}</p>
     </section>
   </div>
 </div>

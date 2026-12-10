@@ -1,7 +1,7 @@
 <a class="fn-cart-link" routerLink="/cart-details"
-   [attr.aria-label]="'Cart, ' + totalQuantity + (totalQuantity === 1 ? ' item, ' : ' items, ') + (totalPrice | currency:'USD')">
+   [attr.aria-label]="'cartStatus.label' | t:{ count: totalQuantity, total: (totalPrice | money) }">
   <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/></svg>
   <span class="fn-cart-badge" *ngIf="totalQuantity > 0" aria-hidden="true">{{ totalQuantity > 99 ? '99+' : totalQuantity }}</span>
 </a>
-<span class="fn-visually-hidden" role="status" *ngIf="(cartService.restoreState | async) === 'loading'">Restoring cart</span>
-<a class="fn-cart-notice" role="alert" *ngIf="(cartService.restoreState | async) === 'error'" routerLink="/cart-details">Restore cart</a>
+<span class="fn-visually-hidden" role="status" *ngIf="(cartService.restoreState | async) === 'loading'">{{ 'cartStatus.restoring' | t }}</span>
+<a class="fn-cart-notice" role="alert" *ngIf="(cartService.restoreState | async) === 'error'" routerLink="/cart-details">{{ 'cartStatus.restore' | t }}</a>

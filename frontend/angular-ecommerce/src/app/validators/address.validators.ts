@@ -6,9 +6,10 @@ import { State } from '../common/state';
 
 export class AddressValidators {
   static errors(field: string, control: AbstractControl | null, code: string): string[] {
-    const labels: Record<string,string> = {country:'Country', street:'Street address', city:'City', state:'State / province', zipCode:'ZIP / postal code'};
-    const postal: Record<string,string> = {US:'Enter a 5-digit ZIP code or ZIP+4 (e.g., 95121 or 95121-1234).', CA:'Enter a Canadian postal code (e.g., K1A 0B1).', DE:'Enter a 5-digit German postal code.', IN:'Enter a 6-digit Indian PIN code starting with 1–9.', BR:'Enter a Brazilian CEP (e.g., 12345-678).'};
-    return messagesFor(control, labels[field] || field, field === 'zipCode' ? {pattern: postal[code] || 'Enter a valid postal code.'} : {});
+    const known = ['country', 'street', 'city', 'state', 'zipCode'];
+    const postal = ['US', 'CA', 'DE', 'IN', 'BR'].includes(code) ? code : 'other';
+    return messagesFor(control, known.includes(field) ? `field.${field}` : field,
+      field === 'zipCode' ? {pattern: `validation.postal.${postal}`} : {});
   }
   static addressRules(): Record<string, ValidatorFn[]> {
     return {

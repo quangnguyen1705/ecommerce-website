@@ -1,22 +1,22 @@
 <!-- Native disclosure: works with mouse and keyboard without extra dependencies. -->
 <details class="fn-account-menu">
   <summary class="fn-account-trigger"
-           [attr.aria-label]="(isAuthenticated$ | async) ? 'Account menu for ' + (customerName$ | async) : 'Account menu, signed out'">
+           [attr.aria-label]="(isAuthenticated$ | async) ? ('account.menuSignedIn' | t:{ name: (customerName$ | async) || ('account.customer' | t) }) : ('account.menuSignedOut' | t)">
     <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
     <span class="fn-account-dot" *ngIf="isAuthenticated$ | async" aria-hidden="true"></span>
   </summary>
   <div class="fn-account-panel">
     <ng-container *ngIf="isAuthenticated$ | async; else guest">
-      <p class="fn-account-hello">Signed in as<strong>{{ customerName$ | async }}</strong></p>
-      <a routerLink="/order-history" (click)="closeMenu($event)">Your orders</a>
-      <a routerLink="/cart-details" (click)="closeMenu($event)">Your cart</a>
-      <button type="button" class="fn-logout" [disabled]="signingOut" (click)="logout()">{{ signingOut ? 'Signing out...' : 'Sign out' }}</button>
+      <p class="fn-account-hello">{{ 'account.signedInAs' | t }}<strong>{{ (customerName$ | async) || ('account.customer' | t) }}</strong></p>
+      <a routerLink="/order-history" (click)="closeMenu($event)">{{ 'common.yourOrders' | t }}</a>
+      <a routerLink="/cart-details" (click)="closeMenu($event)">{{ 'common.yourCart' | t }}</a>
+      <button type="button" class="fn-logout" [disabled]="signingOut" (click)="logout()">{{ (signingOut ? 'account.signingOut' : 'account.signOut') | t }}</button>
     </ng-container>
     <ng-template #guest>
-      <p class="fn-account-hello">Sign in to see your orders.</p>
-      <a class="fn-signin" routerLink="/login" (click)="closeMenu($event)">Sign in</a>
-      <a routerLink="/cart-details" (click)="closeMenu($event)">Your cart</a>
+      <p class="fn-account-hello">{{ 'account.signInPrompt' | t }}</p>
+      <a class="fn-signin" routerLink="/login" (click)="closeMenu($event)">{{ 'common.signIn' | t }}</a>
+      <a routerLink="/cart-details" (click)="closeMenu($event)">{{ 'common.yourCart' | t }}</a>
     </ng-template>
-    <span class="fn-account-error" *ngIf="logoutError" role="alert">{{ logoutError }}</span>
+    <span class="fn-account-error" *ngIf="logoutError" role="alert">{{ logoutError | t }}</span>
   </div>
 </details>

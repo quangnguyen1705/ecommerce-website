@@ -6,6 +6,7 @@ import { OKTA_AUTH } from '@okta/okta-angular';
 import { OktaAuth, Tokens } from '@okta/okta-auth-js';
 import OktaSignIn from '@okta/okta-signin-widget';
 import config from '../../config/my-app-config';
+import { activeLanguage } from '../../i18n/translate';
 
 @Component({
   selector: 'app-login',
@@ -199,6 +200,9 @@ export class LoginComponent implements AfterViewInit, OnDestroy {
 
       logoText: 'FN Store',
 
+      // Show the widget in the shopper's language (falls back to English).
+      language: activeLanguage().okta,
+
       // Reuse the shared authentication client.
       authClient: this.auth,
 
@@ -368,9 +372,7 @@ export class LoginComponent implements AfterViewInit, OnDestroy {
 
       this.loading = false;
 
-      this.loginError =
-        'Unable to complete sign-in. '
-        + 'Please try again.';
+      this.loginError = 'login.error';
 
     });
 

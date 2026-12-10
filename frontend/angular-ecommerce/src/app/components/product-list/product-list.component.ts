@@ -5,24 +5,27 @@ import { combineLatest, Subscription } from 'rxjs';
 import { Product } from 'src/app/common/product';
 import { ProductCategory } from 'src/app/common/product-category';
 import { ProductService } from 'src/app/services/product.service';
+import { CurrencyService } from 'src/app/i18n/currency.service';
+import { translate } from 'src/app/i18n/translate';
+import { CategoryNamePipe } from 'src/app/i18n/i18n.pipes';
 
-/** Sort choices shown in the toolbar; the key is kept in the URL (?sort=...). */
+/** Sort choices shown in the toolbar; the key is kept in the URL (?sort=...). `label` is a message key. */
 export const SORT_OPTIONS = [
-  { key: '', label: 'Featured', sort: null },
-  { key: 'price-asc', label: 'Price: low to high', sort: 'unitPrice,asc' },
-  { key: 'price-desc', label: 'Price: high to low', sort: 'unitPrice,desc' },
-  { key: 'name-asc', label: 'Name: A to Z', sort: 'name,asc' },
-  { key: 'newest', label: 'Newest', sort: 'dateCreated,desc' },
+  { key: '', label: 'catalog.sort.featured', sort: null },
+  { key: 'price-asc', label: 'catalog.sort.priceAsc', sort: 'unitPrice,asc' },
+  { key: 'price-desc', label: 'catalog.sort.priceDesc', sort: 'unitPrice,desc' },
+  { key: 'name-asc', label: 'catalog.sort.nameAsc', sort: 'name,asc' },
+  { key: 'newest', label: 'catalog.sort.newest', sort: 'dateCreated,desc' },
 ];
 
-export interface PriceRange { label: string; min: number | null; max: number | null; }
+export interface PriceRange { min: number | null; max: number | null; }
 
-/** Quick price ranges (USD). null means open-ended. */
+/** Quick price ranges, in USD like the catalog. null means open-ended. Labels are shown in the shopper's currency. */
 export const PRICE_PRESETS: PriceRange[] = [
-  { label: 'Under $15', min: null, max: 15 },
-  { label: '$15 to $20', min: 15, max: 20 },
-  { label: '$20 to $25', min: 20, max: 25 },
-  { label: '$25 and up', min: 25, max: null },
+  { min: null, max: 15 },
+  { min: 15, max: 20 },
+  { min: 20, max: 25 },
+  { min: 25, max: null },
 ];
 
 @Component({
@@ -61,15 +64,19 @@ export class ProductListComponent implements OnInit, OnDestroy {
 
   constructor(private productService: ProductService,
               private route: ActivatedRoute,
-              private router: Router) { }
+              private router: Router,
+              readonly currency: CurrencyService) { }
+
+  private readonly categoryPipe = new CategoryNamePipe();
 
   get categoryName(): string {
-    return this.categories.find(c => c.id === this.currentCategoryId)?.categoryName ?? 'Category';
+    const name = this.categories.find(c => c.id === this.currentCategoryId)?.categoryName;
+    return name ? this.categoryPipe.transform(name) : translate('catalog.category');
   }
 
   get catalogHeading(): string {
-    if (this.keyword !== null) return `Results for "${this.keyword}"`;
-    return this.currentCategoryId !== null ? this.categoryName : 'All products';
+    if (this.keyword !== null) return translate('catalog.resultsFor', { keyword: this.keyword });
+    return this.currentCategoryId !== null ? this.categoryName : translate('common.allProducts');
   }
 
   get rangeStart(): number { return this.theTotalElements === 0 ? 0 : (this.thePageNumber - 1) * this.thePageSize + 1; }
@@ -77,10 +84,24 @@ export class ProductListComponent implements OnInit, OnDestroy {
   get hasPriceFilter(): boolean { return this.minPrice !== null || this.maxPrice !== null; }
   get hasAnyFilter(): boolean { return this.hasPriceFilter || this.currentCategoryId !== null || this.keyword !== null; }
 
-  get priceLabel(): string {
-    if (this.minPrice !== null && this.maxPrice !== null) return `$${this.minPrice} to $${this.maxPrice}`;
-    if (this.minPrice !== null) return `$${this.minPrice} and up`;
-    return `Up to $${this.maxPrice}`;
+  get priceLabel(): string { return this.rangeLabel({ min: this.minPrice, max: this.maxPrice }, 'catalog.priceRange.upTo'); }
+
+  presetLabel(preset: PriceRange): string { return this.rangeLabel(preset, 'catalog.priceRange.under'); }
+
+  /** A USD range in the shopper's currency, e.g. "Under ₫393,750" or "$15 to $20". */
+  private rangeLabel(range: PriceRange, onlyMaxKey: string): string {
+    const min = range.min === null ? '' : this.currency.format(range.min);
+    const max = range.max === null ? '' : this.currency.format(range.max);
+    if (range.min !== null && range.max !== null) return translate('catalog.priceRange.between', { min, max });
+    if (range.min !== null) return translate('catalog.priceRange.from', { min });
+    return translate(onlyMaxKey, { max });
+  }
+
+  /** The current USD filter bound shown in the price inputs, in the display currency. */
+  priceInput(usd: number | null): string {
+    if (usd === null) return '';
+    const value = this.currency.fromUsd(usd);
+    return String(Math.round(value * 100) / 100);
   }
 
   ngOnInit(): void {
@@ -142,7 +163,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
 
   private catalogError(): void {
     this.loading = false;
-    this.error = 'We could not load products. Check your connection and try again.';
+    this.error = 'catalog.loadError';
   }
 
   /** Write filters to the URL so they survive reloads and can be shared. */
@@ -164,23 +185,27 @@ export class ProductListComponent implements OnInit, OnDestroy {
     return this.minPrice === preset.min && this.maxPrice === preset.max;
   }
 
+  /** Prices are typed in the shopper's currency and kept in the URL in USD, like the catalog. */
   applyCustomPrice(minValue: string, maxValue: string): void {
     const min = minValue.trim() === '' ? null : Number(minValue);
     const max = maxValue.trim() === '' ? null : Number(maxValue);
     if ((min !== null && !Number.isFinite(min)) || (max !== null && !Number.isFinite(max))) {
-      this.priceError = 'Enter prices as numbers.';
+      this.priceError = 'catalog.priceError.notNumber';
       return;
     }
     if ((min !== null && min < 0) || (max !== null && max < 0)) {
-      this.priceError = 'Prices cannot be negative.';
+      this.priceError = 'catalog.priceError.negative';
       return;
     }
     if (min !== null && max !== null && min > max) {
-      this.priceError = 'The minimum price must be lower than the maximum.';
+      this.priceError = 'catalog.priceError.minAboveMax';
       return;
     }
     this.priceError = '';
-    this.updateQuery({ minPrice: min, maxPrice: max });
+    this.updateQuery({
+      minPrice: min === null ? null : this.currency.toUsd(min),
+      maxPrice: max === null ? null : this.currency.toUsd(max)
+    });
   }
 
   clearPrice(): void { this.updateQuery({ minPrice: null, maxPrice: null }); }

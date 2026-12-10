@@ -70,7 +70,7 @@ describe('OrderHistoryComponent', () => {
     products.getProduct.and.returnValue(throwError(() => new Error('404')));
     component.buyAgain(component.orders[1]);
     expect(cart.addToCart).not.toHaveBeenCalled();
-    expect(component.cartMessage).toContain('no longer available');
+    expect(component.cartMessage).toBe('orders.unavailable');
   });
 
   it('asks the shopper to sign in again on 401', () => {

@@ -13,7 +13,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       ...TEST_MODULE,
-      imports: [RouterTestingModule.withRoutes([
+      imports: [...TEST_MODULE.imports.filter(m => m !== RouterTestingModule), RouterTestingModule.withRoutes([
         { path: '', component: BlankPage },
         { path: 'checkout', component: BlankPage },
         { path: 'login', component: BlankPage }

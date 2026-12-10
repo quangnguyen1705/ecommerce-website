@@ -6,6 +6,7 @@ import { CartItem } from '../common/cart-item';
 import { ProductService } from './product.service';
 import { CartStorageService } from './cart-storage.service';
 import { CartStorageItem } from '../dto/cart-storage-item';
+import { message, Translatable } from '../i18n/translate';
 
 export type CartRestoreState = 'loading' | 'ready' | 'error';
 
@@ -16,7 +17,8 @@ export class CartService {
   readonly totalPrice = new BehaviorSubject<number>(0);
   readonly totalQuantity = new BehaviorSubject<number>(0);
   readonly restoreState = new BehaviorSubject<CartRestoreState>('loading');
-  readonly cartMessage = new BehaviorSubject<string>('');
+  /** Message key (or key with values) for the current cart notice; shown with the `t` pipe. */
+  readonly cartMessage = new BehaviorSubject<Translatable>('');
   private restorationInProgress = false;
 
   constructor(private storage: CartStorageService, private productService: ProductService) {
@@ -35,7 +37,7 @@ export class CartService {
     try {
       refs = this.storage.load();
     } catch {
-      this.failRestore('Unable to read saved cart. Retry or discard the saved cart.');
+      this.failRestore('cart.message.readError');
       return;
     }
     if (!refs.length) { this.finishRestore([], 0); return; }
@@ -61,7 +63,7 @@ export class CartService {
         const items = results.filter((item): item is CartItem => item !== null);
         this.finishRestore(items, refs.length - items.length);
       },
-      error: () => this.failRestore('Unable to restore shopping cart. Saved items are kept. Please retry.')
+      error: () => this.failRestore('cart.message.restoreError')
     });
   }
 
@@ -70,15 +72,15 @@ export class CartService {
     this.computeCartTotals();
     this.restorationInProgress = false;
     if (missing) {
-      this.cartMessage.next(`${missing} unavailable product(s) removed from the cart.`);
+      this.cartMessage.next(message('cart.message.removedUnavailable', { count: missing }));
       this.persistCart();
     }
     this.restoreState.next('ready');
   }
 
-  private failRestore(message: string): void {
+  private failRestore(key: string): void {
     this.restorationInProgress = false;
-    this.cartMessage.next(message);
+    this.cartMessage.next(key);
     this.restoreState.next('error');
   }
 
@@ -86,7 +88,7 @@ export class CartService {
   discardSavedCart(): void {
     if (this.restoreState.value !== 'error') return;
     try { this.storage.clear(); }
-    catch { this.cartMessage.next('Unable to clear saved cart. Check browser storage settings.'); return; }
+    catch { this.cartMessage.next('cart.message.clearError'); return; }
     this.cartMessage.next('');
     this.finishRestore([], 0);
   }
@@ -95,8 +97,8 @@ export class CartService {
   private allowMutation(): boolean {
     if (this.isCartReady) return true;
     this.cartMessage.next(this.restorationInProgress
-      ? 'Restoring your shopping cart. Please try again shortly.'
-      : 'Restore your saved cart before changing items.');
+      ? 'cart.message.restoringWait'
+      : 'cart.message.restoreFirst');
     return false;
   }
 
@@ -158,7 +160,7 @@ export class CartService {
     try {
       this.storage.save(this.cartItems.map(item => ({ productId: item.id, quantity: item.quantity })));
     } catch {
-      this.cartMessage.next('Unable to save cart changes in this browser. Refresh may restore an older cart.');
+      this.cartMessage.next('cart.message.saveError');
     }
   }
 

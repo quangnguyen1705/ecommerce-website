@@ -20,6 +20,7 @@ import { OrderConfirmationService } from '../../services/order-confirmation.serv
 import { OrderConfirmation } from '../../dto/order-confirmation';
 import { CheckoutStateService } from '../../services/checkout-state.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { CurrencyService } from '../../i18n/currency.service';
 
 type AddressGroup = 'shippingAddress' | 'billingAddress';
 
@@ -87,6 +88,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
               private confirmationService: OrderConfirmationService,
               private router: Router,
               private checkoutState: CheckoutStateService,
+              readonly currency: CurrencyService,
                // Shared Okta authentication instance.
               @Inject(OKTA_AUTH)
               private oktaAuth: OktaAuth) {}
@@ -134,11 +136,11 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       next: (countries: Country[]) => {
         this.countries = countries.slice().sort((a: Country, b: Country) => a.name.localeCompare(b.name));
         this.countriesLoading = false;
-        if (!countries.length) this.countriesError = 'No countries returned by the API.';
+        if (!countries.length) this.countriesError = 'checkout.error.noCountries';
       },
       error: () => {
         this.countriesLoading = false;
-        this.countriesError = 'Unable to load countries. Check the backend and try again.';
+        this.countriesError = 'checkout.error.countries';
       }
     });
     this.subscriptions.add(this.countriesRequest);
@@ -171,7 +173,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       next: (states: State[]) => {
         this.states[name] = states.slice().sort((a: State, b: State) => a.name.localeCompare(b.name));
         this.statesLoading[name] = false;
-        if (!states.length) this.statesError[name] = 'No states returned for this country.';
+        if (!states.length) this.statesError[name] = 'checkout.error.noStates';
         const control = this.group(name).get('state')!;
         if (control.value && !states.some((state: State) => state.name === control.value)) {
           control.setValue('', {emitEvent: false});
@@ -181,7 +183,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.statesLoading[name] = false;
-        this.statesError[name] = 'Unable to load states. Check the backend and try again.';
+        this.statesError[name] = 'checkout.error.states';
         if (name === 'shippingAddress' && this.sameAddress) this.syncBilling();
       }
     });
@@ -298,7 +300,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.paymentError = CheckoutValidators.paymentError(payment);
     if (this.paymentError) return;
     const value = payment.value;
-    this.paymentSummary = `${value.cardType} ending in ${value.cardNumber.slice(-4)}`;
+    // Language-neutral, so it reads the same after a language switch.
+    this.paymentSummary = `${value.cardType} •••• ${value.cardNumber.slice(-4)}`;
     this.paymentError = '';
     // The demo confirmation is sufficient; discard raw card fields immediately.
     payment.reset({}, {emitEvent: false});
@@ -443,7 +446,9 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     return {
       totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
       totalPrice: Math.round(items.reduce((sum, item) =>
-        sum + item.quantity * item.unitPrice, 0) * 100) / 100
+        sum + item.quantity * item.unitPrice, 0) * 100) / 100,
+      // Prices stay in USD; the server records this currency with its own daily rate.
+      currency: this.currency.display.currency
     };
   }
 
@@ -485,9 +490,7 @@ async onSubmit(): Promise<void> {
 
     if (!this.hasValidOrderItems(items)) {
 
-        this.orderError =
-            'Your cart contains invalid items. '
-            + 'Please review your cart.';
+        this.orderError = 'checkout.error.invalidItems';
 
         return;
     }
@@ -521,8 +524,7 @@ async onSubmit(): Promise<void> {
             );
 
             if (!navigated) {
-                this.orderError =
-                    'Unable to open the login page.';
+                this.orderError = 'checkout.error.loginPage';
             }
 
             this.submitting = false;
@@ -546,9 +548,7 @@ async onSubmit(): Promise<void> {
 
         this.submitting = false;
 
-        this.orderError =
-            'Unable to verify your login status. '
-            + 'Please try again.';
+        this.orderError = 'checkout.error.loginStatus';
     }
 }
 
@@ -574,9 +574,7 @@ private submitPurchase(): void {
     // Validate the current cart before submission.
     if (!this.hasValidOrderItems(items)) {
 
-        this.orderError =
-            'Your cart contains invalid items. '
-            + 'Please review your cart.';
+        this.orderError = 'checkout.error.invalidItems';
 
         return;
     }
@@ -647,7 +645,7 @@ private submitPurchase(): void {
                              displayItems: OrderConfirmation['items']): void {
     this.submitting = false;
     if (typeof response?.orderTrackingNumber !== 'string' || !response.orderTrackingNumber.trim()) {
-      this.orderError = 'Order status could not be confirmed. Check order history before retrying.';
+      this.orderError = 'checkout.error.notConfirmed';
       return;
     }
 
@@ -667,7 +665,10 @@ private submitPurchase(): void {
       shippingAddress: { ...purchase.shippingAddress },
       items: displayItems,
       totalQuantity: purchase.order.totalQuantity,
-      totalPrice: purchase.order.totalPrice
+      totalPrice: purchase.order.totalPrice,
+      // Show the order at the rate the server recorded; fall back to the rate on screen.
+      currency: response.currency ?? this.currency.display.currency,
+      exchangeRate: response.exchangeRate ?? this.currency.display.rate
     });
     this.resetCart();
     // Navigate only after the server has acknowledged the purchase.
@@ -678,10 +679,10 @@ private submitPurchase(): void {
   private handleOrderError(error: HttpErrorResponse): void {
     this.submitting = false;
     this.orderError = error.status === 400
-      ? 'Order rejected. Check your customer, address and cart information.'
+      ? 'checkout.error.rejected'
       : error.status === 409
-      ? 'Order conflict. Check product availability or existing orders.'
-      : 'Order status could not be confirmed. Check the backend or order history before retrying.';
+      ? 'checkout.error.conflict'
+      : 'checkout.error.unknown';
   }
 
   /** Clear cart only after confirmed success and notify cart subscribers. */

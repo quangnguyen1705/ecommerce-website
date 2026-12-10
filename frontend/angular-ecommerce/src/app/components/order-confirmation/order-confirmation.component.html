@@ -6,58 +6,58 @@
         <div class="fn-oc-success">
           <span class="fn-oc-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
           <div>
-            <h1 id="fn-oc-title">Order placed, thank you!</h1>
-            <p>Your order has been received successfully.</p>
+            <h1 id="fn-oc-title">{{ 'confirmation.title' | t }}</h1>
+            <p>{{ 'confirmation.received' | t }}</p>
           </div>
         </div>
         <div class="fn-oc-tracking">
-          <h2>Order tracking number</h2>
+          <h2>{{ 'confirmation.trackingTitle' | t }}</h2>
           <div class="fn-oc-tracking-row">
             <strong>{{ confirmed.orderTrackingNumber }}</strong>
-            <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" (click)="copyTrackingNumber()">Copy tracking number</button>
+            <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" (click)="copyTrackingNumber()">{{ 'confirmation.copy' | t }}</button>
           </div>
-          <p class="fn-oc-muted" aria-live="polite">{{ copyMessage }}</p>
-          <p class="fn-oc-muted">Keep this order reference for future inquiries.</p>
+          <p class="fn-oc-muted" aria-live="polite">{{ copyMessage | t }}</p>
+          <p class="fn-oc-muted">{{ 'confirmation.keep' | t }}</p>
         </div>
         <div class="fn-oc-shipping">
-          <h2>Shipping to: {{ confirmed.recipient }}</h2>
+          <h2>{{ 'confirmation.shippingTo' | t:{ name: confirmed.recipient } }}</h2>
           <p>{{ confirmed.shippingAddress.street }}, {{ confirmed.shippingAddress.city }}, {{ confirmed.shippingAddress.state }} {{ confirmed.shippingAddress.zipCode }}, {{ confirmed.shippingAddress.country }}</p>
-          <p class="fn-oc-muted">Delivery date is not available yet.</p>
+          <p class="fn-oc-muted">{{ 'confirmation.noDelivery' | t }}</p>
         </div>
       </section>
       <!-- Separate the purchased items from the order summary. -->
       <div class="fn-oc-grid">
         <section class="fn-oc-card fn-oc-products" aria-labelledby="fn-oc-details">
-          <h2 id="fn-oc-details">Order details</h2>
-          <p class="fn-oc-muted">Submitted on {{ confirmed.confirmedAt | date:'medium' }}</p>
+          <h2 id="fn-oc-details">{{ 'confirmation.details' | t }}</h2>
+          <p class="fn-oc-muted">{{ 'confirmation.submittedOn' | t:{ date: (confirmed.confirmedAt | localDate:'medium') } }}</p>
           <article class="fn-oc-item" *ngFor="let item of confirmed.items">
             <a class="fn-oc-image" [routerLink]="['/products', item.productId]"><img [src]="item.imageUrl" [alt]="item.name" loading="lazy"></a>
             <div class="fn-oc-description">
               <a [routerLink]="['/products', item.productId]">{{ item.name }}</a>
-              <p>Quantity: {{ item.quantity }}</p>
-              <p class="fn-oc-muted">{{ item.unitPrice | currency:'USD' }} each</p>
+              <p>{{ 'confirmation.quantity' | t:{ count: item.quantity } }}</p>
+              <p class="fn-oc-muted">{{ 'common.each' | t:{ price: (item.unitPrice | money:confirmed) } }}</p>
             </div>
-            <strong class="fn-oc-line-price">{{ item.unitPrice * item.quantity | currency:'USD' }}</strong>
+            <strong class="fn-oc-line-price">{{ item.unitPrice * item.quantity | money:confirmed }}</strong>
           </article>
         </section>
         <aside class="fn-oc-card fn-oc-summary" aria-labelledby="fn-oc-summary-title">
-          <h2 id="fn-oc-summary-title">Order summary</h2>
-          <div class="fn-oc-summary-row"><span>Items ({{ confirmed.totalQuantity }})</span><span>{{ confirmed.totalPrice | currency:'USD' }}</span></div>
-          <div class="fn-oc-summary-row"><span>Shipping</span><span>Not calculated</span></div>
+          <h2 id="fn-oc-summary-title">{{ 'common.orderSummary' | t }}</h2>
+          <div class="fn-oc-summary-row"><span>{{ 'common.items' | t:{ count: confirmed.totalQuantity } }}</span><span>{{ confirmed.totalPrice | money:confirmed }}</span></div>
+          <div class="fn-oc-summary-row"><span>{{ 'common.shipping' | t }}</span><span>{{ 'confirmation.notCalculated' | t }}</span></div>
           <!-- Never use the global .total class (reserved for the header cart). -->
-          <div class="fn-oc-summary-row fn-oc-subtotal"><strong>Total</strong><strong>{{ confirmed.totalPrice | currency:'USD' }}</strong></div>
-          <a class="fn-btn fn-btn-cta fn-btn-block" routerLink="/products" (click)="continueShopping()">Continue shopping</a>
-          <a class="fn-btn fn-btn-ghost fn-btn-block fn-oc-orders" routerLink="/order-history" (click)="continueShopping()">View your orders</a>
-          <p class="fn-oc-muted fn-oc-note">Demo order. No actual payment was processed. Taxes and actual shipping are not calculated.</p>
+          <div class="fn-oc-summary-row fn-oc-subtotal"><strong>{{ 'common.total' | t }}</strong><strong>{{ confirmed.totalPrice | money:confirmed }}</strong></div>
+          <a class="fn-btn fn-btn-cta fn-btn-block" routerLink="/products" (click)="continueShopping()">{{ 'common.continueShopping' | t }}</a>
+          <a class="fn-btn fn-btn-ghost fn-btn-block fn-oc-orders" routerLink="/order-history" (click)="continueShopping()">{{ 'confirmation.viewOrders' | t }}</a>
+          <p class="fn-oc-muted fn-oc-note">{{ 'confirmation.demoNote' | t }}</p>
         </aside>
       </div>
     </ng-container>
     <!-- Refreshing this page does not submit another order. -->
     <ng-template #unavailable>
       <section class="fn-oc-card">
-        <h1>Order confirmation unavailable</h1>
-        <p>No recent confirmation is available in this session. Refreshing this page does not cancel an order already submitted.</p>
-        <a class="fn-btn fn-btn-cta" routerLink="/products">Continue shopping</a>
+        <h1>{{ 'confirmation.unavailableTitle' | t }}</h1>
+        <p>{{ 'confirmation.unavailableText' | t }}</p>
+        <a class="fn-btn fn-btn-cta" routerLink="/products">{{ 'common.continueShopping' | t }}</a>
       </section>
     </ng-template>
   </main>
