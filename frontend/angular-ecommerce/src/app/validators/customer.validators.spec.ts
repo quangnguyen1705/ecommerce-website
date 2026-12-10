@@ -18,6 +18,12 @@ describe('CustomerValidators', () => {
     expect(valid('email', 'a@b.co')).toBeTrue();
   });
 
+  it('rejects emails with accents or other non-ASCII letters', () => {
+    expect(valid('email', 'nguyễn@example.com')).toBeFalse();
+    expect(valid('email', 'lan@ví-dụ.vn')).toBeFalse();
+    expect(valid('email', 'test@例え.jp')).toBeFalse();
+  });
+
   it('shows one message when an email breaks two rules', () => {
     const control = new FormControl('not-an-email', rules['email']);
     control.markAsTouched();

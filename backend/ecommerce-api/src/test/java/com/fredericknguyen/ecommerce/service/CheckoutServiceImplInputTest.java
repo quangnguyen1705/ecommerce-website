@@ -88,8 +88,8 @@ class CheckoutServiceImplInputTest {
     }
 
     @Test
-    void rejectsAnEmailWithoutADotInTheDomain() {
-        for (String email : new String[] {"a@b", "not-an-email", "a b@example.com", "@example.com"}) {
+    void rejectsAnEmailWithoutADotInTheDomainOrWithAccents() {
+        for (String email : new String[] {"a@b", "not-an-email", "a b@example.com", "@example.com", "nguyễn@example.com", "test@例え.jp"}) {
             assertThatThrownBy(() -> checkout.placeOrder(purchase("Lan", "Nguyen", email, "1 Le Loi", "Hue"), "issuer", "subject"))
                 .as(email).isInstanceOf(ResponseStatusException.class);
         }

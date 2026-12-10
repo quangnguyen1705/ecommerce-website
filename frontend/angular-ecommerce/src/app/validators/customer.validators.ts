@@ -2,8 +2,8 @@ import { textRules, messagesFor } from './validation-errors';
 import { AbstractControl } from '@angular/forms';
 import { ValidatorFn, Validators } from '@angular/forms';
 
-/** something@domain.tld with no spaces; kept in step with CheckoutServiceImpl on the server. */
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** something@domain.tld in plain ASCII (no accents), no spaces; kept in step with CheckoutServiceImpl. */
+export const EMAIL_PATTERN = /^[!-?A-~]+@[!-?A-~]+\.[!-?A-~]{2,}$/;
 
 export class CustomerValidators {
   static errors(field: string, control: AbstractControl | null): string[] {
