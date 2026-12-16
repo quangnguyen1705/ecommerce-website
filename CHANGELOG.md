@@ -21,10 +21,10 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
   - Cart: item cards with a quantity stepper, remove with Undo, a sticky order summary and suggestions.
   - Checkout: step badges, progress bar and a summary with thumbnails. The checkout logic is unchanged.
   - Order history: order cards with status, thumbnails, item list, search by order number and **Buy again**.
-  - Order confirmation, Best sellers (ranked) and Sign in (brand panel around the Okta widget) restyled.
+  - Order confirmation and Best sellers (ranked) restyled.
 - **Tests:** the frontend unit tests compile and run again (72 passing), with tests for sorting, the price filter, Add to cart / Buy now, the product card, Buy again and the checkout header. Fixed `Address`, which copied the state into the country and ZIP code.
 - **Languages and currencies:** the store is available in English, Vietnamese, Chinese, Japanese and Korean, switchable from a globe button in the header (also on the checkout header). Each language shows prices in its own currency: USD, VND, CNY, JPY and KRW. English and USD stay the default; the choice is remembered on the device.
-  - Every page is translated, including form errors, category names, dates and the Okta sign-in widget. Product names and descriptions come from the database and stay in English.
+  - Every page is translated, including form errors, category names and dates; the Auth0 sign-in page gets the shopper's language too. Product names and descriptions come from the database and stay in English.
   - Prices are still stored and charged in USD. The backend fetches USD rates from ExchangeRate-API (new `GET /api/exchange-rates`, refreshed every 6 hours, last good rates kept) and the storefront converts with them. Without a rate, prices fall back to USD.
   - Orders record the currency the shopper saw and the server's rate at that moment (`orders.currency`, `orders.exchange_rate`), so order history and the confirmation show what was paid at that rate. Older orders show in USD. Run `sql/migrations/v2.0-001-order-currency.sql` on existing databases.
   - Custom price filters are typed in the shopper's currency and kept in the URL in USD.
@@ -32,6 +32,22 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
   - Tests: 28 new frontend tests (translation, language and currency services, switcher, translated validation, catalog in VND) and 7 backend unit tests that need no database. `npm run i18n:check` checks message keys.
 
 - **Order history card, clearer header:** each order now opens with *Order placed*, *Total* and *Ship to* (recipient name, address in a small popover), and a short order number such as `4F8A2C1E` (the first 8 characters of the tracking UUID) with a copy button for the full number. The search box accepts the short or the full number, with or without `#` or dashes. The status is shown above the products, *Buy again* stays the main action, and *View order details* lists the items and the full number. API: `GET /api/orders/me` adds `shipTo` (name and shipping address) to each order.
+
+- **Sign-in moved from Okta to Auth0** (hosted Universal Login):
+  - New **Sign in / Create account** page from the Stitch design: tabs, optional email (passed on as a hint), **Continue with Google**, and a clear message while Auth0 is not configured. Passwords, sign-up, password reset and email checks happen on the Auth0 page. The account menu gets a *Create account* link.
+  - New `IdentityService` wraps the Auth0 SDK (`@auth0/auth0-angular` 2.2.3, the last version that supports Angular 14). The order history guard, the API token interceptor, checkout and the account menu use it. The SDK starts only when `environment.auth` is filled in.
+  - Removed the Okta packages and widget styles. The production bundle went from about 2.7 MB to 1.22 MB.
+  - Backend: new `AUTH_ISSUER` / `AUTH_AUDIENCE` variables (Okta names still work as a fallback) and Auth0 RBAC permissions mapped to `PERM_` authorities for future admin and analyst roles.
+  - Setup steps: README, "Sign-in with Auth0". Orders placed with an Okta account do not move to the new Auth0 account.
+  - Tests: 15 new or rewritten frontend tests (sign-in page, guard, interceptor, `IdentityService`) and 3 backend tests for the permission mapping.
+
+| Sign-in page | Before (Okta widget) | After (Auth0) |
+| --- | --- | --- |
+| Sign in | ![Sign in, Okta](docs/screenshots/v2.0/auth/signin-okta-before.png) | ![Sign in, Vietnamese](docs/screenshots/v2.0/auth/signin-vi.png) |
+| Create account | _None_ | ![Create account](docs/screenshots/v2.0/auth/create-account-en.png) |
+| Auth0 not configured yet | _None_ | ![Not configured](docs/screenshots/v2.0/auth/not-configured.png) |
+| Phone, invalid email | _None_ | ![Phone](docs/screenshots/v2.0/auth/signin-mobile-invalid-email.png) |
+| Signed in (account menu) | _None_ | ![Signed in](docs/screenshots/v2.0/auth/signed-in-menu.png) |
 
 - **API:** new product search methods for the price filter: `findByUnitPriceBetween`, `findByCategoryIdAndUnitPriceBetween` and `findByNameContainingAndUnitPriceBetween` (params `minPrice`, `maxPrice`). All product endpoints accept `sort=field,dir`.
 
@@ -56,7 +72,6 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
 ### Planned
 
 - Guest checkout with just an email, with an invitation to sign up afterwards.
-- Sign-in moves from Okta to Auth0 (Universal Login, sign-up, password reset, Google sign-in).
 
 ## [1.0] - 2026-12-03
 

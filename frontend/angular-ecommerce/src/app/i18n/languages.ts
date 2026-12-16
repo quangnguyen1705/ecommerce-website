@@ -8,19 +8,19 @@ export interface LanguageOption {
   locale: string;
   /** ISO 4217 currency shown for this language (prices are stored in USD). */
   currency: string;
-  /** Language code understood by the Okta Sign-In Widget. */
-  okta: string;
+  /** Language sent to the Auth0 sign-in page (ui_locales). */
+  authLocale: string;
 }
 
 export type LanguageCode = 'en' | 'vi' | 'zh' | 'ja' | 'ko';
 
 /** Supported languages. To add one: add it here and add a file in ./messages. */
 export const LANGUAGES: readonly LanguageOption[] = [
-  { code: 'en', name: 'English', locale: 'en-US', currency: 'USD', okta: 'en' },
-  { code: 'vi', name: 'Tiếng Việt', locale: 'vi-VN', currency: 'VND', okta: 'vi' },
-  { code: 'zh', name: '简体中文', locale: 'zh-CN', currency: 'CNY', okta: 'zh-CN' },
-  { code: 'ja', name: '日本語', locale: 'ja-JP', currency: 'JPY', okta: 'ja' },
-  { code: 'ko', name: '한국어', locale: 'ko-KR', currency: 'KRW', okta: 'ko' }
+  { code: 'en', name: 'English', locale: 'en-US', currency: 'USD', authLocale: 'en' },
+  { code: 'vi', name: 'Tiếng Việt', locale: 'vi-VN', currency: 'VND', authLocale: 'vi' },
+  { code: 'zh', name: '简体中文', locale: 'zh-CN', currency: 'CNY', authLocale: 'zh-CN' },
+  { code: 'ja', name: '日本語', locale: 'ja-JP', currency: 'JPY', authLocale: 'ja' },
+  { code: 'ko', name: '한국어', locale: 'ko-KR', currency: 'KRW', authLocale: 'ko' }
 ];
 
 /** English and USD unless the shopper picks something else. */

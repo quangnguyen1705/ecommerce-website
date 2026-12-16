@@ -35,7 +35,7 @@ export class CartStorageService {
     }))));
   }
 
-  /** Remove only our own key, never Okta or other browser storage. */
+  /** Remove only our own key, never the sign-in SDK or other browser storage. */
   clear(): void {
     localStorage.removeItem(this.STORAGE_KEY);
   }

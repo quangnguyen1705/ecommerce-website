@@ -15,6 +15,7 @@
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true, /* Auth0 SDK typings (openid-client) need TypeScript 5.1+; our code is still fully checked. */
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

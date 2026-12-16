@@ -3,7 +3,17 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  /**
+   * Auth0 single-page application settings (public values, not secrets).
+   * Leave domain or clientId empty to run the store with sign-in turned off.
+   * Setup steps: README, "Sign-in with Auth0".
+   */
+  auth: {
+    domain: '',
+    clientId: '',
+    audience: ''
+  }
 };
 
 /*

@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.*;
 import java.util.List;
@@ -26,8 +27,16 @@ public class SecurityConfig {
                 "/api/countries", "/api/countries/**", "/api/states", "/api/states/**", "/api/recommendations/popular", "/api/exchange-rates").permitAll()
             .antMatchers(HttpMethod.POST, "/api/checkout/purchase").hasAuthority("SCOPE_openid")
             .antMatchers(HttpMethod.GET, "/api/orders/me").hasAuthority("SCOPE_openid")
-            .anyRequest().denyAll().and().oauth2ResourceServer().jwt();
+            .anyRequest().denyAll().and()
+            .oauth2ResourceServer().jwt().jwtAuthenticationConverter(jwtAuthenticationConverter());
         return http.build();
+    }
+
+    /** SCOPE_ authorities as before, plus PERM_ authorities from Auth0 roles (see TokenAuthorities). */
+    private static JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(new TokenAuthorities());
+        return converter;
     }
 
     @Bean

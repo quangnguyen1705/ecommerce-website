@@ -15,7 +15,7 @@ Project facts the `dev-workflow`, `testing` and `docs-writing` skills rely on.
 ## Conventions
 - Never commit to `main`. Current release branch: `release/v2.0`. Work branches: `feature/...`, `fix/...`, `docs/...`, PR into `release/v2.0`.
 - Releases are tagged (`v1.0` exists). Never move a pushed tag.
-- Secrets only through environment variables (`DB_PASSWORD`, `DB_USERNAME`, `DB_URL`, `FRONTEND_URL`, `OKTA_ISSUER`, `OKTA_AUDIENCE`). See `backend/ecommerce-api/.env.example`.
+- Secrets only through environment variables (`DB_PASSWORD`, `DB_USERNAME`, `DB_URL`, `FRONTEND_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE`; `OKTA_*` still read as a fallback). See `backend/ecommerce-api/.env.example`.
 - Styling uses the tokens in `src/styles/tokens.css` and the themes in `src/styles/themes/`. No hard-coded colours in components. Active theme: `ACTIVE_THEME` in `src/app/config/theme-config.ts` (A is the default).
 - Repo docs (README, CHANGELOG, PR descriptions, comments) are written in English. The owner chats in Vietnamese.
 - UI changes: before/after screenshots in the PR; release screenshots go in `docs/screenshots/<version>/`.
