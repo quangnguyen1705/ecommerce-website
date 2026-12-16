@@ -10,7 +10,7 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
 
 - **UI foundation:** shared design tokens (`src/styles/tokens.css`) and three themes: A "Modern and clean" (default), B "Bright and friendly" and C "Tech and bold". Switch with `ACTIVE_THEME` in `src/app/config/theme-config.ts`.
 - **Self-hosted fonts:** Inter, Nunito Sans and Space Grotesk through `@fontsource`.
-- **Bootstrap:** moved from the pre-release `6.0.0-alpha.2` to the stable `~5.2.3`.
+- **Bootstrap:** moved from the pre-release `6.0.0-alpha.2` to the stable `~5.3.9` (5.2.3 first, then 5.3.9; no visual change). Bootstrap 6 is still alpha and ng-bootstrap 13 targets Bootstrap 5.
 - **Security:** the database password comes from the `DB_PASSWORD` environment variable instead of being in the code. Added `.env.example`.
 - **Docs:** added `README.md` (setup guide, pull request workflow) and this file.
 - **New UX (theme A), designed in Stitch with the ui-ux-pro-max guidelines:** every page was redesigned.
