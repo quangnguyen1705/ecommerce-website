@@ -55,6 +55,8 @@ export class ProductListComponent implements OnInit, OnDestroy {
   theTotalElements = 0;
 
   loading = false;
+  /** Phones get fewer page links so the pager fits without sideways scrolling. */
+  narrow = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 480px)').matches;
   error = '';
   filtersOpen = false;
 
