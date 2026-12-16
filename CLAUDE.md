@@ -4,7 +4,7 @@ Project facts the `dev-workflow`, `testing` and `docs-writing` skills rely on.
 
 ## Stack
 - `backend/ecommerce-api`: Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB. API at `http://localhost:8080/api`.
-- `frontend/angular-ecommerce`: Angular 14, Bootstrap 5.2, ng-bootstrap. App at `http://localhost:4200`.
+- `frontend/angular-ecommerce`: Angular 14, Bootstrap 5.3, ng-bootstrap. App at `http://localhost:4200`.
 - `sql/`: MariaDB dumps that create the `ecommerce` database.
 
 ## Commands

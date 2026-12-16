@@ -5,7 +5,7 @@ FN Store is an online shop with two parts:
 | Folder | Stack | What it is |
 | --- | --- | --- |
 | `backend/ecommerce-api` | Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB | REST API at `http://localhost:8080/api` |
-| `frontend/angular-ecommerce` | Angular 14, Bootstrap 5.2, ng-bootstrap | Storefront at `http://localhost:4200` |
+| `frontend/angular-ecommerce` | Angular 14, Bootstrap 5.3, ng-bootstrap | Storefront at `http://localhost:4200` |
 | `sql` | MariaDB dump | Creates the `ecommerce` database with sample data |
 
 Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
@@ -261,5 +261,6 @@ To use the skill in other projects, install it as a plugin inside Claude Code:
 | `Access denied for user 'ecommerceapp'` | `DB_PASSWORD` isn't set, or the password is wrong. |
 | `Could not resolve placeholder 'fnstore.cors.allowed-origins'` | The `dev` profile isn't active. |
 | The frontend gets CORS errors calling the API | The backend isn't running, or `FRONTEND_URL` doesn't match the frontend's address. |
+| The page has no colours or fonts (plain text) | `node_modules` is from another branch (for example Bootstrap 6 alpha from `main`). Run `npm ci` in `frontend/angular-ecommerce` after switching branches, and check `npm ls bootstrap` shows 5.3.x. |
 | `ng: command not found` | Use `npx ng ...` instead of `ng ...`. |
 | Port 8080 or 4200 is already in use | Stop whatever is using it, or set `SERVER_PORT` for the backend / run `npx ng serve --port 4300` for the frontend. |
