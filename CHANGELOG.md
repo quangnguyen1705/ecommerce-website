@@ -31,6 +31,8 @@ Goal: a new UX, multiple languages and currencies, guest checkout, and sign-in t
   - Fixed the header links overlapping the search box when the links are long (also seen in English at some widths).
   - Tests: 28 new frontend tests (translation, language and currency services, switcher, translated validation, catalog in VND) and 7 backend unit tests that need no database. `npm run i18n:check` checks message keys.
 
+- **Order history card, clearer header:** each order now opens with *Order placed*, *Total* and *Ship to* (recipient name, address in a small popover), and a short order number such as `4F8A2C1E` (the first 8 characters of the tracking UUID) with a copy button for the full number. The search box accepts the short or the full number, with or without `#` or dashes. The status is shown above the products, *Buy again* stays the main action, and *View order details* lists the items and the full number. API: `GET /api/orders/me` adds `shipTo` (name and shipping address) to each order.
+
 - **Sign-in moved from Okta to Auth0** (hosted Universal Login):
   - New **Sign in / Create account** page from the Stitch design: tabs, optional email (passed on as a hint), **Continue with Google**, and a clear message while Auth0 is not configured. Passwords, sign-up, password reset and email checks happen on the Auth0 page. The account menu gets a *Create account* link.
   - New `IdentityService` wraps the Auth0 SDK (`@auth0/auth0-angular` 2.2.3, the last version that supports Angular 14). The order history guard, the API token interceptor, checkout and the account menu use it. The SDK starts only when `environment.auth` is filled in.

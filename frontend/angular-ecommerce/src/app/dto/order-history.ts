@@ -9,5 +9,17 @@ export interface OrderHistory {
   exchangeRate?: number | null;
   status: string;
   dateCreated: string;
+  /** Recipient and shipping address (absent on very old orders). */
+  shipTo?: ShipTo | null;
   items: OrderHistoryItem[];
+}
+
+/** Who the order was shipped to. */
+export interface ShipTo {
+  name?: string | null;
+  street?: string | null;
+  city?: string | null;
+  state?: string | null;
+  country?: string | null;
+  zipCode?: string | null;
 }
