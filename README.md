@@ -1,18 +1,30 @@
 # FN Store – E-commerce Web Application
 
+[![Latest release](https://img.shields.io/github/v/release/quangnguyen1705/ecommerce-website?label=release)](https://github.com/quangnguyen1705/ecommerce-website/releases/latest)
+[![Latest tag](https://img.shields.io/github/v/tag/quangnguyen1705/ecommerce-website?label=tag)](https://github.com/quangnguyen1705/ecommerce-website/tags)
+
 FN Store is an online shop with two parts:
 
 | Folder | Stack | What it is |
 | --- | --- | --- |
 | `backend/ecommerce-api` | Java 17, Spring Boot 2.7, Spring Data JPA/REST, MariaDB | REST API at `http://localhost:8080/api` |
-| `frontend/angular-ecommerce` | Angular 14, Bootstrap 5.2, ng-bootstrap | Storefront at `http://localhost:4200` |
+| `frontend/angular-ecommerce` | Angular 14, Bootstrap, ng-bootstrap | Storefront at `http://localhost:4200` |
 | `sql` | MariaDB dump | Creates the `ecommerce` database with sample data |
 
 Sign-in currently uses Okta (OIDC). Version 2.0 moves it to Auth0.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-## Screenshots: v1.0 and v2.0
+## Versions
+
+| Version | Status | Date | Source | Notes |
+| --- | --- | --- | --- | --- |
+| [v2.0](https://github.com/quangnguyen1705/ecommerce-website/tree/release/v2.0) | In progress on `release/v2.0` | – | [branch](https://github.com/quangnguyen1705/ecommerce-website/tree/release/v2.0) | New UX, Vietnamese/English, multiple currencies, guest checkout, Auth0. See [CHANGELOG](CHANGELOG.md). |
+| [v1.0](https://github.com/quangnguyen1705/ecommerce-website/releases/tag/v1.0) | Released | 2026-12-03 | [tag `v1.0`](https://github.com/quangnguyen1705/ecommerce-website/tree/v1.0) · [zip](https://github.com/quangnguyen1705/ecommerce-website/archive/refs/tags/v1.0.zip) | First version. See [CHANGELOG](CHANGELOG.md#10---2026-12-03). |
+
+All releases: [Releases](https://github.com/quangnguyen1705/ecommerce-website/releases) · all tags: [Tags](https://github.com/quangnguyen1705/ecommerce-website/tags). When a version ships, add a row here and a section in `CHANGELOG.md`, then tag it (see [Releasing a version](#releasing-a-version)).
+
+## Screenshots (v1.0)
 
 Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch `release/v2.0` with the sample data in `sql`, served by a mock of the REST API (order history uses three sample orders). The sign-in screenshot shows the Okta widget's error state, because Okta could not be reached from the machine that took it.
 
@@ -106,13 +118,12 @@ cd ecommerce-website
 
 ## 4. Run the backend
 
-The backend reads secrets from **environment variables**, never from the code. There's a template in `backend/ecommerce-api/.env.example`.
+The `dev` profile reads the database login from **environment variables**. Always set `DB_PASSWORD` to your own password.
 
 | Variable | Required | Default |
 | --- | --- | --- |
-| `DB_PASSWORD` | Yes | (none) |
+| `DB_PASSWORD` | Yes | (set your own) |
 | `DB_USERNAME` | No | `ecommerceapp` |
-| `DB_URL` | No | `jdbc:mariadb://localhost:3306/ecommerce` |
 | `FRONTEND_URL` | No | `http://localhost:4200` |
 | `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
 | `EXCHANGE_RATE_API_KEY` | No | none: the free no-key endpoint of [ExchangeRate-API](https://www.exchangerate-api.com) is used |
@@ -139,7 +150,7 @@ export DB_PASSWORD="your-password"
 
 To check it works, open http://localhost:8080/api/products. You should get the product list as JSON.
 
-> Never commit a password or a `.env` file. `.env` is already in `.gitignore`.
+> Never commit a password to the repo.
 
 ---
 
@@ -152,15 +163,6 @@ npx ng serve
 ```
 
 Then open http://localhost:4200.
-
-To switch theme (A, B or C), change `ACTIVE_THEME` in `src/app/config/theme-config.ts`.
-
-### Languages and currencies
-
-- UI text lives in `src/app/i18n/messages/` (one file per language, English is the source). Use it in templates with the `t` pipe, e.g. `{{ 'cart.title' | t }}` or `{{ 'cart.removed' | t:{ name: item.name } }}`, and in code with `translate()`.
-- Prices are stored in USD. Show them with `{{ price | money }}` (the shopper's currency) or `{{ price | money:order }}` (the rate saved on an order). Never use `currency:'USD'`.
-- **Add a language:** add it to `LANGUAGES` in `src/app/i18n/languages.ts` (with its currency), copy `messages/en.ts` to a new file and translate it, and register it in `messages/index.ts`. A missing key fails the build. Add the currency to `fnstore.currency.supported` in the backend `application.properties`.
-- `npm run i18n:check` checks that every key used in the templates and code exists.
 
 ---
 
@@ -222,6 +224,8 @@ git pull
 git tag -a v2.0 -m "FN Store v2.0"
 git push origin v2.0
 ```
+
+Then publish it on GitHub: open **Releases → Draft a new release**, pick the tag, paste that version's section from `CHANGELOG.md`, and publish. Finally move the version's row in [Versions](#versions) to "Released" and link it to its release page.
 
 ---
 
