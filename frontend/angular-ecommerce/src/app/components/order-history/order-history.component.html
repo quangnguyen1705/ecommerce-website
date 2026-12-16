@@ -38,48 +38,82 @@
     <p class="fn-orders-msg" *ngIf="orders.length && !visibleOrders.length">{{ 'orders.noMatch' | t:{ query: query } }}</p>
 
     <!-- Prices are the prices paid, taken from the order, not the current catalog. -->
-    <article class="fn-order-card" *ngFor="let order of visibleOrders; trackBy: trackOrder">
+    <article class="fn-order-card" *ngFor="let order of visibleOrders; trackBy: trackOrder" [attr.aria-label]="'orders.cardLabel' | t:{ number: shortNumber(order) }">
       <header class="fn-order-top">
-        <div>
-          <h2>#{{ order.orderTrackingNumber }}</h2>
-          <p>{{ 'orders.placed' | t:{ date: (order.dateCreated | localDate:'mediumDate') } }}</p>
+        <dl class="fn-order-facts">
+          <div>
+            <dt>{{ 'orders.placedLabel' | t }}</dt>
+            <dd>{{ order.dateCreated | localDate:'mediumDate' }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'common.total' | t }}</dt>
+            <dd>{{ order.totalPrice | money:order }}</dd>
+          </div>
+          <div *ngIf="order.shipTo?.name || addressLines(order).length">
+            <dt>{{ 'orders.shipTo' | t }}</dt>
+            <dd>
+              <details class="fn-ship-to">
+                <summary>{{ order.shipTo?.name || ('orders.address' | t) }}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+                <address>
+                  <strong *ngIf="order.shipTo?.name">{{ order.shipTo?.name }}</strong>
+                  <span *ngFor="let line of addressLines(order)">{{ line }}</span>
+                </address>
+              </details>
+            </dd>
+          </div>
+        </dl>
+        <div class="fn-order-ref">
+          <span class="fn-order-number">{{ 'orders.number' | t }}
+            <strong [title]="order.orderTrackingNumber">{{ shortNumber(order) }}</strong>
+            <button type="button" class="fn-copy" (click)="copyNumber(order)" [attr.aria-label]="'orders.copy' | t" [title]="'orders.copy' | t">
+              <svg *ngIf="copied !== order.orderTrackingNumber" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <svg *ngIf="copied === order.orderTrackingNumber" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+            </button>
+          </span>
+          <button type="button" class="fn-link-btn" (click)="toggle(order)"
+                  [attr.aria-expanded]="expanded.has(order.orderTrackingNumber)" [attr.aria-controls]="'items-' + order.orderTrackingNumber">
+            {{ (expanded.has(order.orderTrackingNumber) ? 'orders.hideDetails' : 'orders.viewDetails') | t }}</button>
         </div>
-        <span class="fn-status">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-          {{ statusLabel(order.status) }}
-        </span>
       </header>
 
       <div class="fn-order-body">
-        <div class="fn-thumbs" aria-hidden="true">
-          <span class="fn-thumb" *ngFor="let item of order.items.slice(0, 3)"><img [src]="item.imageUrl" alt="" loading="lazy"></span>
-          <span class="fn-thumb fn-thumb-more" *ngIf="order.items.length > 3">+{{ order.items.length - 3 }}</span>
-        </div>
-        <div class="fn-order-summary">
-          <strong>{{ 'orders.items' | t:{ count: order.totalQuantity } }}</strong>
-          <span>{{ itemNames(order) }}</span>
-        </div>
-        <div class="fn-order-total">
-          <small>{{ 'common.total' | t }}</small>
-          <strong>{{ order.totalPrice | money:order }}</strong>
+        <div class="fn-order-main">
+          <p class="fn-status">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+            {{ statusLabel(order.status) }}
+          </p>
+          <div class="fn-order-goods">
+            <div class="fn-thumbs" aria-hidden="true">
+              <span class="fn-thumb" *ngFor="let item of order.items.slice(0, 3)"><img [src]="item.imageUrl" alt="" loading="lazy"></span>
+              <span class="fn-thumb fn-thumb-more" *ngIf="order.items.length > 3">+{{ order.items.length - 3 }}</span>
+            </div>
+            <div class="fn-order-summary">
+              <a *ngIf="order.items[0] as first" [routerLink]="['/products', first.productId]">{{ first.productName }}</a>
+              <span>{{ order.items.length > 1 ? ('orders.andMore' | t:{ count: order.items.length - 1 }) : ('orders.items' | t:{ count: order.totalQuantity }) }}</span>
+            </div>
+          </div>
         </div>
         <div class="fn-order-actions">
-          <button type="button" class="fn-btn fn-btn-ghost fn-btn-sm" (click)="toggle(order)"
-                  [attr.aria-expanded]="expanded.has(order.orderTrackingNumber)" [attr.aria-controls]="'items-' + order.orderTrackingNumber">
-            {{ (expanded.has(order.orderTrackingNumber) ? 'orders.hideItems' : 'orders.viewItems') | t }}</button>
-          <button type="button" class="fn-btn fn-btn-cta fn-btn-sm" (click)="buyAgain(order)">{{ 'orders.buyAgain' | t }}</button>
+          <button type="button" class="fn-btn fn-btn-cta fn-btn-sm" (click)="buyAgain(order)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+            {{ 'orders.buyAgain' | t }}</button>
         </div>
       </div>
 
-      <ul class="fn-order-items" [id]="'items-' + order.orderTrackingNumber" *ngIf="expanded.has(order.orderTrackingNumber)">
-        <li *ngFor="let item of order.items">
-          <span class="fn-thumb"><img *ngIf="item.imageUrl" [src]="item.imageUrl" alt="" loading="lazy"></span>
-          <a [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
-          <span class="fn-item-qty">× {{ item.quantity }}</span>
-          <span class="fn-item-price">{{ item.unitPrice * item.quantity | money:order }}</span>
-        </li>
-      </ul>
+      <div class="fn-order-details" [id]="'items-' + order.orderTrackingNumber" *ngIf="expanded.has(order.orderTrackingNumber)">
+        <ul class="fn-order-items">
+          <li *ngFor="let item of order.items">
+            <span class="fn-thumb"><img *ngIf="item.imageUrl" [src]="item.imageUrl" alt="" loading="lazy"></span>
+            <a [routerLink]="['/products', item.productId]">{{ item.productName }}</a>
+            <span class="fn-item-qty">× {{ item.quantity }}</span>
+            <span class="fn-item-price">{{ item.unitPrice * item.quantity | money:order }}</span>
+          </li>
+        </ul>
+        <p class="fn-full-number">{{ 'orders.fullNumber' | t }} <code>{{ order.orderTrackingNumber }}</code></p>
+      </div>
     </article>
+    <p class="fn-visually-hidden" role="status" aria-live="polite">{{ copied ? ('orders.copied' | t) : '' }}</p>
 
     <nav *ngIf="totalPages > 1" class="fn-orders-pages" [attr.aria-label]="'orders.pages' | t">
       <span>{{ 'orders.page' | t:{ page: page + 1, total: totalPages } }}</span>

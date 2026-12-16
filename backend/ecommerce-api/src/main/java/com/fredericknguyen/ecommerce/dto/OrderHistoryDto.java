@@ -25,6 +25,8 @@ public class OrderHistoryDto {
     private BigDecimal exchangeRate;
     private String status;
     private Date dateCreated;
+    /** Recipient and shipping address; null when the order has none. */
+    private ShipToDto shipTo;
     @Builder.Default
     private List<OrderHistoryItemDto> items = new ArrayList<>();
 }
