@@ -1,0 +1,24 @@
+/* Theme B · Bright and friendly (backup). Teal and amber, rounder corners. */
+[data-theme='b'] {
+  --fn-font-body: 'Nunito Sans', system-ui, sans-serif;
+  --fn-font-heading: 'Nunito Sans', system-ui, sans-serif;
+  --fn-radius: 14px;
+  --fn-radius-lg: 18px;
+
+  --fn-color-primary: #0f766e;
+  --fn-color-on-primary: #ffffff;
+  --fn-color-cta: #fbbf24;
+  --fn-color-on-cta: #1c1917;
+  --fn-color-link: #0f766e;
+  --fn-color-focus: #0f766e;
+  --fn-color-text: #1c1917;
+  --fn-color-text-muted: #57534e;
+  --fn-color-bg: #ffffff;
+  --fn-color-surface: #ffffff;
+  --fn-color-border: #e7e5e4;
+  --fn-color-tint: #fef3c7;
+  --fn-color-header-bg: #ffffff;
+  --fn-color-header-text: #134e4a;
+  --fn-color-hero-bg: #f0fdfa;
+  --fn-color-hero-text: #134e4a;
+}

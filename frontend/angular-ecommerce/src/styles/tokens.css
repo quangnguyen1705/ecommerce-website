@@ -1,0 +1,43 @@
+/*
+ * FN Store design tokens shared by every theme.
+ * Theme files (styles/themes/theme-*.css) only set colours, fonts and corner radii.
+ * Components must use these variables instead of hard-coded values.
+ */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/600.css';
+@import '@fontsource/nunito-sans/700.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+
+:root {
+  /* Spacing scale (px) */
+  --fn-space-1: 4px;
+  --fn-space-2: 8px;
+  --fn-space-3: 12px;
+  --fn-space-4: 16px;
+  --fn-space-5: 24px;
+  --fn-space-6: 32px;
+  --fn-space-7: 48px;
+
+  /* Type scale */
+  --fn-text-xs: 12px;
+  --fn-text-sm: 14px;
+  --fn-text-md: 16px;
+  --fn-text-lg: 20px;
+  --fn-text-xl: 24px;
+  --fn-text-2xl: 32px;
+  --fn-line-height: 1.5;
+
+  /* Status colours: identical in every theme, all meet WCAG AA on white */
+  --fn-color-success: #15803d;
+  --fn-color-warning: #b45309;
+  --fn-color-danger: #b91c1c;
+
+  /* Interaction */
+  --fn-focus-ring: 2px solid var(--fn-color-focus);
+  --fn-tap-target: 44px;
+  --fn-radius-pill: 999px;
+}

@@ -1,0 +1,25 @@
+/* Theme A · Modern and clean (default). Navy identity, orange call to action. */
+:root,
+[data-theme='a'] {
+  --fn-font-body: 'Inter', system-ui, sans-serif;
+  --fn-font-heading: 'Inter', system-ui, sans-serif;
+  --fn-radius: 8px;
+  --fn-radius-lg: 12px;
+
+  --fn-color-primary: #112c43;
+  --fn-color-on-primary: #ffffff;
+  --fn-color-cta: #c2410c;
+  --fn-color-on-cta: #ffffff;
+  --fn-color-link: #087fa8;
+  --fn-color-focus: #0ca6d4;
+  --fn-color-text: #1f2933;
+  --fn-color-text-muted: #52606d;
+  --fn-color-bg: #f7f8fa;
+  --fn-color-surface: #ffffff;
+  --fn-color-border: #e1e6eb;
+  --fn-color-tint: #eaf4f8;
+  --fn-color-header-bg: #112c43;
+  --fn-color-header-text: #ffffff;
+  --fn-color-hero-bg: #112c43;
+  --fn-color-hero-text: #ffffff;
+}
