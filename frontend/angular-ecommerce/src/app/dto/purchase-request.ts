@@ -10,6 +10,7 @@ export interface PurchaseRequest {
   customer: { firstName: string; lastName: string; email: string };
   shippingAddress: PurchaseAddress;
   billingAddress: PurchaseAddress;
-  order: { totalQuantity: number; totalPrice: number };
+  /** Totals are in USD. `currency` is the one the shopper saw; the server stores it with its rate. */
+  order: { totalQuantity: number; totalPrice: number; currency?: string };
   orderItems: { productId: number; imageUrl: string; quantity: number; unitPrice: number }[];
 }

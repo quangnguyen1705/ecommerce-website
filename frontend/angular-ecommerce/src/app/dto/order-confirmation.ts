@@ -9,4 +9,7 @@ export interface OrderConfirmation {
   items: (PurchaseRequest['orderItems'][number] & { name: string })[];
   totalQuantity: number;
   totalPrice: number;
+  /** Display currency and USD rate recorded with the order. Amounts above stay in USD. */
+  currency?: string;
+  exchangeRate?: number;
 }

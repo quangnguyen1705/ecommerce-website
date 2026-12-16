@@ -1509,3 +1509,11 @@ footer ul {
 /* The new shell uses normal document flow; override legacy fixed layout. */
 .fn-shell .pagination-footer { position:static !important; margin:24px 0 0 !important; background:transparent !important; }
 .fn-shell .main-content { padding:24px 0 36px !important; min-height:0; }
+
+/* ==========================================
+   v2.0 overrides (theme tokens, normal page flow)
+   The legacy rules above are kept for pages that still use them.
+========================================== */
+body { font-family:var(--fn-font-body); background:var(--fn-color-bg); color:var(--fn-color-text); }
+h1, h2, h3, h4 { font-family:var(--fn-font-heading); }
+footer.fn-footer { position:static !important; height:auto; display:block; z-index:auto; text-align:left; background-color:var(--fn-color-surface); }

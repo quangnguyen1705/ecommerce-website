@@ -4,8 +4,7 @@ import { ValidatorFn, Validators } from '@angular/forms';
 
 export class CustomerValidators {
   static errors(field: string, control: AbstractControl | null): string[] {
-    const labels: Record<string,string> = {firstName: 'First name', lastName: 'Last name', email: 'Email address'};
-    return messagesFor(control, labels[field] || field);
+    return messagesFor(control, ['firstName', 'lastName', 'email'].includes(field) ? `field.${field}` : field);
   }
   static customerRules(): Record<string, ValidatorFn[]> {
     return {

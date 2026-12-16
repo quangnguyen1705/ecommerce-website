@@ -37,6 +37,7 @@ import { LoginComponent } from './components/login/login.component';
 import { LoginStatusComponent } from './components/login-status/login-status.component';
 import { OrderHistoryComponent } from './components/order-history/order-history.component';
 import { RecommendationComponent } from './components/recommendation/recommendation.component';
+import { ProductCardComponent } from './components/product-card/product-card.component';
 
 
 // Public storefront layout and landing pages.
@@ -44,6 +45,9 @@ import { StoreHeaderComponent } from './layout/store-header/store-header.compone
 import { StoreFooterComponent } from './layout/store-footer/store-footer.component';
 import { HomeComponent } from './pages/home/home.component';
 import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
+
+// Languages and currencies.
+import { I18nModule } from './i18n/i18n.module';
 
 /**
  * Create one shared Okta client using Angular dependency injection.
@@ -103,6 +107,7 @@ const routes: Routes =[
 
 @NgModule({
   declarations: [
+    ProductCardComponent,
     AppComponent,
     ProductListComponent,
     ProductCategoryMenuComponent,
@@ -128,7 +133,8 @@ const routes: Routes =[
     ReactiveFormsModule,
     BrowserModule,
     HttpClientModule,
-    NgbModule
+    NgbModule,
+    I18nModule
   ],
   providers: [
     ProductService,

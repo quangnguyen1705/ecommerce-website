@@ -1,5 +1,6 @@
 import { textRules, messagesFor } from './validation-errors';
 import { AbstractControl, ValidatorFn, Validators } from '@angular/forms';
+import { translate } from '../i18n/translate';
 
 export class PaymentValidators {
   private static readonly testCards: Readonly<Record<string, string>> = {
@@ -9,16 +10,16 @@ export class PaymentValidators {
 
   static errors(field: string, payment: AbstractControl): string[] {
     const control = payment.get(field);
-    const labels: Record<string,string> = {cardType:'Card type', nameOnCard:'Name on card', cardNumber:'Card number', securityCode:'Security code (CVV)', expirationMonth:'Expiration month', expirationYear:'Expiration year'};
+    const known = ['cardType', 'nameOnCard', 'cardNumber', 'securityCode', 'expirationMonth', 'expirationYear'];
     const type = payment.get('cardType')?.value;
     const expected = this.selectedTestCard(type);
-    const format = field === 'cardNumber' ? 'Card number must contain 15–16 digits without spaces.' : 'CVV must contain 3–4 digits.';
-    const errors = messagesFor(control, labels[field] || field, {pattern:format});
+    const format = field === 'cardNumber' ? 'validation.cardNumberFormat' : 'validation.cvvFormat';
+    const errors = messagesFor(control, known.includes(field) ? `field.${field}` : field, {pattern:format});
     if (!control?.touched || errors.length) return errors;
-    if (field === 'cardType' && type && !expected) return ['Select a supported card type.'];
-    if (field === 'cardNumber' && expected && control.value !== expected) return [`For ${type}, enter demo card number ${expected}.`];
-    if (field === 'securityCode' && expected && control.value !== this.selectedTestCvv(type)) return [`For ${type}, enter demo CVV ${this.selectedTestCvv(type)}.`];
-    if (field === 'expirationYear' && payment.get('expirationMonth')?.value && control.value && !this.isExpirationValid(payment)) return ['The selected expiration date has passed or is invalid.'];
+    if (field === 'cardType' && type && !expected) return [translate('validation.unsupportedCard')];
+    if (field === 'cardNumber' && expected && control.value !== expected) return [translate('validation.demoCardNumber', { type, number: expected })];
+    if (field === 'securityCode' && expected && control.value !== this.selectedTestCvv(type)) return [translate('validation.demoCvv', { type, cvv: this.selectedTestCvv(type) })];
+    if (field === 'expirationYear' && payment.get('expirationMonth')?.value && control.value && !this.isExpirationValid(payment)) return [translate('validation.expirationInvalid')];
     return errors;
   }
   static paymentRules(): Record<string, ValidatorFn[]> {
@@ -49,13 +50,13 @@ export class PaymentValidators {
 
   // Demo only. Never use this as real payment verification.
   static paymentError(payment: AbstractControl): string {
-    if (!this.isExpirationValid(payment)) return 'The selected card expiration date has passed.';
+    if (!this.isExpirationValid(payment)) return translate('validation.cardExpired');
     const type = payment.get('cardType')?.value;
     const expected = this.selectedTestCard(type);
     const cvv = this.selectedTestCvv(type);
-    if (!expected) return 'Select a supported card type.';
-    if (payment.get('cardNumber')?.value !== expected) return `For ${type}, enter demo card number ${expected}.`;
-    if (payment.get('securityCode')?.value !== cvv) return `For ${type}, enter demo CVV ${cvv}.`;
+    if (!expected) return translate('validation.unsupportedCard');
+    if (payment.get('cardNumber')?.value !== expected) return translate('validation.demoCardNumber', { type, number: expected });
+    if (payment.get('securityCode')?.value !== cvv) return translate('validation.demoCvv', { type, cvv });
     return '';
   }
 }

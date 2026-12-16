@@ -1,4 +1,4 @@
 <!-- Categories are supplied by the catalog API, not hard-coded IDs. -->
 <div class="fn-category-links">
-  <a *ngFor="let category of productCategories" [routerLink]="['/category', category.id]" routerLinkActive="fn-category-active">{{ category.categoryName }}</a>
+  <a *ngFor="let category of productCategories" [routerLink]="['/category', category.id]" routerLinkActive="fn-category-active">{{ category.categoryName | categoryName }}</a>
 </div>

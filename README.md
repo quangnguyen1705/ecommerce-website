@@ -26,19 +26,30 @@ All releases: [Releases](https://github.com/quangnguyen1705/ecommerce-website/re
 
 ## Screenshots (v1.0)
 
-Taken from version 1.0 with the sample data in `sql`.
+Before and after the v2.0 redesign. The v2.0 screenshots were taken from branch `release/v2.0` with the sample data in `sql`, served by a mock of the REST API (order history uses three sample orders). The sign-in screenshot shows the Okta widget's error state, because Okta could not be reached from the machine that took it.
 
-| Home | Product list |
-| --- | --- |
-| ![Home](docs/screenshots/v1.0/home.png) | ![Product list](docs/screenshots/v1.0/products.png) |
+| Page | Before (v1.0) | After (v2.0) |
+| --- | --- | --- |
+| Home | ![Home, v1.0](docs/screenshots/v1.0/home.png) | ![Home, v2.0](docs/screenshots/v2.0/home.png) |
+| Product list | ![Product list, v1.0](docs/screenshots/v1.0/products.png) | ![Product list, v2.0](docs/screenshots/v2.0/products.png) |
+| Product detail | ![Product detail, v1.0](docs/screenshots/v1.0/product-detail.png) | ![Product detail, v2.0](docs/screenshots/v2.0/product-detail.png) |
+| Cart | ![Cart, v1.0](docs/screenshots/v1.0/cart.png) | ![Cart, v2.0](docs/screenshots/v2.0/cart.png) |
+| Checkout | ![Checkout, v1.0](docs/screenshots/v1.0/checkout.png) | ![Checkout, v2.0](docs/screenshots/v2.0/checkout.png) |
+| Home on a phone | ![Home on a phone, v1.0](docs/screenshots/v1.0/home-mobile.png) | ![Home on a phone, v2.0](docs/screenshots/v2.0/home-mobile.png) |
+| Product list on a phone | _No v1.0 screenshot_ | ![Product list on a phone, v2.0](docs/screenshots/v2.0/products-mobile.png) |
+| Best sellers | _No v1.0 screenshot_ | ![Best sellers, v2.0](docs/screenshots/v2.0/best-sellers.png) |
+| Order history | _No v1.0 screenshot_ | ![Order history, v2.0](docs/screenshots/v2.0/order-history.png) |
+| Order confirmation | _No v1.0 screenshot_ | ![Order confirmation, v2.0](docs/screenshots/v2.0/order-confirmation.png) |
+| Sign in | _No v1.0 screenshot_ | ![Sign in, v2.0](docs/screenshots/v2.0/login.png) |
 
-| Product detail | Cart |
-| --- | --- |
-| ![Product detail](docs/screenshots/v1.0/product-detail.png) | ![Cart](docs/screenshots/v1.0/cart.png) |
+### Languages and currencies (v2.0)
 
-| Checkout | Phone |
+The store speaks English, Vietnamese, Chinese, Japanese and Korean. The globe button in the header switches language without reloading, and prices follow: USD, VND, CNY, JPY and KRW. English and USD are the default.
+
+| Header | Cart in Vietnamese (VND) |
 | --- | --- |
-| ![Checkout](docs/screenshots/v1.0/checkout.png) | ![Home on a phone](docs/screenshots/v1.0/home-mobile.png) |
+| ![Language switcher](docs/screenshots/v2.0/i18n/before-after-header.png) | ![Cart in VND](docs/screenshots/v2.0/i18n/before-after-cart.png) |
+| ![Product list in Japanese](docs/screenshots/v2.0/i18n/products-ja.png) | ![Checkout in Chinese](docs/screenshots/v2.0/i18n/checkout-zh.png) |
 
 When a new version ships, add its screenshots under `docs/screenshots/<version>/` and update this section and `CHANGELOG.md`.
 
@@ -97,6 +108,12 @@ cd ecommerce-website
 
    You can also open each file in HeidiSQL, DBeaver or phpMyAdmin and run it.
 
+4. **Upgrading an existing database?** Run the scripts in `sql/migrations` once, in name order. For example, v2.0 adds the order currency columns:
+
+   ```bash
+   mariadb -u root -p < sql/migrations/v2.0-001-order-currency.sql
+   ```
+
 ---
 
 ## 4. Run the backend
@@ -109,6 +126,7 @@ The `dev` profile reads the database login from **environment variables**. Alway
 | `DB_USERNAME` | No | `ecommerceapp` |
 | `FRONTEND_URL` | No | `http://localhost:4200` |
 | `OKTA_ISSUER`, `OKTA_AUDIENCE` | Not for dev | values in `application-dev.properties` |
+| `EXCHANGE_RATE_API_KEY` | No | none: the free no-key endpoint of [ExchangeRate-API](https://www.exchangerate-api.com) is used |
 
 Run it with the `dev` profile:
 

@@ -3,9 +3,9 @@
     <thead class="thead-dark">
         <tr>
             <th></th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Units in Stock</th>
+            <th>{{ 'field.name' | t }}</th>
+            <th>{{ 'product.price' | t }}</th>
+            <th>{{ 'field.unitsInStock' | t }}</th>
         </tr>
     </thead>
 
@@ -15,7 +15,7 @@
                 <img src="{{ tempProduct.imageUrl }}" height="50" />
             </td>
             <td class="align-middle">{{ tempProduct.name}}</td>
-            <td class="align-middle">{{ tempProduct.unitPrice | currency:'USD'}}</td>
+            <td class="align-middle">{{ tempProduct.unitPrice | money }}</td>
             <td class="align-middle">{{ tempProduct.unitsInStock}}</td>
         </tr>
 

@@ -31,6 +31,14 @@ public class Order {
     @Column(name="total_price")
     private BigDecimal totalPrice;
 
+    /** Currency the shopper saw prices in. Prices and totals above stay in USD. */
+    @Column(name="currency", length = 3)
+    private String currency;
+
+    /** Units of {@link #currency} for 1 USD when the order was placed. */
+    @Column(name="exchange_rate", precision = 19, scale = 6)
+    private BigDecimal exchangeRate;
+
     @Column(name="status")
     private String status;
 

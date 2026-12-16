@@ -10,14 +10,14 @@ export class Address {
         city: string = '',
         state: string = '',
         country: string = '',
-        ipCode: string = '',
+        zipCode: string = '',
     ) {
 
         this.street = street;
         this.city = city;
         this.state = state;
-        this.country = state;
-        this.zipCode = state;
+        this.country = country;
+        this.zipCode = zipCode;
 
     }
 }

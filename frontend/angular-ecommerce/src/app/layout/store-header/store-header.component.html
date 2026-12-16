@@ -1,20 +1,22 @@
-<header class="fn-store-header">
-  <a class="fn-skip" href="#store-content">Skip to content</a>
-  <div class="fn-header-inner">
-    <a routerLink="/" class="fn-brand" aria-label="FN Store home">
-      <img src="assets/images/logo/fn-store-dark.svg" alt="FN Store">
+<header class="fn-header">
+  <a class="fn-skip" href="#store-content">{{ 'header.skip' | t }}</a>
+  <div class="fn-container fn-header-bar">
+    <a routerLink="/" class="fn-brand" [attr.aria-label]="'common.storeHome' | t">
+      <img src="assets/images/logo/fn-store-dark.svg" alt="FN Store" width="132" height="40">
     </a>
-    <app-search class="fn-header-search"></app-search>
-    <app-login-status></app-login-status>
-    <a routerLink="/order-history" class="fn-orders"><small>Returns &amp;</small><strong>Orders</strong></a>
-    <app-cart-status></app-cart-status>
-  </div>
-  <nav class="fn-navigation" aria-label="Store navigation">
-    <div class="fn-nav-inner">
-      <a routerLink="/" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">Home</a>
-      <a routerLink="/products" routerLinkActive="fn-active" [routerLinkActiveOptions]="{exact:true}">All products</a>
+
+    <nav class="fn-main-nav" [attr.aria-label]="'header.shopNav' | t">
+      <a routerLink="/products" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">{{ 'common.allProducts' | t }}</a>
       <app-product-category-menu></app-product-category-menu>
-      <a routerLink="/best-sellers" routerLinkActive="fn-active">Best Sellers</a>
+      <a routerLink="/best-sellers" routerLinkActive="is-active">{{ 'common.bestSellers' | t }}</a>
+    </nav>
+
+    <app-search class="fn-header-search"></app-search>
+
+    <div class="fn-header-actions">
+      <app-language-switcher></app-language-switcher>
+      <app-login-status></app-login-status>
+      <app-cart-status></app-cart-status>
     </div>
-  </nav>
+  </div>
 </header>

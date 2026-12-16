@@ -30,9 +30,9 @@ export class OrderConfirmationComponent implements OnInit, AfterViewInit {
     if (!this.order) return;
     try {
       await navigator.clipboard.writeText(this.order.orderTrackingNumber);
-      this.copyMessage = 'Copied!';
+      this.copyMessage = 'confirmation.copied';
     } catch {
-      this.copyMessage = 'Please select and copy the number manually.';
+      this.copyMessage = 'confirmation.copyManual';
     }
   }
 

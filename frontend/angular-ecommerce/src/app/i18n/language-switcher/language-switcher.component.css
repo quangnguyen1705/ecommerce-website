@@ -1,0 +1,31 @@
+/* Same disclosure pattern as the account menu: native <details>, keyboard friendly. */
+:host { display:block; }
+.fn-lang { position:relative; }
+.fn-lang-trigger { display:inline-flex; align-items:center; gap:6px; min-width:var(--fn-tap-target); height:var(--fn-tap-target); padding:0 var(--fn-space-2); border-radius:var(--fn-radius); color:var(--fn-color-header-text); font-size:var(--fn-text-sm); font-weight:600; cursor:pointer; list-style:none; }
+.fn-lang-trigger::-webkit-details-marker { display:none; }
+.fn-lang-trigger:hover, .fn-lang[open] .fn-lang-trigger { background:color-mix(in srgb, var(--fn-color-header-text) 10%, transparent); }
+.fn-lang-trigger:focus-visible { outline:2px solid var(--fn-color-cta); outline-offset:2px; }
+.fn-lang-currency { padding:1px 6px; border:1px solid color-mix(in srgb, var(--fn-color-header-text) 35%, transparent); border-radius:999px; font-size:var(--fn-text-xs); font-weight:500; opacity:.85; }
+.fn-lang.is-light .fn-lang-trigger { color:var(--fn-color-text); }
+.fn-lang.is-light .fn-lang-trigger:hover, .fn-lang.is-light[open] .fn-lang-trigger { background:var(--fn-color-bg); }
+.fn-lang.is-light .fn-lang-currency { border-color:var(--fn-color-border); }
+
+.fn-lang-panel { position:absolute; right:0; top:calc(100% + var(--fn-space-2)); z-index:70; width:240px; padding:var(--fn-space-2); background:var(--fn-color-surface); border:1px solid var(--fn-color-border); border-radius:var(--fn-radius); box-shadow:0 12px 32px color-mix(in srgb, var(--fn-color-primary) 18%, transparent); color:var(--fn-color-text); }
+.fn-lang-title { margin:0 0 var(--fn-space-1); padding:var(--fn-space-2) var(--fn-space-3); font-size:var(--fn-text-xs); font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--fn-color-text-muted); }
+.fn-lang-panel ul { margin:0; padding:0; list-style:none; }
+.fn-lang-panel button { display:flex; align-items:center; gap:var(--fn-space-2); width:100%; min-height:44px; padding:0 var(--fn-space-3); border:0; border-radius:6px; background:none; color:var(--fn-color-text); font-size:var(--fn-text-sm); text-align:left; cursor:pointer; }
+.fn-lang-panel button:hover { background:var(--fn-color-bg); }
+.fn-lang-panel button:focus-visible { outline:2px solid var(--fn-color-primary); outline-offset:-2px; }
+.fn-lang-panel button.is-active { font-weight:700; }
+.fn-lang-name { flex:1; }
+.fn-lang-option-currency { font-size:var(--fn-text-xs); color:var(--fn-color-text-muted); }
+.fn-lang-check { color:var(--fn-color-primary); }
+.fn-lang-note { margin:var(--fn-space-2) 0 0; padding:var(--fn-space-2) var(--fn-space-3) 0; border-top:1px solid var(--fn-color-border); font-size:var(--fn-text-xs); color:var(--fn-color-text-muted); }
+
+@media (max-width:640px) {
+  .fn-lang-currency { display:none; }
+}
+/* On the store header, space is tight below very wide screens: the panel still shows each currency. */
+@media (max-width:1560px) {
+  .fn-lang:not(.is-light) .fn-lang-currency { display:none; }
+}

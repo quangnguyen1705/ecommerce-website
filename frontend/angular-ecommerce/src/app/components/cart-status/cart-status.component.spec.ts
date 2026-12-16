@@ -1,3 +1,4 @@
+import { TEST_MODULE } from '../../testing/test-module';
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CartStatusComponent } from './cart-status.component';
@@ -8,7 +9,8 @@ describe('CartStatusComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CartStatusComponent ]
+      declarations: [CartStatusComponent],
+      ...TEST_MODULE
     })
     .compileComponents();
   }));
