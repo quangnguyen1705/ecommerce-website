@@ -42,7 +42,7 @@ public class CheckoutServiceImpl implements CheckoutService {
         // Contact information is not an authentication credential.
         customer.setFirstName(required(input.getFirstName()));
         customer.setLastName(required(input.getLastName()));
-        customer.setEmail(required(input.getEmail()));
+        customer.setEmail(requiredEmail(input.getEmail()));
         Order order = new Order();
         order.setOrderTrackingNumber(UUID.randomUUID().toString());
         order.setStatus("PLACED");
@@ -111,6 +111,13 @@ public class CheckoutServiceImpl implements CheckoutService {
     private String required(String value) {
         if (value == null || value.trim().isEmpty() || value.length() > 255) throw badRequest("Invalid contact or address");
         return value.trim();
+    }
+    /** Same rule as the checkout form: something@domain.tld in plain ASCII (no accents), no spaces, at most 254 characters. */
+    private static final java.util.regex.Pattern EMAIL = java.util.regex.Pattern.compile("^[!-?A-~]+@[!-?A-~]+\\.[!-?A-~]{2,}$");
+    private String requiredEmail(String value) {
+        String email = required(value);
+        if (email.length() > 254 || !EMAIL.matcher(email).matches()) throw badRequest("Invalid contact or address");
+        return email;
     }
     private ResponseStatusException badRequest(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
